@@ -19,3 +19,8 @@ Requires [uv](https://docs.astral.sh/uv/).
 uv sync
 uv run pytest
 ```
+
+## Data notes
+
+- Odds coverage per league and season: [docs/football_data_coverage.md](docs/football_data_coverage.md)
+- Pinnacle odds stop in January 2026, so the benchmark switches to Betfair Exchange closing odds; matches without crowds (March 2020 to end of 2020/21) are dropped. Details: [docs/decisions.md](docs/decisions.md)

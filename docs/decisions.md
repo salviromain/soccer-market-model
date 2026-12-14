@@ -256,3 +256,29 @@ The test seasons (2024/25 and 2025/26, 3,503 matches) were opened once, with eve
 - A draw adjustment learned on all seasons up to 2025/26, for example a fitted draw multiplier or a refit of rho on the full history.
 - Lineups and team news, the biggest lever found on Day 12.
 - Both would be decided and recorded before the 2026/27 forward test starts.
+
+## 2026-12-14: Season Monte Carlo (Day 15)
+
+**What it does.** At a given date, it fits the xG Dixon-Coles on everything played before that date, the same way as the walk-forward. It plays each remaining fixture by drawing a scoreline from the model's score grid, and ranks the final table by points, then goal difference, then goals scored. It runs 20,000 simulated seasons. Full report: [season_simulation.md](season_simulation.md).
+
+**Choices:**
+- **Model: the xG Dixon-Coles, not the blend.** It is a team-strength model, so it can price any future fixture from today's ratings. XGBoost would need its form and rest features frozen at today's date. On the test, the xG Dixon-Coles was 0.004 log loss behind the blend.
+- **Rating uncertainty: standard deviation 0.1 in log goals**, chosen on development seasons. Each simulated season shifts every team's attack and defence a little. The effect is tiny: development total log loss is 0.3797 without it and 0.3790 with it.
+- **Head-to-head tie-breaks and point deductions are ignored.** "Bottom 3" is the last three places, even though in Germany and France the third-last place goes to a play-off.
+
+**Evidence from past seasons.** Each season was stopped at 1/4, 1/2 and 3/4. Seasons 2019/20 and 2020/21 were skipped because of no-crowd matches. Results:
+- **Log loss for title, top 4 and bottom 3 is about a fifth lower than a no-model baseline** (every team equally strong) in every group of seasons:
+
+  | Seasons | Model | Baseline |
+  |---|---:|---:|
+  | Development | 0.379 | 0.478 |
+  | Selection | 0.389 | 0.482 |
+  | Test | 0.408 | 0.497 |
+- **The chances are calibrated.** Events given 25–50% happened about 34% of the time, and those given 75–90% about 81–91%.
+- **Average miss on final points, at the halfway point: 5.8 points**, against 9.1 for the baseline.
+
+**2026/27 data added (results up to 7 December 2026):**
+- 657 matches. The four clubs new to our data are Coventry, Elversberg, Le Mans and Racing Santander. Every older season is unchanged.
+- Only Understat archive captures have xG this season (about 20% of matches). The rest use the shots fallback. Rescaling Football-Data's own xG is left to the forward-test setup.
+
+**Title chances now:** PSG 95%, Barcelona 90%, Bayern 80%, Arsenal 65% (Man City 25%), Inter 64% (Roma 16%).

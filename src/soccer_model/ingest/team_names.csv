@@ -6,6 +6,7 @@ D1,Bochum,Bochum,134
 D1,Darmstadt,Darmstadt,102
 D1,Dortmund,Borussia Dortmund,395
 D1,Ein Frankfurt,Eintracht Frankfurt,395
+D1,Elversberg,Elversberg,0
 D1,FC Koln,FC Cologne,327
 D1,Fortuna Dusseldorf,Fortuna Duesseldorf,68
 D1,Freiburg,Freiburg,361
@@ -37,6 +38,7 @@ E0,Brighton,Brighton,342
 E0,Burnley,Burnley,342
 E0,Cardiff,Cardiff,38
 E0,Chelsea,Chelsea,456
+E0,Coventry,Coventry,0
 E0,Crystal Palace,Crystal Palace,456
 E0,Everton,Everton,456
 E0,Fulham,Fulham,228
@@ -78,6 +80,7 @@ F1,Dijon,Dijon,180
 F1,Evian Thonon Gaillard,Evian Thonon Gaillard,38
 F1,Guingamp,Guingamp,190
 F1,Le Havre,Le Havre,72
+F1,Le Mans,Le Mans,0
 F1,Lens,Lens,224
 F1,Lille,Lille,404
 F1,Lorient,Lorient,266
@@ -160,6 +163,7 @@ SP1,Mallorca,Mallorca,228
 SP1,Osasuna,Osasuna,304
 SP1,Oviedo,Real Oviedo,38
 SP1,Real Madrid,Real Madrid,456
+SP1,Santander,Racing Santander,7
 SP1,Sevilla,Sevilla,456
 SP1,Sociedad,Real Sociedad,456
 SP1,Sp Gijon,Sporting Gijon,76

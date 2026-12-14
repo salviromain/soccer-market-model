@@ -118,6 +118,44 @@ def _windows(dates: pd.Series, width: int) -> list[pd.Timestamp]:
     return list(pd.date_range(start, end, freq=f"{width}D"))
 
 
+def fit_as_of(
+    usable: pd.DataFrame,
+    t: pd.Timestamp,
+    season_start: pd.Timestamp,
+    up: set[str],
+    priors: dict[str, TeamPrior],
+    established: list[str],
+    cfg: Config,
+) -> tuple[DixonColes, int]:
+    """Fit one league's Dixon-Coles on its usable matches strictly before `t`."""
+    train = usable[usable["date"] < t]
+    age = (t - train["date"]).dt.days.to_numpy()
+    weight = 0.5 ** (age / cfg.half_life_days)
+    keep = weight >= cfg.min_weight
+    train, weight = train[keep], weight[keep]
+    # A promoted club's earlier spell gets its own name: it rates old opponents only.
+    before = train["date"] < season_start
+    home = train["home_team"].where(
+        ~(before & train["home_team"].isin(up)), train["home_team"] + " [earlier spell]"
+    )
+    away = train["away_team"].where(
+        ~(before & train["away_team"].isin(up)), train["away_team"] + " [earlier spell]"
+    )
+    model = DixonColes.fit(
+        home,
+        away,
+        train["home_goals"],
+        train["away_goals"],
+        weight,
+        priors=priors,
+        anchor=established,
+        shrinkage=cfg.shrinkage,
+        home_target=train["home_target"],
+        away_target=train["away_target"],
+    )
+    return model, len(train)
+
+
 def walk_forward_league(
     league: pd.DataFrame, ts: pd.DataFrame, seasons: Iterable[str], cfg: Config
 ) -> pd.DataFrame:
@@ -145,31 +183,7 @@ def walk_forward_league(
             ]
             if target.empty:
                 continue
-            train = usable[usable["date"] < t]
-            age = (t - train["date"]).dt.days.to_numpy()
-            weight = 0.5 ** (age / cfg.half_life_days)
-            keep = weight >= cfg.min_weight
-            train, weight = train[keep], weight[keep]
-            # A promoted club's earlier spell gets its own name: it rates old opponents only.
-            before = train["date"] < season_start
-            home = train["home_team"].where(
-                ~(before & train["home_team"].isin(up)), train["home_team"] + " [earlier spell]"
-            )
-            away = train["away_team"].where(
-                ~(before & train["away_team"].isin(up)), train["away_team"] + " [earlier spell]"
-            )
-            model = DixonColes.fit(
-                home,
-                away,
-                train["home_goals"],
-                train["away_goals"],
-                weight,
-                priors=priors,
-                anchor=established,
-                shrinkage=cfg.shrinkage,
-                home_target=train["home_target"],
-                away_target=train["away_target"],
-            )
+            model, n_train = fit_as_of(usable, t, season_start, up, priors, established, cfg)
             for r in target.itertuples():
                 missing = {r.home_team, r.away_team} - set(model.teams)
                 if missing:
@@ -183,7 +197,7 @@ def walk_forward_league(
                         "season": season,
                         "date": r.date,
                         "fit_date": t,
-                        "n_train": len(train),
+                        "n_train": n_train,
                         "promoted_basis": basis,
                         "home_promoted": r.home_team in up,
                         "away_promoted": r.away_team in up,

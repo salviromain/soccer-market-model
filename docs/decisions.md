@@ -68,3 +68,7 @@ Matches that were suspended and finished on a later day keep their result, becau
 ## 2026-12-14: Power de-vig confirmed
 
 On 18,421 Pinnacle closing 1X2 lines, the three methods score almost the same overall (log loss 0.9629 to 0.9631), but differ on longshots. For outcomes priced at 10% or less, plain normalisation overstates the chance by 1.12 points (7.10% predicted, 5.98% happened); power by 0.47 points; Shin by 0.58. Power stays the default, as planned. Details: [market_baseline.md](market_baseline.md).
+
+## 2026-12-14: Dixon-Coles validated against penaltyblog
+
+Our Dixon-Coles fit (`models/dixon_coles.py`, maximum likelihood with an analytic gradient) matches penaltyblog 1.13.2 on the same data: home advantage and rho to 4 decimals, log-likelihood equal (EPL 2014/15: -1049.031), and 1X2 probabilities within 0.06 percentage points. penaltyblog's default fit (its analytic gradient) stops slightly short of the optimum (log-likelihood -1049.046; probabilities off by up to 2 points on Bundesliga 2019/20); with its numerical gradient it converges to our solution. Fitted per league-season, the parameters are sensible: median home advantage 1.28x goals, falling from about 1.35x (2014/15) to 1.10x (2024/25); rho negative in 46 of 55 league-seasons. See [dixon_coles_season_fits.md](dixon_coles_season_fits.md).

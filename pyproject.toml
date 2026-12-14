@@ -27,6 +27,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
+    "penaltyblog>=1.13.2",
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
@@ -43,3 +44,4 @@ ignore = ["PD010"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+filterwarnings = ["ignore::DeprecationWarning:penaltyblog.*"]

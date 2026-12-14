@@ -227,3 +227,8 @@ data/
 mlruns/
 .DS_Store
 CLAUDE.md
+
+# Personal recordings
+*.m4a
+*.mp3
+*.wav

@@ -72,3 +72,21 @@ On 18,421 Pinnacle closing 1X2 lines, the three methods score almost the same ov
 ## 2026-12-14: Dixon-Coles validated against penaltyblog
 
 Our Dixon-Coles fit (`models/dixon_coles.py`, maximum likelihood with an analytic gradient) matches penaltyblog 1.13.2 on the same data: home advantage and rho to 4 decimals, log-likelihood equal (EPL 2014/15: -1049.031), and 1X2 probabilities within 0.06 percentage points. penaltyblog's default fit (its analytic gradient) stops slightly short of the optimum (log-likelihood -1049.046; probabilities off by up to 2 points on Bundesliga 2019/20); with its numerical gradient it converges to our solution. Fitted per league-season, the parameters are sensible: median home advantage 1.28x goals, falling from about 1.35x (2014/15) to 1.10x (2024/25); rho negative in 46 of 55 league-seasons. See [dixon_coles_season_fits.md](dixon_coles_season_fits.md).
+
+## 2026-12-14: Promoted teams start as a typical promoted team
+
+**Evidence.** Over 150 promoted team-seasons, promoted sides averaged 1.00 points per game and a goal difference of -0.60 per match in their first season. The teams they replaced had averaged 0.76 points and -0.92 in their last season (too pessimistic as a starting point); an average team gets 1.37 points (too optimistic). Clubs returning to the top flight did no better or worse than newcomers (both 1.00 points per game). 38% of promoted teams went straight back down; 15% finished in the top half.
+
+**Decision.** Each promoted team starts at the average first season of past promoted teams (all five leagues pooled, earlier seasons only, so no look-ahead), measured against this season's established teams: about 28% fewer goals scored and 19% more conceded (2021/22 values). The prior is worth about 6 matches, so a team's own results take over within weeks. A returning club's earlier top-flight spell is kept under a separate name: it still rates old opponents but not the club. In 2015/16 no past promoted team exists in our data, so that season starts from the teams relegated in 2014/15. "Promoted" is judged against the last season we use: clubs that came up during 2020/21 (dropped, no crowds) start 2021/22 as promoted.
+
+## 2026-12-14: Dixon-Coles half-life of 450 days
+
+Walk-forward on the development seasons (2015/16 to 2021/22, 10,385 matches; refit weekly, past matches only), 1X2 log loss by half-life of the time decay:
+
+| Half-life (days) | 90 | 180 | 270 | 365 | 450 | 550 | 730 | 1460 |
+|---|---|---|---|---|---|---|---|---|
+| Log loss | 0.9989 | 0.9853 | 0.9817 | 0.9807 | **0.9806** | 0.9808 | 0.9813 | 0.9827 |
+
+450 days is best, with a flat optimum from about one year to 18 months. On the same matches the market close scores 0.9613, so Dixon-Coles trails it by 0.0195 (the plan's target is within 0.01 to 0.02).
+
+Fitting safeguards (no measurable effect on normal fits): a light pull of every rating towards average worth half a match per team, so fits stay stable when old matches carry almost no weight; scoring rates capped far outside football; and the low-score correction kept positive with a smooth penalty rather than a hard clip.

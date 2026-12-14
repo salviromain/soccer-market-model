@@ -28,6 +28,24 @@ from scipy.stats import poisson
 
 MAX_GOALS = 10
 RHO_BOUNDS = (-0.3, 0.3)
+ETA_CAP = 5.0
+TAU_FLOOR = 0.01
+
+
+@dataclass(frozen=True)
+class TeamPrior:
+    """Where to start a team with little or no data (e.g. just promoted).
+
+    Both offsets are relative to the average of the anchor teams (by default every team
+    without a prior; in practice this season's established teams), in log goals:
+    attack_offset = log(goals scored / anchor average), defence_offset = log(goals conceded /
+    anchor average). strength: roughly how many matches the prior is worth; the team's own
+    results take over as they accumulate.
+    """
+
+    attack_offset: float
+    defence_offset: float
+    strength: float = 6.0
 
 
 @dataclass
@@ -50,9 +68,20 @@ class DixonColes:
         home_goals: pd.Series | np.ndarray,
         away_goals: pd.Series | np.ndarray,
         weights: pd.Series | np.ndarray | None = None,
+        priors: dict[str, TeamPrior] | None = None,
+        anchor: list[str] | None = None,
+        shrinkage: float = 0.0,
     ) -> DixonColes:
+        """Fit by weighted maximum likelihood. Teams in `priors` are pulled towards their
+        prior relative to the `anchor` teams (and can be rated with no matches at all).
+
+        `shrinkage` > 0 pulls every rating lightly towards average (worth roughly that many
+        matches per team). It keeps fits stable when old matches carry almost no weight;
+        0 is plain maximum likelihood.
+        """
         home_teams, away_teams = np.asarray(home_teams), np.asarray(away_teams)
-        teams = sorted(set(home_teams) | set(away_teams))
+        priors = priors or {}
+        teams = sorted(set(home_teams) | set(away_teams) | set(priors))
         index = {t: i for i, t in enumerate(teams)}
         h = np.array([index[t] for t in home_teams])
         a = np.array([index[t] for t in away_teams])
@@ -60,13 +89,14 @@ class DixonColes:
         y = np.asarray(away_goals, dtype=float)
         w = np.ones(len(x)) if weights is None else np.asarray(weights, dtype=float)
         n = len(teams)
+        prior = _prior_arrays(priors, index, n, anchor)
 
         theta0 = np.concatenate([np.zeros(2 * n), [0.25, -0.05]])
         bounds = [(None, None)] * (2 * n + 1) + [RHO_BOUNDS]
         res = minimize(
             neg_log_lik,
             theta0,
-            args=(h, a, x, y, w, n),
+            args=(h, a, x, y, w, n, prior, shrinkage),
             jac=True,
             method="L-BFGS-B",
             bounds=bounds,
@@ -75,8 +105,9 @@ class DixonColes:
         if not res.success:
             raise RuntimeError(f"Dixon-Coles fit did not converge: {res.message}")
         att, dfc, home, rho = _unpack(res.x, n)
-        # Full log-likelihood, including the goals' factorial terms the optimiser can skip.
-        log_lik = -res.fun - (w * (gammaln(x + 1) + gammaln(y + 1))).sum()
+        # Full log-likelihood (without the prior penalty), including factorial terms.
+        data_nll, _ = neg_log_lik(res.x, h, a, x, y, w, n)
+        log_lik = -data_nll - (w * (gammaln(x + 1) + gammaln(y + 1))).sum()
         return cls(teams, att, dfc, float(home), float(rho), float(log_lik), len(x))
 
     # --- Predicting -----------------------------------------------------------------
@@ -103,26 +134,64 @@ def _unpack(theta: np.ndarray, n: int):
     return att, theta[n : 2 * n], theta[2 * n], theta[2 * n + 1]
 
 
-def neg_log_lik(theta, h, a, x, y, w, n):
-    """Weighted negative log-likelihood (without factorial constants) and its gradient.
+def _prior_arrays(priors, index, n, anchor):
+    if not priors:
+        return None
+    idx = np.array([index[t] for t in priors])
+    if anchor is None:
+        others = np.setdiff1d(np.arange(n), idx)
+    else:
+        others = np.array([index[t] for t in anchor if t in index and t not in priors])
+    if len(others) == 0:
+        raise ValueError("no anchor teams: nothing to measure the prior offsets against")
+    return (
+        idx,
+        np.array([p.attack_offset for p in priors.values()]),
+        np.array([p.defence_offset for p in priors.values()]),
+        np.array([p.strength for p in priors.values()]),
+        others,
+    )
+
+
+def neg_log_lik(theta, h, a, x, y, w, n, prior=None, shrinkage=0.0):
+    """Weighted negative log-likelihood (without factorial constants) and its gradient,
+    plus a quadratic penalty pulling teams with a prior towards it.
 
     theta = [attack (n), defence (n), home advantage, rho]; h, a = team indices.
     """
     att, dfc, home, rho = _unpack(theta, n)
-    eta_h = home + att[h] + dfc[a]
-    eta_a = att[a] + dfc[h]
+    raw_h = home + att[h] + dfc[a]
+    raw_a = att[a] + dfc[h]
+    # Cap log-rates far outside football (exp(5) = 148 goals) so a wild trial step in the
+    # line search returns a finite value; real fits never get near the cap.
+    eta_h, eta_a = np.clip(raw_h, -ETA_CAP, ETA_CAP), np.clip(raw_a, -ETA_CAP, ETA_CAP)
     lam, mu = np.exp(eta_h), np.exp(eta_a)
     tau, dtau = _tau_and_grads(x, y, lam, mu, rho)
     ll = w * (np.log(tau) + x * eta_h - lam + y * eta_a - mu)
     # d/d eta_h and d/d eta_a of each match's log-likelihood, then of rho
-    g_h = w * (x - lam + dtau[0] / tau)
-    g_a = w * (y - mu + dtau[1] / tau)
+    g_h = w * (x - lam + dtau[0] / tau) * (np.abs(raw_h) < ETA_CAP)
+    g_a = w * (y - mu + dtau[1] / tau) * (np.abs(raw_a) < ETA_CAP)
     g_rho = (w * dtau[2] / tau).sum()
     g_att = np.bincount(h, g_h, n) + np.bincount(a, g_a, n)
-    g_att = g_att - g_att.mean()  # gradient through the centring
     g_dfc = np.bincount(a, g_h, n) + np.bincount(h, g_a, n)
+    value = ll.sum()
+    if prior is not None:
+        idx, att_off, def_off, k, others = prior
+        r_att = att[idx] - att[others].mean() - att_off
+        r_def = dfc[idx] - dfc[others].mean() - def_off
+        value -= 0.5 * (k * (r_att**2 + r_def**2)).sum()
+        g_att[idx] -= k * r_att
+        np.add.at(g_att, others, (k * r_att).sum() / len(others))
+        g_dfc[idx] -= k * r_def
+        np.add.at(g_dfc, others, (k * r_def).sum() / len(others))
+    if shrinkage:
+        d_dev = dfc - dfc.mean()
+        value -= 0.5 * shrinkage * ((att**2).sum() + (d_dev**2).sum())
+        g_att -= shrinkage * att
+        g_dfc -= shrinkage * d_dev
+    g_att = g_att - g_att.mean()  # gradient through the centring
     grad = np.concatenate([g_att, g_dfc, [g_h.sum(), g_rho]])
-    return -ll.sum(), -grad
+    return -value, -grad
 
 
 def _tau_and_grads(x, y, lam, mu, rho):
@@ -144,7 +213,17 @@ def _tau_and_grads(x, y, lam, mu, rho):
     d_rho[s10] = mu[s10]
     tau[s11] = 1 - rho
     d_rho[s11] = -1.0
-    return np.clip(tau, 1e-10, None), (d_eh, d_ea, d_rho)
+    # tau must stay positive (rho's valid range depends on lam and mu). Below TAU_FLOOR,
+    # continue it smoothly as TAU_FLOOR * exp(tau / TAU_FLOOR - 1): same value and slope at
+    # the floor, never zero. Invalid rho is then heavily penalised but the likelihood has
+    # no cliff for the optimiser to fall off.
+    low = tau < TAU_FLOOR
+    if low.any():
+        slope = np.exp(tau[low] / TAU_FLOOR - 1)
+        tau[low] = TAU_FLOOR * slope
+        for d in (d_eh, d_ea, d_rho):
+            d[low] *= slope
+    return tau, (d_eh, d_ea, d_rho)
 
 
 def score_grid(lam: float, mu: float, rho: float, max_goals: int = MAX_GOALS) -> np.ndarray:

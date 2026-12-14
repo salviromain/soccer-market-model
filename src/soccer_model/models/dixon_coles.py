@@ -71,6 +71,8 @@ class DixonColes:
         priors: dict[str, TeamPrior] | None = None,
         anchor: list[str] | None = None,
         shrinkage: float = 0.0,
+        home_target: pd.Series | np.ndarray | None = None,
+        away_target: pd.Series | np.ndarray | None = None,
     ) -> DixonColes:
         """Fit by weighted maximum likelihood. Teams in `priors` are pulled towards their
         prior relative to the `anchor` teams (and can be rated with no matches at all).
@@ -78,6 +80,10 @@ class DixonColes:
         `shrinkage` > 0 pulls every rating lightly towards average (worth roughly that many
         matches per team). It keeps fits stable when old matches carry almost no weight;
         0 is plain maximum likelihood.
+
+        `home_target` / `away_target` (optional) replace the goals in the scoring-rate part
+        of the likelihood, e.g. a blend of goals and xG. The low-score correction still uses
+        the real score, which is what it describes.
         """
         home_teams, away_teams = np.asarray(home_teams), np.asarray(away_teams)
         priors = priors or {}
@@ -87,6 +93,8 @@ class DixonColes:
         a = np.array([index[t] for t in away_teams])
         x = np.asarray(home_goals, dtype=float)
         y = np.asarray(away_goals, dtype=float)
+        xt = x if home_target is None else np.asarray(home_target, dtype=float)
+        yt = y if away_target is None else np.asarray(away_target, dtype=float)
         w = np.ones(len(x)) if weights is None else np.asarray(weights, dtype=float)
         n = len(teams)
         prior = _prior_arrays(priors, index, n, anchor)
@@ -96,7 +104,7 @@ class DixonColes:
         res = minimize(
             neg_log_lik,
             theta0,
-            args=(h, a, x, y, w, n, prior, shrinkage),
+            args=(h, a, x, y, w, n, prior, shrinkage, xt, yt),
             jac=True,
             method="L-BFGS-B",
             bounds=bounds,
@@ -106,8 +114,8 @@ class DixonColes:
             raise RuntimeError(f"Dixon-Coles fit did not converge: {res.message}")
         att, dfc, home, rho = _unpack(res.x, n)
         # Full log-likelihood (without the prior penalty), including factorial terms.
-        data_nll, _ = neg_log_lik(res.x, h, a, x, y, w, n)
-        log_lik = -data_nll - (w * (gammaln(x + 1) + gammaln(y + 1))).sum()
+        data_nll, _ = neg_log_lik(res.x, h, a, x, y, w, n, xt=xt, yt=yt)
+        log_lik = -data_nll - (w * (gammaln(xt + 1) + gammaln(yt + 1))).sum()
         return cls(teams, att, dfc, float(home), float(rho), float(log_lik), len(x))
 
     # --- Predicting -----------------------------------------------------------------
@@ -153,12 +161,16 @@ def _prior_arrays(priors, index, n, anchor):
     )
 
 
-def neg_log_lik(theta, h, a, x, y, w, n, prior=None, shrinkage=0.0):
+def neg_log_lik(theta, h, a, x, y, w, n, prior=None, shrinkage=0.0, xt=None, yt=None):
     """Weighted negative log-likelihood (without factorial constants) and its gradient,
     plus a quadratic penalty pulling teams with a prior towards it.
 
     theta = [attack (n), defence (n), home advantage, rho]; h, a = team indices.
+    x, y = goals (used by the low-score correction); xt, yt = what the scoring rates are
+    fitted to (default: the goals themselves).
     """
+    xt = x if xt is None else xt
+    yt = y if yt is None else yt
     att, dfc, home, rho = _unpack(theta, n)
     raw_h = home + att[h] + dfc[a]
     raw_a = att[a] + dfc[h]
@@ -167,10 +179,10 @@ def neg_log_lik(theta, h, a, x, y, w, n, prior=None, shrinkage=0.0):
     eta_h, eta_a = np.clip(raw_h, -ETA_CAP, ETA_CAP), np.clip(raw_a, -ETA_CAP, ETA_CAP)
     lam, mu = np.exp(eta_h), np.exp(eta_a)
     tau, dtau = _tau_and_grads(x, y, lam, mu, rho)
-    ll = w * (np.log(tau) + x * eta_h - lam + y * eta_a - mu)
+    ll = w * (np.log(tau) + xt * eta_h - lam + yt * eta_a - mu)
     # d/d eta_h and d/d eta_a of each match's log-likelihood, then of rho
-    g_h = w * (x - lam + dtau[0] / tau) * (np.abs(raw_h) < ETA_CAP)
-    g_a = w * (y - mu + dtau[1] / tau) * (np.abs(raw_a) < ETA_CAP)
+    g_h = w * (xt - lam + dtau[0] / tau) * (np.abs(raw_h) < ETA_CAP)
+    g_a = w * (yt - mu + dtau[1] / tau) * (np.abs(raw_a) < ETA_CAP)
     g_rho = (w * dtau[2] / tau).sum()
     g_att = np.bincount(h, g_h, n) + np.bincount(a, g_a, n)
     g_dfc = np.bincount(a, g_h, n) + np.bincount(h, g_a, n)

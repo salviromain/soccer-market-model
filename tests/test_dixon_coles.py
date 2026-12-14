@@ -117,3 +117,53 @@ def test_matches_penaltyblog(league):
         np.testing.assert_allclose(
             [mine["home"], mine["draw"], mine["away"]], g.home_draw_away, atol=1e-3
         )
+
+
+def test_gradient_with_separate_targets(league):
+    df, _, _ = league
+    df = df.head(300)
+    teams = sorted(set(df.home_team) | set(df.away_team))
+    idx = {t: i for i, t in enumerate(teams)}
+    h, a = df.home_team.map(idx).to_numpy(), df.away_team.map(idx).to_numpy()
+    x, y = df.home_goals.to_numpy(float), df.away_goals.to_numpy(float)
+    rng = np.random.default_rng(2)
+    xt, yt = x * 0.5 + rng.uniform(0, 2, len(x)), y * 0.5 + rng.uniform(0, 2, len(y))
+    n = len(teams)
+    theta = rng.normal(0, 0.2, 2 * n + 2)
+    theta[-1] = -0.1
+    args = (h, a, x, y, np.ones(len(x)), n, None, 0.0, xt, yt)
+    _, analytic = dc.neg_log_lik(theta, *args)
+    numeric = approx_fprime(theta, lambda t: dc.neg_log_lik(t, *args)[0], 1e-7)
+    np.testing.assert_allclose(analytic, numeric, rtol=1e-4, atol=1e-4)
+
+
+def test_fitting_to_expected_goals_recovers_ratings_closely():
+    """xG's promise in its purest form: a target with no finishing luck pins ratings down
+    far better than goals do (same matches, same scores for the low-score correction)."""
+    df, attack, defence = simulate_league(seasons=1, seed=3)
+    idx = {f"T{i:02d}": i for i in range(len(attack))}
+    hi, ai = df.home_team.map(idx), df.away_team.map(idx)
+    lam = np.exp(TRUE_HOME + attack[hi] + defence[ai])
+    mu = np.exp(attack[ai] + defence[hi])
+    goals = fit(df)
+    exp = DixonColes.fit(
+        df.home_team,
+        df.away_team,
+        df.home_goals,
+        df.away_goals,
+        home_target=lam,
+        away_target=mu,
+    )
+    order = [int(t[1:]) for t in goals.teams]
+    err_goals = np.abs(goals.attack - attack[order]).mean()
+    err_exp = np.abs(exp.attack - attack[order]).mean()
+    assert err_exp < 0.01 < err_goals
+    same = DixonColes.fit(
+        df.home_team,
+        df.away_team,
+        df.home_goals,
+        df.away_goals,
+        home_target=df.home_goals,
+        away_target=df.away_goals,
+    )
+    assert same.attack == pytest.approx(goals.attack)

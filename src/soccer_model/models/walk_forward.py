@@ -43,6 +43,8 @@ class Config:
     min_weight: float = 0.01  # older matches are dropped from the fit
     shrinkage: float = 0.5  # light pull to average, keeps thin-data fits stable
     window_days: int = 7
+    xg_weight: float = 0.0  # scoring rates fitted to (1 - w) * goals + w * xG; 0 = goals only
+    xg_column: str = "xg"  # "xg" or "npxg"
 
 
 # --- Promoted-team prior -------------------------------------------------------------
@@ -120,6 +122,8 @@ def walk_forward_league(
     league: pd.DataFrame, ts: pd.DataFrame, seasons: Iterable[str], cfg: Config
 ) -> pd.DataFrame:
     """Predictions for one league's `seasons`. `ts` = team_seasons over all leagues."""
+    if "home_target" not in league.columns:
+        league = add_targets(league, cfg)
     league = league.sort_values("date")
     div = league["div"].iloc[0]
     usable = league[league["exclude_reason"].isna()]
@@ -163,6 +167,8 @@ def walk_forward_league(
                 priors=priors,
                 anchor=established,
                 shrinkage=cfg.shrinkage,
+                home_target=train["home_target"],
+                away_target=train["away_target"],
             )
             for r in target.itertuples():
                 missing = {r.home_team, r.away_team} - set(model.teams)
@@ -200,9 +206,28 @@ def _run_league(args):
     return walk_forward_league(league, ts, seasons, cfg)
 
 
+def add_targets(matches: pd.DataFrame, cfg: Config) -> pd.DataFrame:
+    """What the scoring rates are fitted to: (1 - w) * goals + w * xG. Missing xG is
+    estimated from shots and shots on target (the formula fitted on 2014/15 only)."""
+    from soccer_model.features.build import fill_xg, fit_xg_proxy, team_matches
+
+    m = matches.copy()
+    if cfg.xg_weight == 0:
+        m["home_target"], m["away_target"] = m["home_goals"], m["away_goals"]
+        return m
+    tm = team_matches(m)
+    filled = fill_xg(tm, fit_xg_proxy(tm)).set_index(["match_id", "is_home"])
+    col = f"{cfg.xg_column}_for"
+    for side, is_home in (("home", 1), ("away", 0)):
+        xg = m["match_id"].map(filled.xs(is_home, level="is_home")[col])
+        m[f"{side}_target"] = (1 - cfg.xg_weight) * m[f"{side}_goals"] + cfg.xg_weight * xg
+    return m
+
+
 def walk_forward(
     matches: pd.DataFrame, seasons: Iterable[str], cfg: Config, parallel: bool = True
 ) -> pd.DataFrame:
+    matches = add_targets(matches, cfg)
     ts = team_seasons(matches)
     jobs = [(g, ts, list(seasons), cfg) for _, g in matches.groupby("div")]
     if parallel:
@@ -212,6 +237,8 @@ def walk_forward(
         parts = [_run_league(j) for j in jobs]
     preds = pd.concat(parts, ignore_index=True)
     preds["half_life_days"] = cfg.half_life_days
+    preds["xg_weight"] = cfg.xg_weight
+    preds["xg_column"] = cfg.xg_column
     return preds
 
 
@@ -231,6 +258,8 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--matches", type=Path, default=MATCHES_PATH)
     parser.add_argument("--half-lives", type=float, nargs="+", default=[Config.half_life_days])
+    parser.add_argument("--xg-weights", type=float, nargs="+", default=[Config.xg_weight])
+    parser.add_argument("--xg-column", default=Config.xg_column, choices=["xg", "npxg"])
     parser.add_argument("--seasons", nargs="+", default=DEV_SEASONS)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args(argv)
@@ -240,9 +269,13 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("the test seasons are locked until Day 14")
     results, all_preds = [], []
     for h in args.half_lives:
-        preds = walk_forward(matches, args.seasons, Config(half_life_days=h))
-        all_preds.append(preds)
-        results.append({"half_life_days": h, **score(preds, matches)})
+        for w in args.xg_weights:
+            cfg = Config(half_life_days=h, xg_weight=w, xg_column=args.xg_column)
+            preds = walk_forward(matches, args.seasons, cfg)
+            all_preds.append(preds)
+            results.append(
+                {"half_life_days": h, "xg_weight": w, "xg": args.xg_column, **score(preds, matches)}
+            )
         print(results[-1])
     pd.concat(all_preds, ignore_index=True).to_parquet(args.out, index=False)
     print(pd.DataFrame(results).to_string(index=False))

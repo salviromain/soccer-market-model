@@ -1,0 +1,169 @@
+div,fd_name,understat_name,evidence
+D1,Augsburg,Augsburg,395
+D1,Bayern Munich,Bayern Munich,395
+D1,Bielefeld,Arminia Bielefeld,68
+D1,Bochum,Bochum,134
+D1,Darmstadt,Darmstadt,102
+D1,Dortmund,Borussia Dortmund,395
+D1,Ein Frankfurt,Eintracht Frankfurt,395
+D1,FC Koln,FC Cologne,327
+D1,Fortuna Dusseldorf,Fortuna Duesseldorf,68
+D1,Freiburg,Freiburg,361
+D1,Greuther Furth,Greuther Fuerth,34
+D1,Hamburg,Hamburger SV,156
+D1,Hannover,Hannover 96,135
+D1,Heidenheim,FC Heidenheim,89
+D1,Hertha,Hertha Berlin,306
+D1,Hoffenheim,Hoffenheim,395
+D1,Holstein Kiel,Holstein Kiel,33
+D1,Ingolstadt,Ingolstadt,68
+D1,Leverkusen,Bayer Leverkusen,394
+D1,M'gladbach,Borussia M.Gladbach,395
+D1,Mainz,Mainz 05,394
+D1,Nurnberg,Nuernberg,34
+D1,Paderborn,Paderborn,68
+D1,RB Leipzig,RasenBallsport Leipzig,327
+D1,Schalke 04,Schalke 04,272
+D1,St Pauli,St. Pauli,55
+D1,Stuttgart,VfB Stuttgart,327
+D1,Union Berlin,Union Berlin,224
+D1,Werder Bremen,Werder Bremen,361
+D1,Wolfsburg,Wolfsburg,395
+E0,Arsenal,Arsenal,456
+E0,Aston Villa,Aston Villa,342
+E0,Bournemouth,Bournemouth,342
+E0,Brentford,Brentford,190
+E0,Brighton,Brighton,342
+E0,Burnley,Burnley,342
+E0,Cardiff,Cardiff,38
+E0,Chelsea,Chelsea,456
+E0,Crystal Palace,Crystal Palace,456
+E0,Everton,Everton,456
+E0,Fulham,Fulham,228
+E0,Huddersfield,Huddersfield,76
+E0,Hull,Hull,76
+E0,Ipswich,Ipswich,38
+E0,Leeds,Leeds,152
+E0,Leicester,Leicester,380
+E0,Liverpool,Liverpool,456
+E0,Luton,Luton,38
+E0,Man City,Manchester City,456
+E0,Man United,Manchester United,456
+E0,Middlesbrough,Middlesbrough,38
+E0,Newcastle,Newcastle United,418
+E0,Norwich,Norwich,114
+E0,Nott'm Forest,Nottingham Forest,152
+E0,QPR,Queens Park Rangers,38
+E0,Sheffield United,Sheffield United,114
+E0,Southampton,Southampton,380
+E0,Stoke,Stoke,152
+E0,Sunderland,Sunderland,152
+E0,Swansea,Swansea,152
+E0,Tottenham,Tottenham,456
+E0,Watford,Watford,228
+E0,West Brom,West Bromwich Albion,190
+E0,West Ham,West Ham,456
+E0,Wolves,Wolverhampton Wanderers,304
+F1,Ajaccio,Ajaccio,38
+F1,Ajaccio GFCO,GFC Ajaccio,38
+F1,Amiens,Amiens,104
+F1,Angers,Angers,332
+F1,Auxerre,Auxerre,76
+F1,Bastia,SC Bastia,113
+F1,Bordeaux,Bordeaux,294
+F1,Brest,Brest,213
+F1,Caen,Caen,189
+F1,Clermont,Clermont Foot,110
+F1,Dijon,Dijon,180
+F1,Evian Thonon Gaillard,Evian Thonon Gaillard,38
+F1,Guingamp,Guingamp,190
+F1,Le Havre,Le Havre,72
+F1,Lens,Lens,224
+F1,Lille,Lille,404
+F1,Lorient,Lorient,266
+F1,Lyon,Lyon,402
+F1,Marseille,Marseille,404
+F1,Metz,Metz,256
+F1,Monaco,Monaco,404
+F1,Montpellier,Montpellier,400
+F1,Nancy,Nancy,38
+F1,Nantes,Nantes,403
+F1,Nice,Nice,404
+F1,Nimes,Nimes,104
+F1,Paris FC,Paris FC,4
+F1,Paris SG,Paris Saint Germain,403
+F1,Reims,Reims,324
+F1,Rennes,Rennes,404
+F1,St Etienne,Saint-Etienne,328
+F1,Strasbourg,Strasbourg,288
+F1,Toulouse,Toulouse,327
+F1,Troyes,Troyes,152
+I1,Atalanta,Atalanta,455
+I1,Benevento,Benevento,76
+I1,Bologna,Bologna,418
+I1,Brescia,Brescia,38
+I1,Cagliari,Cagliari,380
+I1,Carpi,Carpi,38
+I1,Cesena,Cesena,38
+I1,Chievo,Chievo,190
+I1,Como,Como,75
+I1,Cremonese,Cremonese,76
+I1,Crotone,Crotone,114
+I1,Empoli,Empoli,303
+I1,Fiorentina,Fiorentina,455
+I1,Frosinone,Frosinone,114
+I1,Genoa,Genoa,418
+I1,Inter,Inter,456
+I1,Juventus,Juventus,454
+I1,Lazio,Lazio,455
+I1,Lecce,Lecce,189
+I1,Milan,AC Milan,456
+I1,Monza,Monza,114
+I1,Napoli,Napoli,456
+I1,Palermo,Palermo,114
+I1,Parma,Parma,38
+I1,Parma,Parma Calcio 1913,189
+I1,Pescara,Pescara,37
+I1,Pisa,Pisa,38
+I1,Roma,Roma,454
+I1,Salernitana,Salernitana,114
+I1,Sampdoria,Sampdoria,342
+I1,Sassuolo,Sassuolo,417
+I1,Spal,SPAL 2013,114
+I1,Spezia,Spezia,114
+I1,Torino,Torino,455
+I1,Udinese,Udinese,454
+I1,Venezia,Venezia,75
+I1,Verona,Verona,379
+SP1,Alaves,Alaves,342
+SP1,Almeria,Almeria,114
+SP1,Ath Bilbao,Athletic Club,456
+SP1,Ath Madrid,Atletico Madrid,456
+SP1,Barcelona,Barcelona,456
+SP1,Betis,Real Betis,418
+SP1,Cadiz,Cadiz,152
+SP1,Celta,Celta Vigo,456
+SP1,Cordoba,Cordoba,38
+SP1,Eibar,Eibar,266
+SP1,Elche,Elche,190
+SP1,Espanol,Espanyol,380
+SP1,Getafe,Getafe,418
+SP1,Girona,Girona,228
+SP1,Granada,Granada,266
+SP1,Huesca,SD Huesca,76
+SP1,La Coruna,Deportivo La Coruna,152
+SP1,Las Palmas,Las Palmas,190
+SP1,Leganes,Leganes,190
+SP1,Levante,Levante,304
+SP1,Malaga,Malaga,152
+SP1,Mallorca,Mallorca,228
+SP1,Osasuna,Osasuna,304
+SP1,Oviedo,Real Oviedo,38
+SP1,Real Madrid,Real Madrid,456
+SP1,Sevilla,Sevilla,456
+SP1,Sociedad,Real Sociedad,456
+SP1,Sp Gijon,Sporting Gijon,76
+SP1,Valencia,Valencia,456
+SP1,Valladolid,Real Valladolid,190
+SP1,Vallecano,Rayo Vallecano,304
+SP1,Villarreal,Villarreal,456

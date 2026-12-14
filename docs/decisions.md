@@ -14,7 +14,7 @@ Calls made during the build, with the evidence behind them. Coverage numbers: [f
 
 **Decisions.**
 
-1. **Benchmark (the market we grade against):** de-vigged Pinnacle closing odds up to January 2026, de-vigged Betfair Exchange closing odds after that, and for the 2026/27 forward test. On the overlap (2024/25 to January 2026, about 2,650 matches with both) we report how closely the two agree, to justify the switch.
+1. **Benchmark (the market we grade against):** de-vigged Pinnacle closing odds up to January 2026, de-vigged Betfair Exchange closing odds after that, and for the 2026/27 forward test. On the overlap (2024/25 to January 2026, 2,649 matches with both) the two agree closely: their de-vigged probabilities differ by 0.56 percentage points per outcome on average, and Betfair's closing line scores marginally better (1X2 log loss 0.9603 vs 0.9608). See [market_baseline.md](market_baseline.md).
 2. **Bet price (the odds a backtest bet is placed at):** the best pre-closing price across bookmakers (`BbMx*` columns to 2018/19, `Max*` from 2019/20). This is optimistic: it assumes access to every bookmaker and no account limits. The write-up must say so.
 3. **Matches with no benchmark** (the 111 above): still predicted, left out of market comparisons and the betting backtest.
 4. **Over/Under 2.5:** evaluated against the market from 2019/20 only, since Pinnacle O/U odds start there. The goals models still train on every season.
@@ -64,3 +64,7 @@ Calls made during the build, with the evidence behind them. Coverage numbers: [f
 Matches that were suspended and finished on a later day keep their result, because it was decided on the pitch (e.g. Udinese 1-2 Roma, April 2024, finished 11 days after Evan Ndicka collapsed).
 
 **Match table** (`data/processed/matches.parquet`, built by `ingest/matches.py`): 21,589 matches, 21,192 with Understat xG, 2,294 excluded for no crowd and 3 for awarded results. Team names are mapped through the reviewed `src/soccer_model/ingest/team_names.csv` (168 rows; Parma has two Understat names, before and after its 2015 refounding).
+
+## 2026-12-14: Power de-vig confirmed
+
+On 18,421 Pinnacle closing 1X2 lines, the three methods score almost the same overall (log loss 0.9629 to 0.9631), but differ on longshots. For outcomes priced at 10% or less, plain normalisation overstates the chance by 1.12 points (7.10% predicted, 5.98% happened); power by 0.47 points; Shin by 0.58. Power stays the default, as planned. Details: [market_baseline.md](market_baseline.md).

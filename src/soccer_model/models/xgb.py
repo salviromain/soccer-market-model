@@ -232,3 +232,36 @@ def log_loss_1x2(preds: pd.DataFrame) -> float:
     )
     p = preds[["p_home", "p_draw", "p_away"]].to_numpy()
     return float(-np.log(np.clip(p[np.arange(len(p)), y], 1e-15, 1)).mean())
+
+
+CONFIG_PATH = Path(__file__).with_name("xgb_config.json")
+PREDICTIONS = Path("data/processed/predictions_xgb.parquet")
+
+
+def load_config(path: Path = CONFIG_PATH, **overrides) -> XgbConfig:
+    import json
+
+    params = json.loads(path.read_text())
+    return XgbConfig(**{**params, **overrides})
+
+
+def main() -> None:
+    """Rerun the walk-forward with the saved settings over development + selection seasons."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    from soccer_model.models.walk_forward import DEV_SEASONS, SELECTION_SEASONS
+
+    feats = pd.read_parquet(FEATURES_PATH)
+    cfg = load_config(n_jobs=4)
+    with ProcessPoolExecutor(max_workers=2) as pool:
+        dev = pool.submit(walk_forward, feats, DEV_SEASONS, cfg)
+        sel = pool.submit(walk_forward, feats, SELECTION_SEASONS, cfg, ["2122"])
+        dev, sel = dev.result(), sel.result()
+    sel = sel[~sel["warmup"]]
+    pd.concat([dev, sel], ignore_index=True).to_parquet(PREDICTIONS, index=False)
+    print(f"development {log_loss_1x2(dev):.4f}  selection {log_loss_1x2(sel):.4f}")
+    print(f"wrote {PREDICTIONS}")
+
+
+if __name__ == "__main__":
+    main()

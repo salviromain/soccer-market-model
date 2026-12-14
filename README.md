@@ -28,5 +28,6 @@ uv run pytest
 - Dixon-Coles vs the closing line, by league, with calibration charts: [docs/evaluation_dc.md](docs/evaluation_dc.md)
 - Does xG beat goals? Dixon-Coles on a goals-xG blend vs goals only: [docs/xg_dixon_coles.md](docs/xg_dixon_coles.md)
 - XGBoost goals model, tuned time-ordered on the selection seasons (runs logged to MLflow): [docs/xgb_tuning.md](docs/xgb_tuning.md)
+- Every model vs the pre-closing and closing lines, draw reliability, and where the gap comes from: [docs/model_comparison.md](docs/model_comparison.md)
 - Match features (Elo, form, rest days including European games), all as of before kick-off: `src/soccer_model/features/build.py`. European fixtures come from a FBref copy (to 2023/24) and Wikipedia (qualifiers, and everything from 2024/25)
 - Pinnacle odds stop in January 2026, so the benchmark switches to Betfair Exchange closing odds; matches without crowds (March 2020 to end of 2020/21) are dropped. Details: [docs/decisions.md](docs/decisions.md)

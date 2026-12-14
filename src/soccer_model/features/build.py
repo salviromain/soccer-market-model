@@ -332,6 +332,73 @@ def rest_features(
     )
 
 
+# --- Stakes (end-of-season motivation) --------------------------------------------------
+
+STAKES = ["games_left", "d_title", "d_top4", "d_top6", "d_safety", "live_cuts"]
+
+
+def stakes_features(tm: pd.DataFrame, matches: pd.DataFrame) -> pd.DataFrame:
+    """Where a team stands in the league table before kick-off, and what is still at stake.
+
+    For four cuts in the table (title: 1st; Champions League: top 4; Europe: top 6; safety:
+    above the relegation and play-off places, i.e. the bottom 3), the signed distance in
+    points to the cut (positive = above it, measured to the midpoint between the last team
+    in and the first team out), games left, and how many cuts are still within reach
+    (|distance| <= 3 x games left). A team with no live cut has nothing left to play for.
+
+    Uses only matches on earlier dates. Every league result counts, including no-crowd
+    matches, which were real results.
+    """
+    res = []
+    for side, other in (("home", "away"), ("away", "home")):
+        pts = np.select(
+            [
+                matches[f"{side}_goals"] > matches[f"{other}_goals"],
+                matches[f"{side}_goals"] == matches[f"{other}_goals"],
+            ],
+            [3, 1],
+            0,
+        )
+        res.append(
+            pd.DataFrame(
+                {
+                    "div": matches["div"],
+                    "season": matches["season"],
+                    "date": matches["date"],
+                    "team": matches[f"{side}_team"],
+                    "pts": pts,
+                }
+            )
+        )
+    res = pd.concat(res, ignore_index=True)
+    out = pd.DataFrame(np.nan, index=tm.index, columns=STAKES)
+    for (div, season), g in res.groupby(["div", "season"]):
+        rows = tm[(tm["div"] == div) & (tm["season"] == season)]
+        if rows.empty:
+            continue
+        n = g["team"].nunique()
+        games = 2 * (n - 1)
+        daily = g.pivot_table(index="date", columns="team", values="pts", aggfunc="sum")
+        counts = g.pivot_table(index="date", columns="team", values="pts", aggfunc="size")
+        before = daily.fillna(0).cumsum().shift(1).fillna(0)  # points before each date
+        played = counts.fillna(0).cumsum().shift(1).fillna(0)
+        table = np.sort(before.to_numpy(), axis=1)[:, ::-1]  # points by position, per date
+        cuts = {"d_title": 1, "d_top4": 4, "d_top6": 6, "d_safety": n - 3}
+        date_pos = before.index.get_indexer(rows["date"])
+        team_pos = before.columns.get_indexer(rows["team"])
+        pts = before.to_numpy()[date_pos, team_pos]
+        left = games - played.to_numpy()[date_pos, team_pos]
+        live = np.zeros(len(rows))
+        for name, k in cuts.items():
+            line = (table[date_pos, k - 1] + table[date_pos, k]) / 2
+            d = pts - line
+            out.loc[rows.index, name] = d
+            live += np.abs(d) <= 3 * left
+        out.loc[rows.index, "games_left"] = left
+        out.loc[rows.index, "live_cuts"] = live
+    return out
+
+
 # --- Assembly --------------------------------------------------------------------------
 
 
@@ -357,6 +424,7 @@ def build(
             elo_features(tm, promoted, cfg),
             form_features(tm, promoted, cfg),
             rest_features(tm, matches, european, cfg),
+            stakes_features(tm, matches),
         ],
         axis=1,
     )
@@ -364,6 +432,7 @@ def build(
         ["elo", "promoted", "matches_played"]
         + form_columns(cfg.half_lives)
         + ["rest_league_days", "rest_days", "europe_since_last"]
+        + STAKES
     )
     opp = own[["match_id", "team", *feature_cols]].rename(
         columns={"team": "opp", **{c: f"opp_{c}" for c in feature_cols}}

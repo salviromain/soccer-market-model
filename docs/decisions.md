@@ -90,3 +90,18 @@ Walk-forward on the development seasons (2015/16 to 2021/22, 10,385 matches; ref
 450 days is best, with a flat optimum from about one year to 18 months. On the same matches the market close scores 0.9613, so Dixon-Coles trails it by 0.0195 (the plan's target is within 0.01 to 0.02).
 
 Fitting safeguards (no measurable effect on normal fits): a light pull of every rating towards average worth half a match per team, so fits stay stable when old matches carry almost no weight; scoring rates capped far outside football; and the low-score correction kept positive with a smooth penalty rather than a hard clip.
+
+## 2026-12-14: Week 1 gate, Dixon-Coles vs the closing line
+
+**Result.** On 10,383 development-season matches, Dixon-Coles trails the de-vigged close by **+0.0194 log loss (95% CI +0.0158 to +0.0230)**. The market is better in every league, and every league's interval excludes zero. The gap is smallest in the EPL (+0.0146) and largest in Serie A (+0.0259). The point estimate sits inside the plan's target band (0.01 to 0.02), but the interval reaches 0.023. On Over/Under 2.5 (2019/20 and 2021/22, 3,079 matches) the gap is +0.0130 (CI +0.0078 to +0.0178), and the model ties the market in the EPL (-0.0019, CI -0.0125 to +0.0088). Full report: [evaluation_dc.md](evaluation_dc.md).
+
+**Calibration.** Home and away forecasts are as well calibrated as luck allows (ECE about 1.1%, against a luck level of about 1.1%). The weak spot is low-scoring games, where the model is too sure:
+- **Draws:** when the model calls a draw most likely (32.6% on average), it happens 28.6% of the time.
+- **Over 2.5:** when the model gives over 2.5 its lowest chance (32.4%), it happens 40.3% of the time.
+
+This is what xG (Day 10) and XGBoost (Day 11) should improve.
+
+**Method choices.**
+- Intervals come from a paired bootstrap of matches (2,000 resamples).
+- Calibration uses 10 equal-count bins, because draw forecasts sit in a narrow 15% to 35% band.
+- ECE is shown next to the "luck level" a perfectly calibrated forecaster would show on the same matches.

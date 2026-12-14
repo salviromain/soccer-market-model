@@ -144,3 +144,23 @@ Pure xG is barely better than goals; the mix beats both. xG removes finishing lu
 **Test (selection seasons 2022/23 and 2023/24, 3,578 matches, never used for any choice).** The blend scores 0.9821 against 0.9856 for goals-only: **-0.0036 (95% CI -0.0058 to -0.0013)**. xG helps in 4 of 5 leagues (most in La Liga, -0.0078); Serie A is flat (+0.0005). Against the closing line, the gap shrinks from +0.0222 to +0.0186. Full tables: [xg_dixon_coles.md](xg_dixon_coles.md).
 
 **Decision.** The xG blend (w = 0.5) becomes the Dixon-Coles model to beat for XGBoost. Its predictions are in `data/processed/predictions_dcxg.parquet` (development and selection seasons).
+
+## 2026-12-14: XGBoost goals model (Day 11)
+
+**Method.** One XGBoost model (Poisson objective) predicts each team's goals from the Day 9 features. Home and away rates feed a scoreline grid with the Dixon-Coles low-score correction; rho is estimated from the model's own earlier out-of-sample predictions only. Walk-forward: refitted every 28 days on all matches before the window (features are as of kick-off, so a month-old model still sees each team's latest form). A leakage test changes every future goal and checks earlier predictions stay identical.
+
+**Tuning (decided: 60 random candidates, 1X2 log loss, pooled vs per league both tried).** Each candidate is a full time-ordered walk-forward over the selection seasons (2022/23 and 2023/24, 3,578 matches); 2021/22 is predicted first only to estimate rho. All runs are logged to MLflow.
+- The search is flat at the top: best 0.9765, 5th best 0.9769, median 0.9790, the default settings 0.9776.
+- Chosen: depth 4, learning rate 0.02, 800 trees, min child weight 1, subsample 0.8, column sample 0.8, L2 5, no time decay (`src/soccer_model/models/xgb_config.json`). No time decay won in all of the top 10.
+- One pooled model beats one model per league clearly (0.9765 vs 0.9824): five times the data matters more than league-specific fits.
+
+**How it compares (1X2 log loss, paired bootstrap 95% CI).**
+
+| Seasons | XGBoost | xG Dixon-Coles | Gap | Market | XGBoost minus market |
+|---|---:|---:|---|---:|---|
+| Development (not used to tune XGBoost), 10,383 | 0.9772 | 0.9778 | -0.0007 [-0.0031, +0.0020] | 0.9613 | +0.0159 [+0.0128, +0.0190] |
+| Selection (used to tune XGBoost), 3,578 | 0.9765 | 0.9821 | -0.0055 [-0.0091, -0.0020] | 0.9634 | +0.0131 [+0.0086, +0.0173] |
+
+On the seasons XGBoost never saw while tuning, it ties the xG Dixon-Coles. The selection-season win is flattered by tuning on those seasons. The locked test (Day 14) decides.
+
+**What it uses.** Elo win expectancy carries 40% of the total gain, then recent xG and npxG (about 6% each) and shots on target. Rest days, European games and the promoted flag get well under 1% each, consistent with the Day 9 finding of no measurable fatigue effect. Details: [xgb_tuning.md](xgb_tuning.md).

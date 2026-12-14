@@ -1,0 +1,13 @@
+{
+  "n_estimators": 800,
+  "max_depth": 4,
+  "learning_rate": 0.02,
+  "min_child_weight": 1.0,
+  "subsample": 0.8,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 5.0,
+  "half_life_days": null,
+  "refit_days": 28,
+  "pooled": true,
+  "seed": 0
+}

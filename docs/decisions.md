@@ -105,3 +105,24 @@ This is what xG (Day 10) and XGBoost (Day 11) should improve.
 - Intervals come from a paired bootstrap of matches (2,000 resamples).
 - Calibration uses 10 equal-count bins, because draw forecasts sit in a narrow 15% to 35% band.
 - ECE is shown next to the "luck level" a perfectly calibrated forecaster would show on the same matches.
+
+## 2026-12-14: Match features (Day 9)
+
+One row per team per match, using only what was known before kick-off (`features/build.py`, output `data/processed/features.parquet`). A leakage test changes every result and stat from a cutoff date on, and adds fake European games after it. Every feature up to the cutoff stays identical.
+
+**Rest days include European games.** Only league fixtures are in Football-Data, so a team that played on Wednesday in Europe would look fully rested on Saturday. Before 2025 this happens before 8.9% of team-matches. On 2015/16 to 2021/22 there was no measurable fatigue effect: after a European game on 3 days' rest, teams did +0.07 goal difference better than Dixon-Coles expected (±0.11, 962 cases). European games are added anyway, so the models can find an effect if one exists. Sources:
+- 2014/15 to 2023/24: the FBref results copy (worldfootballR_data). It stops in February 2025 and has no qualifying rounds.
+- Qualifying rounds in every season, and everything from 2024/25: Wikipedia's competition pages (qualifying, league phase, knockout phase, final), refreshed in the forward test. Some seasons keep qualifying matches on linked sub-pages, which are followed. Team names map to Football-Data's through the reviewed `src/soccer_model/ingest/european_team_names.csv`.
+- Check: from September to December 2024, when both sources were live, they agree on all 216 big-5 European matches. Neither has a match the other lacks.
+- Result: 4,422 European team-matches of big-5 clubs since July 2014. A European game comes before 8% to 10% of team-matches up to 2023/24, and 12% to 13% from 2024/25 (the new format has more matches).
+- Domestic cups (FA Cup, Copa del Rey...) are not included.
+
+**Form over 5 and 20 matches.** Exponentially weighted averages of goals, xG, npxG, shots and shots on target, for and against. A 20-match half-life predicted next-match goal difference best (R² 0.235; 3 matches 0.195, 80 matches 0.228). Adding 5 matches barely helped (0.2351 vs 0.2349), but both go in and XGBoost decides. A team's history runs across seasons while it stays up.
+
+**Promoted teams start from a typical promoted team,** as in Dixon-Coles: last season's league averages times the ratio past promoted teams achieved in their first season (earlier seasons only), worth 6 matches. Their Elo starts at the average end-of-first-season rating of past promoted teams (about 100 points below average).
+
+**Elo:** per league, goal-difference weighted (World Football Elo margin rule), centred on 1500 every summer. Tuned on the development seasons by the squared error of the expected result: K = 12, home advantage 60 points, 90% of a rating kept over the summer (flat optimum: K 12 to 15, home 60 to 65).
+
+**Missing xG** (802 of 38,584 team-matches, almost all Bundesliga and Ligue 1 2025/26): estimated from shots and shots on target, xG = -0.04 + 0.049 x shots + 0.168 x on target. The formula is fitted on 2014/15 only, so it uses nothing from later seasons. It is rough (correlation 0.73 with real xG per match, mean error 0.48), so each form average also carries the share of estimated matches in it.
+
+**Rescaling Football-Data's xG is postponed** until 2026/27 enters the match table (forward test). No season in the history needs it.

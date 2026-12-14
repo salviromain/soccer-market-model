@@ -40,7 +40,7 @@ Calls made during the build, with the evidence behind them. Coverage numbers: [f
 
 | Seasons | Source | Coverage |
 |---|---|---|
-| 2014/15 to 2024/25 | [worldfootballR_data](https://github.com/JaseZiv/worldfootballR_data/releases/tag/understat_shots) copy of Understat's shots | All leagues; 16 matches missing |
+| 2014/15 to 2024/25 | [worldfootballR_data](https://github.com/JaseZiv/worldfootballR_data/releases/tag/understat_shots) copy of Understat's shots | All leagues; 14 matches missing |
 | 2025/26 | Internet Archive captures of Understat's league data | EPL, La Liga, Serie A complete; Bundesliga 188 of 306; Ligue 1 only the first 36 matches |
 | 2026/27 onward | Football-Data `HxG` / `AxG` | Every match, but a different xG model |
 

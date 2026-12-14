@@ -200,3 +200,29 @@ On the seasons XGBoost never saw while tuning, it ties the xG Dixon-Coles. The s
 - **Team news.** The gap more than doubles when the price moves late, which is the market learning lineups and injuries. Confirmed lineups for the forward test would be the biggest single lever.
 - **Motivation.** The stakes effect is real but thin in the data; a dedicated model for end-of-season matches could do better than one tree model.
 - **Market-anchored betting.** Since the model adds nothing on top of the price, a betting model should start from the pre-closing price and learn only adjustments (team news, motivation), instead of comparing two independent forecasts.
+
+## 2026-12-14: Pre-registered betting rules (Day 13)
+
+**Locked in before the test seasons open:** [config/betting_rule.yaml](../config/betting_rule.yaml). Day 14 runs these rules once on 2024/25 and 2025/26, unchanged, and reports every number. A test (`test_pre_registered_rules_are_unchanged`) fails if the file drifts.
+
+| Rule | Role | Bets on | Price | Edge | Odds |
+|---|---|---|---|---:|---|
+| model | primary | final blend | best across bookmakers | > 5% | 1.01 to 4.0 |
+| shopping | control | market's own fair pre-closing price, no model | best across bookmakers | > 2% | 1.01 to 10 |
+| shopping_bet365 | control | same | Bet365 only | > 2% | 1.01 to 10 |
+
+All rules: 1X2 and Over/Under 2.5, scored separately; quarter Kelly capped at 2% of the bankroll per bet; at most one outcome per match and market. **Pass mark for the model:** mean closing-line value (CLV) with the lower end of its 95% interval above 0, in each market.
+
+**Evidence (development 2015/16 to 2021/22 / selection 2022/23 to 2023/24; full tables in [betting_backtest.md](betting_backtest.md)):**
+- **The model loses.** At the chosen rule, 1X2 ROI is -5.0% [-8.7%, -1.3%] / -4.3% [-10.4%, +1.7%]. CLV is +0.4% [+0.2%, +0.6%] on development, but -1.0% [-1.4%, -0.6%] on selection. Over/Under ROI is -1.8% / -5.3%, with negative CLV in both. Every edge threshold (2%, 5%, 10%) loses.
+- **Why a 5% edge and an odds cap of 4.0.** The thresholds hardly differ. Long shots lose most: with the 5% edge on selection, ROI is -9.3% uncapped against -4.3% capped. The capped versions were the only ones that beat the close on development. Big disagreements on outsiders are mostly the model missing what the market knows.
+- **Price shopping is where the paper profit is.** The control uses no model, only the best price against the market's fair price. On 1X2 it makes +6.5% [+3.0%, +10.0%] / +6.4% [-2.3%, +15.3%], with CLV of about +3.4% in both period sets. At Bet365 alone the opportunity almost disappears: 327 bets in six seasons instead of 4,118, ROI +4.0% [-17.5%, +26.2%] and CLV +0.4% [-0.8%, +1.7%]. The profit sits in the single most generous quote out of dozens, which may be stale or limited, so it is not a forecasting edge.
+- **Why controls.** If the model rule shows a profit on the test, the controls show how much of it comes from cheap prices rather than from the forecast. This keeps the optimistic best-price assumption honest.
+
+**Small choices:**
+- Bet365 prices were added to the match table (`b365_pre_*`); all existing columns were checked unchanged. Bet365 has O/U prices only from 2019/20.
+- The bankroll compounds daily, with no cap on a day's total stakes.
+- ROI intervals resample bets as independent.
+
+**Considered and dropped:**
+- A market-anchored rule: pre-closing^1.12 x model^-0.14, fitted on development. It made +4.9% on both period sets, but it fades the model, and its profit is the same price-shopping effect.

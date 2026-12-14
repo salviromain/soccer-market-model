@@ -1,0 +1,64 @@
+# Pre-registered betting rules.
+#
+# Written and committed on 2026-12-14 (Day 13), BEFORE the test seasons were opened.
+# Day 14 runs exactly these rules once on the test seasons, unchanged, and reports every
+# number below whatever it shows. Chosen on the development and selection seasons only:
+# evidence in docs/betting_backtest.md, reasoning in docs/decisions.md.
+
+registered: 2026-12-14
+test_seasons: ["2425", "2526"]
+
+# Main question: when the model disagrees with the market, does it get a better price
+# than the closing line (CLV)? CLV is the main test because it is far less noisy than
+# profit; ROI is reported with its interval as well.
+success:
+  rule: model
+  metric: clv  # mean of price taken x de-vigged closing probability - 1, over the bets
+  pass_if: lower end of the 95% bootstrap interval above 0, in each market separately
+  also_reported: [bets, avg_odds, hit_rate, roi_95ci, clv_positive_share, final_bankroll, max_drawdown]
+
+# Probabilities:
+#   blend       = 50/50 average of xG Dixon-Coles and XGBoost (docs/model_comparison.md)
+#   market_pre  = the pre-closing line itself, de-vigged (power): Pinnacle, else Betfair Exchange
+# Prices:
+#   best   = best pre-closing price across bookmakers (Football-Data Max/BbMx): optimistic
+#   b365   = Bet365 pre-closing price: one bookmaker a bettor could really use
+# Stakes: quarter Kelly, capped at 2% of the bankroll per bet; bankroll compounds daily.
+# At most one bet per match and market (the outcome with the biggest edge).
+# Edge = probability x price - 1; a bet needs edge > min_edge and min_odds <= price <= max_odds.
+
+rules:
+  - name: model
+    role: primary
+    probabilities: blend
+    price: best
+    markets: [1x2, ou]
+    min_edge: 0.05
+    min_odds: 1.01
+    max_odds: 4.0
+    kelly_fraction: 0.25
+    max_stake: 0.02
+
+  # Controls: no model at all. They bet wherever a bookmaker's price beats the market's own
+  # fair price, to show how much of any profit comes from price differences, not forecasts.
+  - name: shopping
+    role: control
+    probabilities: market_pre
+    price: best
+    markets: [1x2, ou]
+    min_edge: 0.02
+    min_odds: 1.01
+    max_odds: 10.0
+    kelly_fraction: 0.25
+    max_stake: 0.02
+
+  - name: shopping_bet365
+    role: control
+    probabilities: market_pre
+    price: b365
+    markets: [1x2, ou]
+    min_edge: 0.02
+    min_odds: 1.01
+    max_odds: 10.0
+    kelly_fraction: 0.25
+    max_stake: 0.02

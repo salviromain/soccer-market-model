@@ -75,6 +75,12 @@ COLUMNS: dict[str, list[str]] = {
     "best_pre_a": ["MaxA", "BbMxA"],
     "best_pre_over": ["Max>2.5", "BbMx>2.5"],
     "best_pre_under": ["Max<2.5", "BbMx<2.5"],
+    # Bet365 pre-closing (one real bookmaker: a realism check on the best price)
+    "b365_pre_h": ["B365H"],
+    "b365_pre_d": ["B365D"],
+    "b365_pre_a": ["B365A"],
+    "b365_pre_over": ["B365>2.5"],
+    "b365_pre_under": ["B365<2.5"],
     # Market average closing
     "avg_close_h": ["AvgCH"],
     "avg_close_d": ["AvgCD"],

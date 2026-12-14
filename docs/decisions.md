@@ -164,3 +164,39 @@ Pure xG is barely better than goals; the mix beats both. xG removes finishing lu
 On the seasons XGBoost never saw while tuning, it ties the xG Dixon-Coles. The selection-season win is flattered by tuning on those seasons. The locked test (Day 14) decides.
 
 **What it uses.** Elo win expectancy carries 40% of the total gain, then recent xG and npxG (about 6% each) and shots on target. Rest days, European games and the promoted flag get well under 1% each, consistent with the Day 9 finding of no measurable fatigue effect. Details: [xgb_tuning.md](xgb_tuning.md).
+
+## 2026-12-14: Final model = 50/50 blend with stakes features; where the gap comes from (Day 12)
+
+**Diagnosis first.** Splitting the XGBoost-minus-closing-line gap by situation (development and selection seasons) showed:
+- **May is the worst month** (+0.035, against +0.011 to +0.016 in every other month).
+- **Matches where one team has nothing left to play for** have a gap of +0.036, against +0.015 elsewhere.
+- **Late team news hurts most:** when the price moved more than 6 points between pre-closing and closing, the gap is +0.026.
+
+**Decided before the test seasons open:** add stakes features and use a 50/50 blend.
+- **Stakes features:** from an as-of league table, the signed points distance to four cuts (title, top 4, top 6, safety), games left, and how many cuts are still within reach. Every league result counts, including no-crowd matches. XGBoost was retrained with the same settings, without re-tuning. Effect on 1X2 log loss:
+  - development: -0.0010 [-0.0019, -0.0003];
+  - selection: +0.0006 [-0.0003, +0.0016].
+
+  A small real gain on development, neutral on selection (where the old settings were tuned, which flatters them). The effect in nothing-at-stake matches is real, but they are only 3% of the data, and XGBoost recovers little of it: the gap there falls from +0.033 to +0.030 on development.
+- **Blend:** 0.5 x XGBoost + 0.5 x xG Dixon-Coles, weight chosen on development (0.25: 0.9757, 0.5: 0.9746, 0.75: 0.9747). It beats XGBoost alone on development (-0.0015 [-0.0029, -0.0002]) and ties it on selection (+0.0008 [-0.0010, +0.0026]). This is the model the locked test and the betting backtest use (`data/processed/predictions_blend.parquet`).
+
+**Comparison (1X2 log loss; full tables, O/U and draw reliability in [model_comparison.md](model_comparison.md)).**
+
+| Forecaster | Development (10,370) | Selection (3,578) |
+|---|---:|---:|
+| Dixon-Coles, goals | 0.9809 | 0.9856 |
+| Dixon-Coles, xG blend | 0.9781 | 0.9821 |
+| XGBoost | 0.9764 | 0.9772 |
+| **Blend (final)** | **0.9748** | **0.9779** |
+| Market, pre-closing | 0.9636 | 0.9660 |
+| Market, closing | 0.9614 | 0.9635 |
+
+- **Market gap:** the blend trails the close by 0.013 to 0.015, inside the plan's 0.01 to 0.02 band. It trails the pre-closing line by 0.011 to 0.012, so it does not reach the plan's "matching the pre-closing line" bar.
+- **Calibration:** the blend has the best draw calibration on development (draw ECE 0.75%; the luck level is about 1%).
+
+**The model knows nothing the market does not.** Combining the two as p proportional to market^a x model^b (fitted on development, scored on selection) gives the model a *negative* weight (b about -0.13), and the combination does not beat the market: -0.0004 [-0.0009, +0.0001] for the pre-closing line, -0.0003 [-0.0008, +0.0003] for the close. Expect betting on every disagreement to lose to the margin; Day 13 tests it properly.
+
+**Improvements for later (not before the test):**
+- **Team news.** The gap more than doubles when the price moves late, which is the market learning lineups and injuries. Confirmed lineups for the forward test would be the biggest single lever.
+- **Motivation.** The stakes effect is real but thin in the data; a dedicated model for end-of-season matches could do better than one tree model.
+- **Market-anchored betting.** Since the model adds nothing on top of the price, a betting model should start from the pre-closing price and learn only adjustments (team news, motivation), instead of comparing two independent forecasts.

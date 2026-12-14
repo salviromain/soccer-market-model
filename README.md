@@ -58,6 +58,15 @@ Checked by stopping every past season at a quarter, half and three quarters of t
 
 Details and full tables: [docs/season_simulation.md](docs/season_simulation.md).
 
+## Dashboard
+
+A small Streamlit app with the 2026/27 title, top-4 and bottom-3 chances, the model against the market on the locked test, and the betting result, all with interactive charts. It reads only the summaries in `app/exports/`.
+
+```bash
+uv run python -m soccer_model.dashboard.export          # refresh the summaries
+uv run --group app streamlit run app/streamlit_app.py   # open it locally
+```
+
 ## How I tried not to fool myself
 
 - **Walk-forward only.** Dixon-Coles refits every week and XGBoost every 28 days, each on matches before the forecast date. Leakage tests edit future results and check that earlier forecasts do not change.

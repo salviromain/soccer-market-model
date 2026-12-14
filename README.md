@@ -30,5 +30,6 @@ uv run pytest
 - XGBoost goals model, tuned time-ordered on the selection seasons (runs logged to MLflow): [docs/xgb_tuning.md](docs/xgb_tuning.md)
 - Every model vs the pre-closing and closing lines, draw reliability, and where the gap comes from: [docs/model_comparison.md](docs/model_comparison.md)
 - Betting backtest and the pre-registered rules ([config/betting_rule.yaml](config/betting_rule.yaml)): [docs/betting_backtest.md](docs/betting_backtest.md)
+- Locked test (2024/25, 2025/26), opened once: [docs/test_results.md](docs/test_results.md)
 - Match features (Elo, form, rest days including European games), all as of before kick-off: `src/soccer_model/features/build.py`. European fixtures come from a FBref copy (to 2023/24) and Wikipedia (qualifiers, and everything from 2024/25)
 - Pinnacle odds stop in January 2026, so the benchmark switches to Betfair Exchange closing odds; matches without crowds (March 2020 to end of 2020/21) are dropped. Details: [docs/decisions.md](docs/decisions.md)

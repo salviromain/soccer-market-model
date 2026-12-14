@@ -258,8 +258,12 @@ def results_table(bets: dict, group: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def bankroll_figure(bets_by_group: dict, path: Path = FIGURE) -> None:
-    """1X2 bankroll (log scale) of each rule, development then selection seasons."""
+def bankroll_figure(
+    bets_by_group: dict,
+    path: Path = FIGURE,
+    title: str = "1X2 bankroll, quarter Kelly capped at 2% a bet (2015/16 to 2023/24, no 2020/21)",
+) -> None:
+    """1X2 bankroll (log scale) of each rule, season groups in order."""
     fig, ax = plt.subplots(figsize=(10, 4.4), facecolor="white")
     _style(ax)
     ax.set_yscale("log")
@@ -282,12 +286,13 @@ def bankroll_figure(bets_by_group: dict, path: Path = FIGURE) -> None:
             fontsize=9,
             color=TEXT,
         )
-    start = bets_by_group["Selection"][("model", "1x2")]["date"].min()
-    ax.axvline(start, color=TEXT_2, linewidth=0.8, zorder=1)
-    ax.text(start, ax.get_ylim()[1], "  selection seasons", va="top", fontsize=9, color=TEXT_2)
+    if "Selection" in bets_by_group:
+        start = bets_by_group["Selection"][("model", "1x2")]["date"].min()
+        ax.axvline(start, color=TEXT_2, linewidth=0.8, zorder=1)
+        ax.text(start, ax.get_ylim()[1], "  selection seasons", va="top", fontsize=9, color=TEXT_2)
     ax.set_ylabel("Bankroll (start = 1, log scale)", color=TEXT_2, fontsize=9)
     ax.set_title(
-        "1X2 bankroll, quarter Kelly capped at 2% a bet (2015/16 to 2023/24, no 2020/21)",
+        title,
         color=TEXT,
         fontsize=11,
         loc="left",

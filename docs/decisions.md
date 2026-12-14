@@ -226,3 +226,33 @@ All rules: 1X2 and Over/Under 2.5, scored separately; quarter Kelly capped at 2%
 
 **Considered and dropped:**
 - A market-anchored rule: pre-closing^1.12 x model^-0.14, fitted on development. It made +4.9% on both period sets, but it fades the model, and its profit is the same price-shopping effect.
+
+## 2026-12-14: Locked test opened once (Day 14)
+
+The test seasons (2024/25 and 2025/26, 3,503 matches) were opened once, with every setting fixed beforehand. The forecasts are saved in `data/processed/predictions_test_*.parquet`. `test_set.predict` refuses to run again, so later runs only re-render the report. Full results: [test_results.md](test_results.md).
+
+**Week 2 gate:**
+
+| Check | Target | Test result | |
+|---|---|---|---|
+| Gap to closing line (1X2 log loss) | 0.01 to 0.02 | +0.0114 [+0.0066, +0.0161] | pass |
+| 1X2 calibration (worst outcome) | ECE about 2% or less | home 2.73% (luck level 2.00%) | miss |
+| Draw calibration | near the diagonal | 2.07% (luck level 1.90%) | miss, at the luck level |
+| Gap to pre-closing line | matching is a strong result | +0.0096 [+0.0056, +0.0138] | miss |
+| Pre-registered model bets, CLV | 95% CI above 0 | 1X2 -2.0% [-2.5%, -1.5%]; O/U -3.0% [-3.4%, -2.5%] | miss |
+
+**Reading:**
+- **The forecasting goal is met and held up out of sample.** The gap to the close was 0.013 on development, 0.015 on selection and 0.011 on the test.
+- **The home miss is shared with the market.** In 2024/25 home teams won 42.0% of matches, while the model expected 44.3% and the market 44.6%.
+- **The draw shortfall is the model's own.** It has forecast about one point fewer draws than happened since 2021/22.
+- **The model adds nothing to the market.** In the combination test it again gets a negative weight: b = -0.18 with the pre-closing line, -0.15 with the close.
+- **The pre-registered betting rule fails, as the backtest said it would.** 1X2: 1,266 bets, ROI -11.5% [-18.6%, -4.7%].
+- **The controls behave as before.** At the best price they beat the close (+2.8% CLV on 1X2). At Bet365 they find almost nothing (26 bets).
+- **XGBoost alone did slightly better than the blend** (0.9781 vs 0.9791), within the noise. The blend stays the model of record because it was chosen beforehand.
+
+**Not changed after seeing the test:** no model, weight or rule was refitted on these seasons. Gate thresholds were applied as written in the plan, strictly ("about 2%" read as 2.00%).
+
+**Allowed for the 2026/27 forward test (new data, so no leakage):**
+- A draw adjustment learned on all seasons up to 2025/26, for example a fitted draw multiplier or a refit of rho on the full history.
+- Lineups and team news, the biggest lever found on Day 12.
+- Both would be decided and recorded before the 2026/27 forward test starts.

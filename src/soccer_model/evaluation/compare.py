@@ -125,11 +125,11 @@ def per_match(p: pd.DataFrame, y: np.ndarray, cols: list[str]) -> np.ndarray:
     return scoring.log_loss(p[cols].to_numpy(), y)
 
 
-def score_table(f, matches, cols, label) -> pd.DataFrame:
+def score_table(f, matches, cols, label, groups=None) -> pd.DataFrame:
     """Mean scores per forecaster and season group on the matches every forecaster priced."""
     ids = common_ids(f, cols)
     rows = []
-    for group, seasons in GROUPS.items():
+    for group, seasons in (groups or GROUPS).items():
         g = ids[matches.loc[ids, "season"].isin(seasons)]
         if cols == P12:
             y = scoring.result_index(matches.loc[g, "result"])
@@ -165,12 +165,14 @@ def pool(params, market: np.ndarray, model: np.ndarray) -> np.ndarray:
     return e / e.sum(axis=1, keepdims=True)
 
 
-def information_test(f, matches, model="blend") -> pd.DataFrame:
+def information_test(
+    f, matches, model="blend", fit_seasons=DEV_SEASONS, score_seasons=SELECTION_SEASONS
+) -> pd.DataFrame:
     """Fit the pool on development seasons; on the selection seasons, does market + model
     beat the market alone? If the model's weight b is not positive, it adds nothing."""
     ids = common_ids(f, P12)
-    dev = ids[matches.loc[ids, "season"].isin(DEV_SEASONS)]
-    sel = ids[matches.loc[ids, "season"].isin(SELECTION_SEASONS)]
+    dev = ids[matches.loc[ids, "season"].isin(fit_seasons)]
+    sel = ids[matches.loc[ids, "season"].isin(score_seasons)]
     yd = scoring.result_index(matches.loc[dev, "result"])
     ys = scoring.result_index(matches.loc[sel, "result"])
     rows = []
@@ -295,20 +297,18 @@ def _ci(t) -> str:
 
 def _table(t: pd.DataFrame, extra: list[str]) -> list[str]:
     head = (
-        "| Forecaster | Matches | Log loss | "
-        + " | ".join(extra)
-        + " | vs pre-closing | vs closing |"
+        "| Forecaster | Matches | Log loss |"
+        + "".join(f" {c} |" for c in extra)
+        + " vs pre-closing | vs closing |"
     )
     sep = "|---|---:|---:|" + "---:|" * len(extra) + "---|---|"
     lines = [head, sep]
     for _, r in t.iterrows():
-        cells = []
-        for c in extra:
-            cells.append(f"{r[c]:.2%}" if c == "draw_ece" else f"{r[c]:.4f}")
+        cells = "".join(f" {r[c]:.2%} |" if c == "draw_ece" else f" {r[c]:.4f} |" for c in extra)
         lines.append(
-            f"| {r['forecaster']} | {r['matches']:,} | {r['log_loss']:.4f} | "
-            + " | ".join(cells)
-            + f" | {_ci(r['vs_pre'])} | {_ci(r['vs_close'])} |"
+            f"| {r['forecaster']} | {r['matches']:,} | {r['log_loss']:.4f} |"
+            + cells
+            + f" {_ci(r['vs_pre'])} | {_ci(r['vs_close'])} |"
         )
     return lines
 

@@ -1,0 +1,201 @@
+source,div,name,team
+fbref,D1,Augsburg,Augsburg
+fbref,D1,Bayern Munich,Bayern Munich
+fbref,D1,Dortmund,Dortmund
+fbref,D1,Eint Frankfurt,Ein Frankfurt
+fbref,D1,Freiburg,Freiburg
+fbref,D1,Gladbach,M'gladbach
+fbref,D1,Heidenheim,Heidenheim
+fbref,D1,Hertha BSC,Hertha
+fbref,D1,Hoffenheim,Hoffenheim
+fbref,D1,Köln,FC Koln
+fbref,D1,Leverkusen,Leverkusen
+fbref,D1,M'Gladbach,M'gladbach
+fbref,D1,Mainz 05,Mainz
+fbref,D1,RB Leipzig,RB Leipzig
+fbref,D1,Schalke 04,Schalke 04
+fbref,D1,Stuttgart,Stuttgart
+fbref,D1,Union Berlin,Union Berlin
+fbref,D1,Wolfsburg,Wolfsburg
+fbref,E0,Arsenal,Arsenal
+fbref,E0,Aston Villa,Aston Villa
+fbref,E0,Brighton,Brighton
+fbref,E0,Chelsea,Chelsea
+fbref,E0,Everton,Everton
+fbref,E0,Leicester City,Leicester
+fbref,E0,Liverpool,Liverpool
+fbref,E0,Manchester City,Man City
+fbref,E0,Manchester Utd,Man United
+fbref,E0,Newcastle Utd,Newcastle
+fbref,E0,Southampton,Southampton
+fbref,E0,Tottenham,Tottenham
+fbref,E0,West Ham,West Ham
+fbref,E0,Wolves,Wolves
+fbref,F1,Bordeaux,Bordeaux
+fbref,F1,Brest,Brest
+fbref,F1,Guingamp,Guingamp
+fbref,F1,Lens,Lens
+fbref,F1,Lille,Lille
+fbref,F1,Lyon,Lyon
+fbref,F1,Marseille,Marseille
+fbref,F1,Monaco,Monaco
+fbref,F1,Nantes,Nantes
+fbref,F1,Nice,Nice
+fbref,F1,Paris S-G,Paris SG
+fbref,F1,Rennes,Rennes
+fbref,F1,Saint-Étienne,St Etienne
+fbref,F1,Toulouse,Toulouse
+fbref,I1,Atalanta,Atalanta
+fbref,I1,Bologna,Bologna
+fbref,I1,Fiorentina,Fiorentina
+fbref,I1,Inter,Inter
+fbref,I1,Juventus,Juventus
+fbref,I1,Lazio,Lazio
+fbref,I1,Milan,Milan
+fbref,I1,Napoli,Napoli
+fbref,I1,Roma,Roma
+fbref,I1,Sassuolo,Sassuolo
+fbref,I1,Torino,Torino
+fbref,SP1,Athletic Club,Ath Bilbao
+fbref,SP1,Atlético Madrid,Ath Madrid
+fbref,SP1,Barcelona,Barcelona
+fbref,SP1,Betis,Betis
+fbref,SP1,Celta Vigo,Celta
+fbref,SP1,Espanyol,Espanol
+fbref,SP1,Getafe,Getafe
+fbref,SP1,Girona,Girona
+fbref,SP1,Granada,Granada
+fbref,SP1,Real Madrid,Real Madrid
+fbref,SP1,Real Sociedad,Sociedad
+fbref,SP1,Sevilla,Sevilla
+fbref,SP1,Valencia,Valencia
+fbref,SP1,Villarreal,Villarreal
+wikipedia,D1,1. FC Heidenheim,Heidenheim
+wikipedia,D1,1. FC Köln,FC Koln
+wikipedia,D1,1. FC Union Berlin,Union Berlin
+wikipedia,D1,1. FSV Mainz 05,Mainz
+wikipedia,D1,Bayer 04 Leverkusen,Leverkusen
+wikipedia,D1,Bayer Leverkusen,Leverkusen
+wikipedia,D1,Bayern Munich,Bayern Munich
+wikipedia,D1,Borussia Dortmund,Dortmund
+wikipedia,D1,Borussia Mönchengladbach,M'gladbach
+wikipedia,D1,Eintracht Frankfurt,Ein Frankfurt
+wikipedia,D1,FC Bayern Munich,Bayern Munich
+wikipedia,D1,Hertha BSC,Hertha
+wikipedia,D1,Mainz 05,Mainz
+wikipedia,D1,RB Leipzig,RB Leipzig
+wikipedia,D1,SC Freiburg,Freiburg
+wikipedia,D1,TSG 1899 Hoffenheim,Hoffenheim
+wikipedia,D1,TSG Hoffenheim,Hoffenheim
+wikipedia,D1,Union Berlin,Union Berlin
+wikipedia,D1,VfB Stuttgart,Stuttgart
+wikipedia,D1,VfL Wolfsburg,Wolfsburg
+wikipedia,E0,AFC Bournemouth,Bournemouth
+wikipedia,E0,Arsenal,Arsenal
+wikipedia,E0,Arsenal F.C.,Arsenal
+wikipedia,E0,Aston Villa,Aston Villa
+wikipedia,E0,Aston Villa F.C.,Aston Villa
+wikipedia,E0,Brighton & Hove Albion,Brighton
+wikipedia,E0,Brighton & Hove Albion F.C.,Brighton
+wikipedia,E0,Burnley,Burnley
+wikipedia,E0,Burnley F.C.,Burnley
+wikipedia,E0,Chelsea,Chelsea
+wikipedia,E0,Chelsea F.C.,Chelsea
+wikipedia,E0,Crystal Palace,Crystal Palace
+wikipedia,E0,Crystal Palace F.C.,Crystal Palace
+wikipedia,E0,Everton,Everton
+wikipedia,E0,Everton F.C.,Everton
+wikipedia,E0,Hull City A.F.C.,Hull
+wikipedia,E0,Liverpool,Liverpool
+wikipedia,E0,Liverpool F.C.,Liverpool
+wikipedia,E0,Manchester City,Man City
+wikipedia,E0,Manchester City F.C.,Man City
+wikipedia,E0,Manchester United,Man United
+wikipedia,E0,Manchester United F.C.,Man United
+wikipedia,E0,Newcastle United,Newcastle
+wikipedia,E0,Newcastle United F.C.,Newcastle
+wikipedia,E0,Nottingham Forest,Nott'm Forest
+wikipedia,E0,Nottingham Forest F.C.,Nott'm Forest
+wikipedia,E0,Southampton,Southampton
+wikipedia,E0,Southampton F.C.,Southampton
+wikipedia,E0,Sunderland A.F.C.,Sunderland
+wikipedia,E0,Tottenham Hotspur,Tottenham
+wikipedia,E0,Tottenham Hotspur F.C.,Tottenham
+wikipedia,E0,West Ham United,West Ham
+wikipedia,E0,West Ham United F.C.,West Ham
+wikipedia,E0,Wolverhampton Wanderers,Wolves
+wikipedia,E0,Wolverhampton Wanderers F.C.,Wolves
+wikipedia,F1,AS Monaco FC,Monaco
+wikipedia,F1,AS Saint-Étienne,St Etienne
+wikipedia,F1,Bordeaux,Bordeaux
+wikipedia,F1,Brest,Brest
+wikipedia,F1,FC Girondins de Bordeaux,Bordeaux
+wikipedia,F1,Lens,Lens
+wikipedia,F1,Lille,Lille
+wikipedia,F1,Lille OSC,Lille
+wikipedia,F1,Lyon,Lyon
+wikipedia,F1,Marseille,Marseille
+wikipedia,F1,Monaco,Monaco
+wikipedia,F1,Nice,Nice
+wikipedia,F1,OGC Nice,Nice
+wikipedia,F1,Olympique Lyonnais,Lyon
+wikipedia,F1,Olympique de Marseille,Marseille
+wikipedia,F1,Paris Saint-Germain,Paris SG
+wikipedia,F1,Paris Saint-Germain FC,Paris SG
+wikipedia,F1,RC Lens,Lens
+wikipedia,F1,RC Strasbourg Alsace,Strasbourg
+wikipedia,F1,Rennes,Rennes
+wikipedia,F1,Saint-Étienne,St Etienne
+wikipedia,F1,Stade Brestois 29,Brest
+wikipedia,F1,Stade Rennais FC,Rennes
+wikipedia,F1,Stade de Reims,Reims
+wikipedia,F1,Strasbourg,Strasbourg
+wikipedia,I1,AC Milan,Milan
+wikipedia,I1,ACF Fiorentina,Fiorentina
+wikipedia,I1,AS Roma,Roma
+wikipedia,I1,Atalanta,Atalanta
+wikipedia,I1,Atalanta BC,Atalanta
+wikipedia,I1,Bologna,Bologna
+wikipedia,I1,Bologna FC 1909,Bologna
+wikipedia,I1,Como 1907,Como
+wikipedia,I1,Fiorentina,Fiorentina
+wikipedia,I1,Inter Milan,Inter
+wikipedia,I1,Juventus,Juventus
+wikipedia,I1,Juventus FC,Juventus
+wikipedia,I1,Lazio,Lazio
+wikipedia,I1,Milan,Milan
+wikipedia,I1,Napoli,Napoli
+wikipedia,I1,Roma,Roma
+wikipedia,I1,SS Lazio,Lazio
+wikipedia,I1,SSC Napoli,Napoli
+wikipedia,I1,Sampdoria,Sampdoria
+wikipedia,I1,Sassuolo,Sassuolo
+wikipedia,I1,Torino,Torino
+wikipedia,I1,Torino FC,Torino
+wikipedia,I1,UC Sampdoria,Sampdoria
+wikipedia,I1,US Sassuolo Calcio,Sassuolo
+wikipedia,SP1,Athletic Bilbao,Ath Bilbao
+wikipedia,SP1,Atlético Madrid,Ath Madrid
+wikipedia,SP1,Barcelona,Barcelona
+wikipedia,SP1,CA Osasuna,Osasuna
+wikipedia,SP1,Celta Vigo,Celta
+wikipedia,SP1,Espanyol,Espanol
+wikipedia,SP1,FC Barcelona,Barcelona
+wikipedia,SP1,Getafe,Getafe
+wikipedia,SP1,Getafe CF,Getafe
+wikipedia,SP1,Girona FC,Girona
+wikipedia,SP1,Granada CF,Granada
+wikipedia,SP1,Osasuna,Osasuna
+wikipedia,SP1,RC Celta de Vigo,Celta
+wikipedia,SP1,RCD Espanyol,Espanol
+wikipedia,SP1,Rayo Vallecano,Vallecano
+wikipedia,SP1,Real Betis,Betis
+wikipedia,SP1,Real Madrid,Real Madrid
+wikipedia,SP1,Real Madrid CF,Real Madrid
+wikipedia,SP1,Real Sociedad,Sociedad
+wikipedia,SP1,Sevilla,Sevilla
+wikipedia,SP1,Sevilla FC,Sevilla
+wikipedia,SP1,Valencia,Valencia
+wikipedia,SP1,Valencia CF,Valencia
+wikipedia,SP1,Villarreal,Villarreal
+wikipedia,SP1,Villarreal CF,Villarreal

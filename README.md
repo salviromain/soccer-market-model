@@ -26,4 +26,5 @@ uv run pytest
 - xG per league and season: [docs/xg_coverage.md](docs/xg_coverage.md) (Understat is offline; xG comes from surviving copies)
 - How good the market is (the bar to beat): [docs/market_baseline.md](docs/market_baseline.md)
 - Dixon-Coles vs the closing line, by league, with calibration charts: [docs/evaluation_dc.md](docs/evaluation_dc.md)
+- Match features (Elo, form, rest days including European games), all as of before kick-off: `src/soccer_model/features/build.py`. European fixtures come from a FBref copy (to 2023/24) and Wikipedia (qualifiers, and everything from 2024/25)
 - Pinnacle odds stop in January 2026, so the benchmark switches to Betfair Exchange closing odds; matches without crowds (March 2020 to end of 2020/21) are dropped. Details: [docs/decisions.md](docs/decisions.md)

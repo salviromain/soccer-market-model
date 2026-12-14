@@ -36,25 +36,25 @@ Seasons with market O/U prices only (2019/20 onwards).
 
 ### Development seasons
 
-| Forecaster | Matches | Log loss |  | vs pre-closing | vs closing |
+| Forecaster | Matches | Log loss | vs pre-closing | vs closing |
 |---|---:|---:|---|---|
-| Dixon-Coles (goals) | 3,075 | 0.6772 |  | +0.0094 [+0.0048, +0.0138] | +0.0130 [+0.0077, +0.0179] |
-| Dixon-Coles (xG blend) | 3,075 | 0.6736 |  | +0.0058 [+0.0020, +0.0094] | +0.0093 [+0.0051, +0.0134] |
-| XGBoost | 3,075 | 0.6719 |  | +0.0042 [+0.0003, +0.0080] | +0.0077 [+0.0035, +0.0118] |
-| Blend (final model) | 3,075 | 0.6710 |  | +0.0033 [+0.0001, +0.0063] | +0.0068 [+0.0032, +0.0104] |
-| Market, pre-closing | 3,075 | 0.6678 |  |  |  |
-| Market, closing | 3,075 | 0.6642 |  |  |  |
+| Dixon-Coles (goals) | 3,075 | 0.6772 | +0.0094 [+0.0048, +0.0138] | +0.0130 [+0.0077, +0.0179] |
+| Dixon-Coles (xG blend) | 3,075 | 0.6736 | +0.0058 [+0.0020, +0.0094] | +0.0093 [+0.0051, +0.0134] |
+| XGBoost | 3,075 | 0.6719 | +0.0042 [+0.0003, +0.0080] | +0.0077 [+0.0035, +0.0118] |
+| Blend (final model) | 3,075 | 0.6710 | +0.0033 [+0.0001, +0.0063] | +0.0068 [+0.0032, +0.0104] |
+| Market, pre-closing | 3,075 | 0.6678 |  |  |
+| Market, closing | 3,075 | 0.6642 |  |  |
 
 ### Selection seasons
 
-| Forecaster | Matches | Log loss |  | vs pre-closing | vs closing |
+| Forecaster | Matches | Log loss | vs pre-closing | vs closing |
 |---|---:|---:|---|---|
-| Dixon-Coles (goals) | 3,536 | 0.6779 |  | +0.0098 [+0.0055, +0.0145] | +0.0116 [+0.0067, +0.0164] |
-| Dixon-Coles (xG blend) | 3,536 | 0.6735 |  | +0.0055 [+0.0022, +0.0089] | +0.0072 [+0.0032, +0.0111] |
-| XGBoost | 3,536 | 0.6736 |  | +0.0056 [+0.0022, +0.0087] | +0.0074 [+0.0032, +0.0111] |
-| Blend (final model) | 3,536 | 0.6717 |  | +0.0036 [+0.0009, +0.0061] | +0.0054 [+0.0017, +0.0086] |
-| Market, pre-closing | 3,536 | 0.6680 |  |  |  |
-| Market, closing | 3,536 | 0.6663 |  |  |  |
+| Dixon-Coles (goals) | 3,536 | 0.6779 | +0.0098 [+0.0055, +0.0145] | +0.0116 [+0.0067, +0.0164] |
+| Dixon-Coles (xG blend) | 3,536 | 0.6735 | +0.0055 [+0.0022, +0.0089] | +0.0072 [+0.0032, +0.0111] |
+| XGBoost | 3,536 | 0.6736 | +0.0056 [+0.0022, +0.0087] | +0.0074 [+0.0032, +0.0111] |
+| Blend (final model) | 3,536 | 0.6717 | +0.0036 [+0.0009, +0.0061] | +0.0054 [+0.0017, +0.0086] |
+| Market, pre-closing | 3,536 | 0.6680 |  |  |
+| Market, closing | 3,536 | 0.6663 |  |  |
 
 ## Draw reliability
 

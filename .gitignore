@@ -232,3 +232,6 @@ CLAUDE.md
 *.m4a
 *.mp3
 *.wav
+
+# Browser automation output
+.playwright-mcp/

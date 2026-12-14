@@ -92,11 +92,12 @@ has_data = Path(MATCHES_PATH).exists()
 
 
 @pytest.mark.skipif(not has_data, reason="match table not built")
-def test_editing_future_results_leaves_past_predictions_unchanged():
+@pytest.mark.parametrize("xg_weight", [0.0, 0.5])
+def test_editing_future_results_leaves_past_predictions_unchanged(xg_weight):
     matches = pd.read_parquet(MATCHES_PATH)
     league = matches[(matches["div"] == "E0") & (matches["season"] <= "1617")]
     cutoff = pd.Timestamp("2016-12-01")
-    cfg = wf.Config(half_life_days=450)
+    cfg = wf.Config(half_life_days=450, xg_weight=xg_weight)
 
     def run(df):
         return wf.walk_forward_league(df, wf.team_seasons(df), ["1516", "1617"], cfg)
@@ -107,6 +108,9 @@ def test_editing_future_results_leaves_past_predictions_unchanged():
     edited.loc[future, ["home_goals", "away_goals"]] = edited.loc[
         future, ["away_goals", "home_goals"]
     ].to_numpy() + [5, 0]
+    edited.loc[future, ["home_xg", "away_xg"]] = edited.loc[
+        future, ["away_xg", "home_xg"]
+    ].to_numpy()
     changed = run(edited)
 
     cols = ["match_id", "p_home", "p_draw", "p_away", "exp_home_goals", "exp_away_goals"]

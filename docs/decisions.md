@@ -126,3 +126,21 @@ One row per team per match, using only what was known before kick-off (`features
 **Missing xG** (802 of 38,584 team-matches, almost all Bundesliga and Ligue 1 2025/26): estimated from shots and shots on target, xG = -0.04 + 0.049 x shots + 0.168 x on target. The formula is fitted on 2014/15 only, so it uses nothing from later seasons. It is rough (correlation 0.73 with real xG per match, mean error 0.48), so each form average also carries the share of estimated matches in it.
 
 **Rescaling Football-Data's xG is postponed** until 2026/27 enters the match table (forward test). No season in the history needs it.
+
+## 2026-12-14: xG Dixon-Coles, a 50/50 blend of goals and xG (Day 10)
+
+**Method.** The scoring rates are fitted to (1 - w) x goals + w x xG. The low-score correction (0-0, 1-0, 0-1, 1-1) still uses the real score, because it describes real scorelines. Missing xG is estimated from shots and shots on target, as in the features. Everything else matches the goals-only model (half-life 450 days, promoted-team prior, weekly refits on past matches only). The leakage test now also runs with the blend and with future xG edited.
+
+**Choosing w (development seasons, 10,385 matches, 1X2 log loss).**
+
+| w (share of xG) | 0 (goals only) | 0.25 | **0.5** | 0.75 | 1 (xG only) |
+|---|---|---|---|---|---|
+| Log loss | 0.9806 | 0.9785 | **0.9778** | 0.9783 | 0.9802 |
+
+Pure xG is barely better than goals; the mix beats both. xG removes finishing luck, but goals still carry real information xG misses (finishers and goalkeepers who beat their xG). Small checks:
+- Full xG beats non-penalty xG (0.9778 vs 0.9781 at w = 0.5).
+- With xG, a one-year half-life is marginally better than 450 days (0.97750 vs 0.97777). That difference is noise-sized, so 450 days stays. This way the comparison changes only one thing: xG.
+
+**Test (selection seasons 2022/23 and 2023/24, 3,578 matches, never used for any choice).** The blend scores 0.9821 against 0.9856 for goals-only: **-0.0036 (95% CI -0.0058 to -0.0013)**. xG helps in 4 of 5 leagues (most in La Liga, -0.0078); Serie A is flat (+0.0005). Against the closing line, the gap shrinks from +0.0222 to +0.0186. Full tables: [xg_dixon_coles.md](xg_dixon_coles.md).
+
+**Decision.** The xG blend (w = 0.5) becomes the Dixon-Coles model to beat for XGBoost. Its predictions are in `data/processed/predictions_dcxg.parquet` (development and selection seasons).

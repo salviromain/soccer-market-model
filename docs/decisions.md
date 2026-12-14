@@ -50,3 +50,17 @@ Calls made during the build, with the evidence behind them. Coverage numbers: [f
 2. A match with zero total xG is treated as missing (its shots are absent from the copy, e.g. Man City 0-2 Liverpool, February 2025).
 3. Where xG is missing, models fall back on goals and shots (Football-Data has shots for every match).
 4. Football-Data's xG is rescaled to Understat's before use. On 40 early-2026/27 EPL matches present in both, it correlates at 0.95 but averages about 10% lower (1.48 vs 1.64 per team-match). The rescaling is fitted on the 2026/27 matches the Archive holds for EPL, La Liga and Bundesliga (141 matches).
+
+## 2026-12-14: Results decided off the pitch are dropped
+
+**Decision.** Matches whose official result was decided off the pitch are excluded (`exclude_reason = "awarded"`). They were found where Football-Data's official score and Understat's on-pitch score disagree, or where Football-Data has no match statistics.
+
+| Match | Date | Official | On the pitch | Why |
+|---|---|---|---|---|
+| Bastia v Lyon (Ligue 1) | 2017-04-16 | 0-3 | Abandoned at 0-0 | Fans attacked Lyon players |
+| Sassuolo v Pescara (Serie A) | 2016-08-28 | 0-3 | 2-1 | Sassuolo fielded an ineligible player |
+| Union Berlin v Bochum (Bundesliga) | 2024-12-14 | 0-2 | 1-1 | A lighter thrown from the crowd hit Bochum's goalkeeper |
+
+Matches that were suspended and finished on a later day keep their result, because it was decided on the pitch (e.g. Udinese 1-2 Roma, April 2024, finished 11 days after Evan Ndicka collapsed).
+
+**Match table** (`data/processed/matches.parquet`, built by `ingest/matches.py`): 21,589 matches, 21,192 with Understat xG, 2,294 excluded for no crowd and 3 for awarded results. Team names are mapped through the reviewed `src/soccer_model/ingest/team_names.csv` (168 rows; Parma has two Understat names, before and after its 2015 refounding).

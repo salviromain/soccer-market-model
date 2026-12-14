@@ -33,3 +33,20 @@ Calls made during the build, with the evidence behind them. Coverage numbers: [f
 | **Total** | | | **2,294** | **21,589** |
 
 **Known simplifications.** One cutoff for all leagues, so a few early-March 2020 matches with crowds are dropped. Partial-capacity periods (some of 2020/21 had small crowds; some leagues had restrictions again in winter 2021/22) are not modelled. Ligue 1 2019/20 was stopped after 279 matches, so it simply has fewer matches.
+
+## 2026-12-14: xG without Understat
+
+**Finding.** Understat has been offline since about early November 2026 ("We will come back soon", no date given). Its data survives in two copies, and Football-Data added its own xG from 2026/27. Coverage per league-season: [xg_coverage.md](xg_coverage.md).
+
+| Seasons | Source | Coverage |
+|---|---|---|
+| 2014/15 to 2024/25 | [worldfootballR_data](https://github.com/JaseZiv/worldfootballR_data/releases/tag/understat_shots) copy of Understat's shots | All leagues; 16 matches missing |
+| 2025/26 | Internet Archive captures of Understat's league data | EPL, La Liga, Serie A complete; Bundesliga 188 of 306; Ligue 1 only the first 36 matches |
+| 2026/27 onward | Football-Data `HxG` / `AxG` | Every match, but a different xG model |
+
+**Decision.** Keep xG and handle the gaps.
+
+1. Match xG = sum of shot xG; npxG leaves out penalties. Understat's published totals (the 2025/26 archive) run about 0.02 xG lower per team-match, because they appear to discount follow-up shots. Each league-season uses one source only, recorded in `xg_source`.
+2. A match with zero total xG is treated as missing (its shots are absent from the copy, e.g. Man City 0-2 Liverpool, February 2025).
+3. Where xG is missing, models fall back on goals and shots (Football-Data has shots for every match).
+4. Football-Data's xG is rescaled to Understat's before use. On 40 early-2026/27 EPL matches present in both, it correlates at 0.95 but averages about 10% lower (1.48 vs 1.64 per team-match). The rescaling is fitted on the 2026/27 matches the Archive holds for EPL, La Liga and Bundesliga (141 matches).

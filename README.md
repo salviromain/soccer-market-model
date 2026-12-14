@@ -23,4 +23,5 @@ uv run pytest
 ## Data notes
 
 - Odds coverage per league and season: [docs/football_data_coverage.md](docs/football_data_coverage.md)
+- xG per league and season: [docs/xg_coverage.md](docs/xg_coverage.md) (Understat is offline; xG comes from surviving copies)
 - Pinnacle odds stop in January 2026, so the benchmark switches to Betfair Exchange closing odds; matches without crowds (March 2020 to end of 2020/21) are dropped. Details: [docs/decisions.md](docs/decisions.md)

@@ -17,18 +17,25 @@ Run: uv run python -m soccer_model.ingest.football_data
 from __future__ import annotations
 
 import argparse
-import csv
-import hashlib
 import time
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
-from typing import Literal, Protocol
+
+from soccer_model.ingest import snapshots
+from soccer_model.ingest.snapshots import (
+    HttpGetter,
+    SaveStatus,
+    append_manifest,
+    fetch,
+    make_session,
+    sha256,
+    utc_now,
+)
 
 BASE_URL = "https://www.football-data.co.uk/mmz4281"
 DEFAULT_ROOT = Path("data/raw/football_data")
-USER_AGENT = "soccer-market-model/0.1 (research project)"
 
 LEAGUES: dict[str, str] = {
     "E0": "Premier League",
@@ -50,9 +57,6 @@ MANIFEST_FIELDS = [
     "sha256",
     "path",
 ]
-
-SaveStatus = Literal["new", "unchanged", "exists_today"]
-
 
 # --- URLs ---------------------------------------------------------------------------
 
@@ -96,41 +100,7 @@ def targets(
     return [Target(s, d) for s in seasons for d in divs]
 
 
-# --- Fetching (network) -------------------------------------------------------------
-
-
-class _Response(Protocol):
-    content: bytes
-
-    def raise_for_status(self) -> None: ...
-
-
-class HttpGetter(Protocol):
-    """Anything with requests.Session's `get`; lets tests pass a fake without the network."""
-
-    def get(self, url: str, *, timeout: float) -> _Response: ...
-
-
-def make_session() -> HttpGetter:
-    import requests
-
-    session = requests.Session()
-    session.headers["User-Agent"] = USER_AGENT
-    return session
-
-
-def fetch(url: str, session: HttpGetter, timeout: float = 30.0) -> bytes:
-    """Return the raw bytes at `url`. Raises on HTTP errors; never decodes."""
-    response = session.get(url, timeout=timeout)
-    response.raise_for_status()
-    return response.content
-
-
-# --- Storage (no network) -----------------------------------------------------------
-
-
-def utc_now() -> datetime:
-    return datetime.now(UTC)
+# --- Storage -----------------------------------------------------------------------
 
 
 def snapshot_dir(root: Path, season: str, div: str) -> Path:
@@ -143,60 +113,17 @@ def snapshot_path(root: Path, season: str, div: str, day: str) -> Path:
 
 
 def list_snapshots(root: Path, season: str, div: str) -> list[Path]:
-    """All snapshots for one file, oldest first (ISO names sort chronologically)."""
-    directory = snapshot_dir(root, season, div)
-    if not directory.exists():
-        return []
-    return sorted(directory.glob("????-??-??.csv"))
+    return snapshots.list_snapshots(snapshot_dir(root, season, div), ".csv")
 
 
 def latest_snapshot(root: Path, season: str, div: str, as_of: str | None = None) -> Path | None:
-    """Newest snapshot on or before `as_of` (ISO date, inclusive), or newest overall."""
-    snapshots = list_snapshots(root, season, div)
-    if as_of is not None:
-        snapshots = [p for p in snapshots if p.stem <= as_of]
-    return snapshots[-1] if snapshots else None
-
-
-def sha256(content: bytes) -> str:
-    return hashlib.sha256(content).hexdigest()
+    return snapshots.latest_snapshot(snapshot_dir(root, season, div), ".csv", as_of)
 
 
 def save_snapshot(
     content: bytes, root: Path, season: str, div: str, day: str
 ) -> tuple[SaveStatus, Path]:
-    """Store `content` unless that would duplicate or overwrite an existing snapshot.
-
-    Returns (status, path):
-      - "exists_today": a snapshot for `day` already exists; nothing written.
-      - "unchanged": identical to the latest snapshot; nothing written (path = that snapshot).
-      - "new": written to the snapshot for `day`.
-    """
-    target = snapshot_path(root, season, div, day)
-    if target.exists():
-        return "exists_today", target
-
-    latest = latest_snapshot(root, season, div)
-    if latest is not None and sha256(latest.read_bytes()) == sha256(content):
-        return "unchanged", latest
-
-    target.parent.mkdir(parents=True, exist_ok=True)
-    # Write to a temp file, then rename: a crash never leaves a half-written snapshot.
-    tmp = target.with_suffix(".csv.part")
-    tmp.write_bytes(content)
-    tmp.rename(target)
-    return "new", target
-
-
-def append_manifest(root: Path, row: dict[str, object]) -> None:
-    path = Path(root) / "_manifest.csv"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    is_new = not path.exists()
-    with path.open("a", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=MANIFEST_FIELDS)
-        if is_new:
-            writer.writeheader()
-        writer.writerow(row)
+    return snapshots.save_snapshot(content, snapshot_dir(root, season, div), day, ".csv")
 
 
 # --- Orchestration ------------------------------------------------------------------
@@ -230,7 +157,8 @@ def download_all(
         content = fetch(t.url, session)
         status, path = save_snapshot(content, root, t.season, t.div, day)
         append_manifest(
-            root,
+            Path(root) / "_manifest.csv",
+            MANIFEST_FIELDS,
             {
                 "downloaded_at_utc": utc_now().isoformat(timespec="seconds"),
                 "season": t.season,

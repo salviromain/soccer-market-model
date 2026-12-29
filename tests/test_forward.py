@@ -16,7 +16,14 @@ def test_upcoming_converts_british_summer_time_and_skips_started_matches():
 
 
 def test_evaluation_rejects_forecast_made_after_rescheduled_kickoff(monkeypatch):
-    matches = pd.DataFrame({"match_id": ["late", "valid"], "time_uk": ["15:00", "15:00"]})
+    matches = pd.DataFrame(
+        {
+            "match_id": ["late", "valid"],
+            "time_uk": ["15:00", "15:00"],
+            "home_goals": [3, 3],
+            "away_goals": [0, 0],
+        }
+    )
     common = dict(zip(ledger.P12 + ledger.POU, [0.5, 0.25, 0.25, 0.5, 0.5], strict=True))
     probabilities = pd.DataFrame(
         [

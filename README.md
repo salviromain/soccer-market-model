@@ -60,6 +60,10 @@ Details and full tables: [docs/season_simulation.md](docs/season_simulation.md).
 
 ## Dashboard
 
+The **Weekly forward test** page shows the recorded match forecasts, final
+scores and cumulative model-versus-market metrics. It refreshes from the files
+GitHub Actions publishes each week under `reports/forward/`.
+
 A small Streamlit app with the 2026/27 title, top-4 and bottom-3 chances, the model against the market on the locked test, and the betting result, all with interactive charts. It reads only the summaries in `app/exports/`.
 
 ```bash

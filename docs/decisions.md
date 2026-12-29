@@ -306,3 +306,11 @@ against the power de-vigged close when both the result and the corresponding
 odds are available. If a fixture moved earlier, the recorded time must also
 precede kickoff in the results feed. Coverage depends on the fixture list and
 closing odds available each week. The published ledger is the prospective record.
+
+## 2026-12-29: Forward test on the dashboard
+
+The dashboard reads the same forecast and score files the weekly job commits.
+The job also exports final scores for recorded forecasts with valid pre-kickoff
+timestamps. Match results can appear before closing odds. The cumulative
+comparison includes only matches with closing odds for that market. The page
+rechecks the files every minute while open.

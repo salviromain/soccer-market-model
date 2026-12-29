@@ -7,7 +7,7 @@ import pytest
 APP_DIR = Path(__file__).parents[1] / "app"
 
 
-@pytest.mark.parametrize("page", ["season_page", "market_page", "about_page"])
+@pytest.mark.parametrize("page", ["season_page", "market_page", "forward_page", "about_page"])
 def test_dashboard_page_runs(page):
     testing = pytest.importorskip("streamlit.testing.v1")
     script = (

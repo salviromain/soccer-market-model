@@ -1,6 +1,6 @@
 """Public dashboard: can a model beat the football betting market?
 
-Reads only the small summaries in app/exports/ (written by soccer_model.dashboard.export).
+Reads the small summaries in app/exports/ and the weekly CSVs in reports/forward/.
 Run locally: uv run --group app streamlit run app/streamlit_app.py
 """
 
@@ -14,12 +14,13 @@ import pandas as pd
 import streamlit as st
 
 EXPORTS = Path(__file__).parent / "exports"
+FORWARD = Path(__file__).resolve().parents[1] / "reports" / "forward"
 REPO = "https://github.com/salviromain/soccer-market-model"
 DOCS = f"{REPO}/blob/main/docs"
 
-# Validated categorical palette (same as the report figures), fixed order.
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
-GREY = "#9c9c9c"
+# Darker series colours for legibility against a white chart background.
+BLUE, ORANGE, AQUA = "#2056B5", "#B44D14", "#087D70"
+GREY = "#66778D"
 LEAGUES = ["EPL", "La Liga", "Bundesliga", "Serie A", "Ligue 1"]
 RULES = {
     "model": "Model (final blend), best price",
@@ -41,7 +42,14 @@ def meta() -> dict:
 
 def _style(chart: alt.Chart) -> alt.Chart:
     return (
-        chart.configure_axis(gridColor="#e6e6e6", labelColor="#666666", titleColor="#666666")
+        chart.configure_axis(
+            gridColor="#E2E8F1",
+            labelColor="#46566D",
+            titleColor="#35465E",
+            labelFontSize=12,
+            titleFontSize=12,
+            titlePadding=12,
+        )
         .configure_view(strokeWidth=0)
         .configure_legend(orient="top", title=None, labelColor="#191919", labelLimit=320)
     )
@@ -52,18 +60,24 @@ def _style(chart: alt.Chart) -> alt.Chart:
 
 def season_page() -> None:
     m = meta()
-    st.title(f"{m['season']}: who wins the league?")
+    st.title(f"{m['season']} season outlook")
     st.caption(
         f"Results up to {pd.Timestamp(m['results_up_to']):%d %B %Y}. The rest of each season "
         "is played 20,000 times with the xG Dixon-Coles model."
     )
-    league = st.segmented_control("League", LEAGUES, default="EPL", label_visibility="collapsed")
+    league = st.selectbox("League", LEAGUES)
     t = load("season")
     g = t[t["league"] == (league or "EPL")].sort_values(["exp_pts", "pts"], ascending=False)
     pct = g[["p_title", "p_top4", "p_bottom3"]] * 100  # table shows whole percentages
     table = g.assign(**{f"{c}_pct": pct[c] for c in pct})
 
     contenders = g[g["p_title"] >= 0.01].sort_values("p_title", ascending=False)
+    leader = g.loc[g["p_title"].idxmax()]
+    a, b, c = st.columns(3)
+    a.metric("Title favourite", leader["team"], border=True)
+    b.metric("Title chance", f"{leader['p_title']:.0%}", border=True)
+    c.metric("Projected points", f"{leader['exp_pts']:.0f}", border=True)
+    st.subheader("Title race")
     bars = (
         alt.Chart(contenders)
         .mark_bar(color=BLUE, cornerRadiusEnd=4, height=18)
@@ -74,7 +88,7 @@ def season_page() -> None:
                 axis=alt.Axis(format="%", tickCount=5),
                 scale=alt.Scale(domain=[0, 1]),
             ),
-            y=alt.Y("team:N", sort="-x", title=None),
+            y=alt.Y("team:N", sort=contenders["team"].tolist(), title=None),
             tooltip=[
                 alt.Tooltip("team:N", title="Team"),
                 alt.Tooltip("p_title:Q", title="Title", format=".1%"),
@@ -89,6 +103,7 @@ def season_page() -> None:
     st.altair_chart(_style((bars + labels).properties(height=34 * len(contenders) + 30)),
                     width="stretch")  # fmt: skip
 
+    st.subheader("Projected standings")
     pcol = st.column_config.ProgressColumn
     st.dataframe(
         table,
@@ -131,18 +146,20 @@ def market_page() -> None:
     model_1x2 = bets[(bets["rule"] == "model") & (bets["market"] == "1x2")].iloc[0]
     c1, c2, c3 = st.columns(3)
     c1.metric(
-        "Accuracy gap to the closing odds",
+        "Log-loss gap to close",
         f"{b['vs_close']:+.3f}",
+        border=True,
         help="1X2 log loss, model minus market. 0 = as good as the market. Target: 0.01 to 0.02.",
     )
     c2.metric(
-        "Model's bets, return per $ staked",
+        "1X2 betting return",
         f"{model_1x2['roi']:+.1%}",
+        border=True,
         help="Pre-registered rule, 1X2, best available price, quarter Kelly stakes.",
     )
-    c3.metric("$100 betting on 1X2 ends at", f"${100 * model_1x2['final_bankroll']:.2f}")
+    c3.metric("Final bankroll from $100", f"${100 * model_1x2['final_bankroll']:.2f}", border=True)
 
-    st.subheader("How close is each model to the market?")
+    st.subheader("Forecast accuracy")
     st.caption("1X2 log loss, lower is better. The market's closing odds are the bar to beat.")
     pivot = scores.pivot_table(index="forecaster", columns="group", values="log_loss", sort=False)
     st.dataframe(
@@ -152,7 +169,7 @@ def market_page() -> None:
         column_config={c: st.column_config.NumberColumn(format="%.4f") for c in pivot.columns},
     )
 
-    st.subheader("Are its probabilities honest?")
+    st.subheader("Probability calibration")
     rel = load("reliability")
     outcome = st.segmented_control(
         "Outcome", list(rel["outcome"].unique()), default="Draw", label_visibility="collapsed"
@@ -187,12 +204,10 @@ def market_page() -> None:
             ],
         )
     )  # fmt: skip
-    st.altair_chart(_style((diag + curve).properties(width=560, height=440)))
-    st.caption(
-        "Each dot is a tenth of the matches, sorted by forecast. On the dashed line = honest."
-    )
+    st.altair_chart(_style((diag + curve).properties(height=340)), width="stretch")
+    st.caption("Each dot groups similar forecasts. The dashed line shows perfect calibration.")
 
-    st.subheader("Does betting on it make money?")
+    st.subheader("Betting backtest")
     market = st.segmented_control(
         "Market", list(MARKETS), default="1x2", format_func=MARKETS.get,
         label_visibility="collapsed",
@@ -246,6 +261,102 @@ def market_page() -> None:
     )
 
 
+@st.fragment(run_every="60s")
+def forward_page() -> None:
+    st.title("Weekly forward test")
+    st.caption("Pre-kickoff Dixon–Coles forecasts for the Big Five leagues. All times are UTC.")
+    forecast_path = FORWARD / "forecasts.csv"
+    if not forecast_path.exists():
+        st.info("The weekly job will publish the first forecast batch here.")
+        return
+
+    forecasts = pd.read_csv(forecast_path)
+    scores = pd.read_csv(FORWARD / "scores.csv")
+    if forecasts.empty:
+        st.info("There are no recorded forecasts yet.")
+        return
+
+    forecasts["recorded"] = pd.to_datetime(forecasts["recorded_utc"], utc=True, format="mixed")
+    forecasts["kickoff"] = pd.to_datetime(forecasts["kickoff_utc"], utc=True, format="mixed")
+    forecasts["batch"] = forecasts["recorded"].dt.strftime("%Y-%m-%d")
+    st.caption(f"Latest forecast recorded {forecasts['recorded'].max():%d %b %Y at %H:%M} UTC.")
+    a, b = st.columns(2)
+    a.metric("Forecasts recorded", f"{len(forecasts):,}", border=True)
+    scored = scores.set_index("market")["matches"]
+    b.metric("1X2 matches scored", f"{scored.get('1X2', 0):,}", border=True)
+    st.subheader("Match forecasts")
+    date_filter, league_filter = st.columns(2)
+    batch = date_filter.selectbox(
+        "Forecast date (UTC)",
+        ["All dates", *sorted(forecasts["batch"].unique(), reverse=True)],
+        index=1,
+    )
+    games = forecasts if batch == "All dates" else forecasts.loc[forecasts["batch"].eq(batch)]
+    league_names = dict(zip(("E0", "SP1", "D1", "I1", "F1"), LEAGUES, strict=True))
+    games = games.assign(league=games["div"].map(league_names).fillna(games["div"]))
+    league = league_filter.selectbox("League", ["All leagues", *sorted(games["league"].unique())])
+    if league != "All leagues":
+        games = games.loc[games["league"].eq(league)]
+
+    result_path = FORWARD / "results.csv"
+    if result_path.exists():
+        results = pd.read_csv(result_path)
+        results["score"] = (
+            results["home_goals"].astype("Int64").astype("string")
+            + "–"
+            + results["away_goals"].astype("Int64").astype("string")
+        )
+        games = games.merge(results[["match_id", "score"]], on="match_id", how="left")
+    else:
+        games = games.assign(score=pd.NA)
+    columns = {
+        "fixture": "Fixture",
+        "score": "Final score",
+        "p_home": "Home win",
+        "p_draw": "Draw",
+        "p_away": "Away win",
+        "p_over": "Over 2.5",
+        "p_under": "Under 2.5",
+        "kickoff": "Listed kickoff (UTC)",
+        "league": "League",
+    }
+    games = games.sort_values("kickoff").assign(
+        fixture=lambda g: g["home_team"] + " vs " + g["away_team"],
+        kickoff=lambda g: g["kickoff"].dt.strftime("%d %b %Y %H:%M"),
+        score=lambda g: g["score"].fillna("Pending"),
+    )
+    st.dataframe(
+        games[list(columns)].rename(columns=columns),
+        hide_index=True,
+        width="stretch",
+        column_config={
+            columns[c]: st.column_config.NumberColumn(format="percent")
+            for c in ("p_home", "p_draw", "p_away", "p_over", "p_under")
+        },
+    )
+    st.caption("Final scores and market comparisons refresh after the weekly GitHub Actions run.")
+    st.subheader("Cumulative results")
+    if scores.empty:
+        st.info("Market comparisons appear once results and closing odds are available.")
+    else:
+        columns = {
+            "market": "Market",
+            "matches": "Matches scored",
+            "log_loss_model": "Model log loss",
+            "log_loss_market": "Closing-line log loss",
+            "brier_model": "Model Brier",
+            "brier_market": "Closing-line Brier",
+            "rps_model": "Model RPS",
+            "rps_market": "Closing-line RPS",
+        }
+        st.caption("Model and closing line are scored on the same matches. Lower is better.")
+        st.dataframe(
+            scores[list(columns)].rename(columns=columns).round(4),
+            hide_index=True,
+            width="stretch",
+        )
+
+
 def about_page() -> None:
     st.title("How it was built")
     st.markdown(
@@ -285,11 +396,14 @@ def main() -> None:
     st.set_page_config(
         page_title="Football model vs the betting market", page_icon="⚽", layout="wide"
     )
+    st.sidebar.markdown("**Football Forecasts**")
+    st.sidebar.caption("Big Five league analytics")
     nav = st.navigation(
         [
-            st.Page(season_page, title="2026/27 season", icon="🏆", default=True),
-            st.Page(market_page, title="Model vs market", icon="📈"),
-            st.Page(about_page, title="How it was built", icon="🛠️"),
+            st.Page(forward_page, title="Weekly forward test", default=True),
+            st.Page(season_page, title="Season outlook"),
+            st.Page(market_page, title="Model vs market"),
+            st.Page(about_page, title="Methodology"),
         ]
     )
     nav.run()

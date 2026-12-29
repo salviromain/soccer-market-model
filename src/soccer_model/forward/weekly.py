@@ -6,7 +6,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from soccer_model.forward.ledger import FIXTURES_URL, P12, POU, evaluate, upcoming
+from soccer_model.forward.ledger import (
+    FIXTURES_URL,
+    P12,
+    POU,
+    score_settled,
+    settled_matches,
+    upcoming,
+)
 from soccer_model.ingest import matches, snapshots, understat
 from soccer_model.models.dixon_coles import outcome_probabilities
 from soccer_model.models.walk_forward import add_targets, team_seasons
@@ -118,13 +125,16 @@ def run(fixture_path: Path | None, revision: str, dry_run: bool) -> None:
         forecasts["kickoff_utc"] = forecasts["kickoff_utc"].map(pd.Timestamp.isoformat)
         ledger = forecasts if ledger.empty else pd.concat([ledger, forecasts], ignore_index=True)
     current = finished.loc[finished["season"].eq(SEASON)]
-    scores = evaluate(ledger, current)
+    settled = settled_matches(ledger, current)
+    scores = score_settled(settled)
+    results = settled[["match_id", "home_goals", "away_goals", "source_1x2", "source_ou"]]
     print(f"{len(forecasts)} new forecasts, {len(ledger)} total")
     print(scores.to_string(index=False) if not scores.empty else "No scored forecasts yet")
     if dry_run:
         return
     snapshots.write_atomic(file, ledger.to_csv(index=False).encode())
     snapshots.write_atomic(OUT / "scores.csv", scores.to_csv(index=False).encode())
+    snapshots.write_atomic(OUT / "results.csv", results.to_csv(index=False).encode())
 
 
 def main() -> None:

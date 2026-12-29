@@ -48,9 +48,13 @@ def upcoming(content: bytes, season: str, now: pd.Timestamp) -> pd.DataFrame:
     )
 
 
-def evaluate(ledger: pd.DataFrame, matches: pd.DataFrame) -> pd.DataFrame:
+def settled_matches(ledger: pd.DataFrame, matches: pd.DataFrame) -> pd.DataFrame:
     results = build(matches)
-    results = results.merge(matches[["match_id", "time_uk"]], on="match_id", validate="one_to_one")
+    results = results.merge(
+        matches[["match_id", "time_uk", "home_goals", "away_goals"]],
+        on="match_id",
+        validate="one_to_one",
+    )
     games = ledger.merge(
         results, on="match_id", suffixes=("_model", "_market"), validate="one_to_one"
     )
@@ -66,7 +70,14 @@ def evaluate(ledger: pd.DataFrame, matches: pd.DataFrame) -> pd.DataFrame:
     )
     kickoff = pd.to_datetime(games["kickoff_utc"], utc=True, format="mixed")
     published = pd.to_datetime(games["recorded_utc"], utc=True, format="mixed")
-    games = games.loc[(published < actual) & (published < kickoff)]
+    return games.loc[(published < actual) & (published < kickoff)]
+
+
+def evaluate(ledger: pd.DataFrame, matches: pd.DataFrame) -> pd.DataFrame:
+    return score_settled(settled_matches(ledger, matches))
+
+
+def score_settled(games: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for market, columns, source in (
         ("1X2", P12, "source_1x2"),

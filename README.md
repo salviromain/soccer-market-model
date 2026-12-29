@@ -1,5 +1,7 @@
 # Can a model beat the football betting market?
 
+**[Open the live dashboard](https://soccer-market-model.streamlit.app/)**
+
 I built match-prediction models for Europe's big five leagues (Premier League, La Liga, Bundesliga, Serie A, Ligue 1) and tested them against the sharpest prices in betting: the Pinnacle and Betfair Exchange closing lines.
 
 **Short answer:**

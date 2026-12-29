@@ -166,12 +166,26 @@ docs/           reports, figures, decision log
 tests/          unit and leakage tests
 ```
 
-## Limitations and next steps
+## Weekly forward test
+
+The 2026/27 forward test uses the 50/50 goals-and-xG Dixon–Coles model. The
+[GitHub Actions workflow](.github/workflows/forward.yml) runs on Fridays at
+16:17 UTC and can also run on demand. It forecasts Big Five fixtures listed
+for the next seven days and keeps the first forecast for each fixture.
+
+Once results and exchange closing odds arrive, the workflow compares the
+recorded forecasts with power de-vigged closing probabilities on the same
+matches. It reports log loss, Brier score and ranked probability score
+separately for 1X2 and Over/Under 2.5. Forecasts and cumulative scores are
+published under `reports/forward/`. The forward test tracks forecast quality
+with paper predictions.
+
+## Limitations
 
 - **Bet prices are optimistic.** The best price across bookmakers assumes accounts everywhere and no limits. Football-Data also records pre-closing prices only once per round.
 - **No team news.** The model never sees lineups or injuries, which is the main reason it trails the closing line.
 - **Draws are under-forecast** by about one point.
-- **Next:** a weekly forward test on 2026/27, scheduled and logged, with forecasts recorded before kick-off, and a public dashboard. Fixes for the draw bias and team news can be added there, because those seasons are new data.
+
 
 ## License
 

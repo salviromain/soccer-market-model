@@ -282,3 +282,27 @@ The test seasons (2024/25 and 2025/26, 3,503 matches) were opened once, with eve
 - Only Understat archive captures have xG this season (about 20% of matches). The rest use the shots fallback. Rescaling Football-Data's own xG is left to the forward-test setup.
 
 **Title chances now:** PSG 95%, Barcelona 90%, Bayern 80%, Arsenal 65% (Man City 25%), Inter 64% (Roma 16%).
+
+## 2026-12-29: Weekly forward test
+
+**Forecast.** Use xG Dixon–Coles, reusing the season simulator's team ratings.
+On the locked test it scored 0.9833 in 1X2 log loss, versus 0.9791 for the blend.
+Dixon–Coles can forecast from the teams and fixture schedule. The existing
+XGBoost pipeline also needs pre-match feature rows for unplayed games.
+
+**Inputs and timing.** The published Football-Data fixture list supplies
+kickoff times in UK local time. Train through the previous UK calendar day.
+The first forecast is retained with a UTC timestamp, kickoff, input fixture
+file hash and Git revision. Forecasts require a 30-minute lead at recording
+time. Each weekly run can forecast fixtures listed up to seven days ahead.
+When Understat xG is missing in 2026/27, use Football-Data xG multiplied by the
+ratio of the providers' mean xG on paired archive matches available before
+the run. The local dry run found a multiplier of 1.1109 on 141 matches. The
+existing shots estimate remains the fallback when both providers lack xG.
+
+**Scoring and schedule.** A Friday GitHub Actions run and manual dispatch
+use the same command. The log records paper forecasts, with each market scored
+against the power de-vigged close when both the result and the corresponding
+odds are available. If a fixture moved earlier, the recorded time must also
+precede kickoff in the results feed. Coverage depends on the fixture list and
+closing odds available each week. The published ledger is the prospective record.

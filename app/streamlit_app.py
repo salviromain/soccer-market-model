@@ -7,6 +7,7 @@ Run locally: uv run --group app streamlit run app/streamlit_app.py
 from __future__ import annotations
 
 import json
+from base64 import b64encode
 from pathlib import Path
 
 import altair as alt
@@ -63,14 +64,38 @@ def form_lookup(history: pd.DataFrame, cutoff: pd.Timestamp) -> dict:
     )
 
 
-def european_bands(league: str) -> dict[int, str]:
+STATUS_LABELS = {
+    "cl": "Champions League",
+    "clq": "Champions League qualifying",
+    "el": "Europa League",
+    "conf": "Conference League",
+    "down": "Relegation",
+    "playoff": "Relegation playoff",
+}
+
+
+@st.cache_data
+def status_icons() -> dict[str, str]:
+    assets = Path(__file__).parent / "assets"
+    return {
+        key: "data:image/png;base64," + b64encode((assets / f"{key}.png").read_bytes()).decode()
+        for key in STATUS_LABELS
+    }
+
+
+def standings_bands(league: str, teams: int) -> dict[int, str]:
     direct = 3 if league == "Ligue 1" else 4
-    bands = dict.fromkeys(range(1, direct + 1), "🟦 CL")
+    bands = dict.fromkeys(range(1, direct + 1), "cl")
     if league == "Ligue 1":
-        bands[4] = "🟪 CL (qual.)"
-    bands[5] = "🟧 EL"
+        bands[4] = "clq"
+    bands[5] = "el"
     if league != "EPL":
-        bands[6] = "🟩 Co. L"
+        bands[6] = "conf"
+
+    has_playoff = league in {"Bundesliga", "Ligue 1"}
+    bands.update(dict.fromkeys(range(teams - (1 if has_playoff else 2), teams + 1), "down"))
+    if has_playoff:
+        bands[teams - 2] = "playoff"
     return bands
 
 
@@ -124,14 +149,15 @@ def season_page() -> None:
     pct = g[["p_title", "p_top4", "p_bottom3"]] * 100  # table shows whole percentages
     cutoff = pd.Timestamp(m["results_up_to"]) + pd.Timedelta(days=1)
     form = form_lookup(form_history(), cutoff)
-    bands = european_bands(league)
+    bands = standings_bands(league, len(g))
+    icons = status_icons()
     table = g.assign(
         projected_rank=range(1, len(g) + 1),
         badge=g["team"].map(club_badges()),
         form=g["team"].map(lambda team: form.get((LEAGUE_CODES[league], team), "—")),
         **{f"{c}_pct": pct[c] for c in pct},
     )
-    table["europe"] = table["projected_rank"].map(bands).fillna("—")
+    table["status"] = table["projected_rank"].map(bands).map(icons)
 
     contenders = g[g["p_title"] >= 0.01].sort_values("p_title", ascending=False)
     leader = g.loc[g["p_title"].idxmax()]
@@ -174,6 +200,15 @@ def season_page() -> None:
         st.caption(
             "England’s Conference League place goes via the EFL Cup and can pass to the league."
         )
+    if league == "Serie A":
+        st.caption("Serie A uses a relegation playoff if 17th and 18th finish level on points.")
+    legend = " ".join(
+        f'<span style="display:inline-flex;align-items:center;gap:5px;margin-right:14px">'
+        f'<img src="{icons[key]}" width="18" height="18" alt=""> {label}</span>'
+        for key, label in STATUS_LABELS.items()
+        if key in bands.values()
+    )
+    st.html(f'<div style="display:flex;flex-wrap:wrap;gap:4px;font-size:.85rem">{legend}</div>')
     st.caption("Last five league results, oldest first · 🟢 Win · 🟡 Draw · 🔴 Loss")
     pcol = st.column_config.ProgressColumn
     st.dataframe(
@@ -181,14 +216,14 @@ def season_page() -> None:
         hide_index=True,
         width="stretch",
         height=35 * len(g) + 38,
-        column_order=["projected_rank", "badge", "team", "form", "europe", "played", "pts", "gd",
+        column_order=["projected_rank", "badge", "team", "form", "status", "played", "pts", "gd",
                       "exp_pts", "p_title_pct", "p_top4_pct", "p_bottom3_pct"],
         column_config={
             "badge": st.column_config.ImageColumn(" ", width="small"),
             "team": "Team",
             "projected_rank": "Proj. rank",
             "form": "Last five",
-            "europe": "European places",
+            "status": st.column_config.ImageColumn("Status", width="small"),
             "played": "Played",
             "pts": "Points",
             "gd": st.column_config.NumberColumn("GD", format="%+d"),

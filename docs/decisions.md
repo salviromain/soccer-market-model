@@ -421,3 +421,16 @@ Germany, Italy and France. England's Conference League place comes via the
 EFL Cup. Domestic cup results, European titleholders and European Performance
 Spots can move the boundaries. These colors describe projected rank bands.
 [UEFA access list](https://www.uefa.com/nationalassociations/uefarankings/accesslist/allcompetitions/)
+
+### Standings status icons
+
+Use distinct trophy silhouettes for the three European competitions and a
+separate color for Champions League qualifying. Mark direct relegation in red
+and a scheduled relegation playoff in amber. In the Bundesliga and Ligue 1,
+16th is the playoff place and 17th–18th are the direct relegation places.
+In England, Spain and Italy the standard relegation places are 18th–20th.
+Explain Italy's playoff if 17th and 18th finish level on points in the legend.
+The bands describe projected table positions and do not estimate playoff outcomes.
+[Bundesliga rules](https://www.bundesliga.com/en/faq/what-are-the-rules-and-regulations-of-soccer/how-does-promotion-and-relegation-work-in-the-bundesliga-10645) ·
+[Ligue 1 playoff rules](https://ligue1.com/en/articles/l1_article_5074-) ·
+[Serie A regulations](https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf#page=43)

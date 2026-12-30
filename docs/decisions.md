@@ -455,3 +455,15 @@ striker form on top of the existing Dixon–Coles rates. In 380 EPL matches in
 −0.000079. The two-week paired interval includes zero for totals. Keep the
 adjustment offline and preserve the weekly forecast and live 1.15 experiment.
 [Data coverage, walk-forward protocol and results](attacker_pilot.md)
+
+## EPL starting XI timing pilot
+
+Test player identities from archived EPL starting XIs separately from the
+expected-minutes pilot. Fit prior-date player rates and a regular-starter
+absence signal. Across 380 later 2023/24 fixtures, both signals together
+changed 1X2 log loss by −0.000917 and totals by +0.002774. Two-week block
+intervals included zero for both. These results use reconstructed XIs;
+the archive does not establish match-specific announcement times.
+The verified mode requires complete timestamped sheets from both teams
+by T−15. Keep the lineup adjustment offline.
+[Lineup timing, coverage and results](lineup_pilot.md)

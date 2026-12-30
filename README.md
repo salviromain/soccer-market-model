@@ -186,9 +186,24 @@ separately for 1X2 and Over/Under 2.5. Forecasts and cumulative scores are
 published under `reports/forward/`. The forward test tracks forecast quality
 with paper predictions.
 
-The weekly dashboard also tracks separate draw and home-win calibration experiments
-on newly recorded matches. Details and fitted settings are in the
-[decision log](docs/decisions.md#2026-12-30-prospective-draw-and-home-win-calibration).
+### Calibration finding and proposed fix
+
+The historical blend forecast draws at 24.2% on average on the locked test,
+while 25.0% of matches ended in a draw. That gap prompted a simple experiment:
+multiply the draw probability by a fitted factor, then rescale all three 1X2
+probabilities so they sum to 100%. I also proposed testing a separate home-win
+adjustment.
+
+The weekly forecast uses xG Dixon–Coles, so I measured its calibration separately.
+On the 2022/23–2023/24 walk-forward forecasts, it predicted 24.12% draws versus
+25.32% observed, and 44.57% home wins versus 44.44% observed. The fitted
+multipliers were 1.07 for draws and 0.99 for home wins, tested as separate variants.
+The dashboard tracks each against the baseline on the same new fixtures.
+
+If fresh results support the correction, apply it to the corresponding
+scoreline cells and rescale the full grid. This also changes Over/Under 2.5,
+so that market needs its own check before adoption.
+[Calibration experiment details](docs/decisions.md#2026-12-30-prospective-draw-and-home-win-calibration)
 
 ## Limitations
 

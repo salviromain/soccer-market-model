@@ -186,6 +186,10 @@ separately for 1X2 and Over/Under 2.5. Forecasts and cumulative scores are
 published under `reports/forward/`. The forward test tracks forecast quality
 with paper predictions.
 
+The weekly dashboard also tracks separate draw and home-win calibration experiments
+on newly recorded matches. Details and fitted settings are in the
+[decision log](docs/decisions.md#2026-12-30-prospective-draw-and-home-win-calibration).
+
 ## Limitations
 
 - **Bet prices are optimistic.** The best price across bookmakers assumes accounts everywhere and no limits. Football-Data also records pre-closing prices only once per round.

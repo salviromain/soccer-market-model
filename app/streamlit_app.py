@@ -261,6 +261,65 @@ def market_page() -> None:
     )
 
 
+def calibration_panel() -> None:
+    with st.expander("Draw and home-win calibration experiment"):
+        st.caption(
+            "Each adjustment is compared with the baseline on the same new matches. "
+            "The primary metric is 1X2 log loss. Lower is better."
+        )
+        path = FORWARD / "calibration_scores.csv"
+        if not path.exists() or (scores := pd.read_csv(path)).empty:
+            st.info("The comparison appears when fixtures recorded for this experiment settle.")
+            return
+        metrics = scores.assign(
+            gap=scores["log_loss_adjusted"] - scores["log_loss_baseline"],
+            outcome=scores["outcome"].map({"home": "Home win", "draw": "Draw"}),
+        )
+        names = {
+            "outcome": "Outcome adjusted",
+            "matches": "Matches",
+            "multiplier": "Multiplier",
+            "log_loss_baseline": "Baseline log loss",
+            "log_loss_adjusted": "Adjusted log loss",
+            "gap": "Log loss change",
+            "gap_low": "95% interval low",
+            "gap_high": "95% interval high",
+        }
+        st.dataframe(metrics[list(names)].rename(columns=names).round(5), hide_index=True)
+        bins = pd.read_csv(FORWARD / "calibration_reliability.csv")
+        labels = {"draw": "Draw", "home": "Home win"}
+        outcome = st.selectbox("Reliability curve", ["draw", "home"], format_func=labels.get)
+        bins = bins[bins["outcome"].eq(outcome)]
+        if bins.empty:
+            return
+        axis = alt.Axis(format="%")
+        diagonal = (
+            alt.Chart(pd.DataFrame({"p": [0, 1]}))
+            .mark_line(color=GREY, strokeDash=[4, 3])
+            .encode(x="p:Q", y="p:Q")
+        )
+        curve = (
+            alt.Chart(bins)
+            .mark_line(point=True)
+            .encode(
+                x=alt.X("forecast:Q", title="Mean forecast probability", axis=axis),
+                y=alt.Y("observed:Q", title="Observed frequency", axis=axis),
+                color=alt.Color(
+                    "variant:N",
+                    scale=alt.Scale(domain=["Baseline", "Adjusted"], range=[BLUE, ORANGE]),
+                ),
+                tooltip=[
+                    alt.Tooltip("variant:N", title="Forecast"),
+                    alt.Tooltip("matches:Q", title="Matches"),
+                    alt.Tooltip("forecast:Q", title="Mean forecast", format=".1%"),
+                    alt.Tooltip("observed:Q", title="Observed", format=".1%"),
+                ],
+            )
+        )
+        st.altair_chart(_style((diagonal + curve).properties(height=280)), width="stretch")
+        st.caption("Points use 10-percentage-point probability bands. Check the count per point.")
+
+
 @st.fragment(run_every="60s")
 def forward_page() -> None:
     st.title("Weekly forward test")
@@ -355,6 +414,8 @@ def forward_page() -> None:
             hide_index=True,
             width="stretch",
         )
+
+    calibration_panel()
 
 
 def about_page() -> None:

@@ -314,3 +314,36 @@ The job also exports final scores for recorded forecasts with valid pre-kickoff
 timestamps. Match results can appear before closing odds. The cumulative
 comparison includes only matches with closing odds for that market. The page
 rechecks the files every minute while open.
+
+## 2026-12-30: Prospective draw and home-win calibration
+
+The historical 24.2% versus 25.0% draw gap was for the two-model blend.
+The weekly forecast uses xG Dixon–Coles. Its own earlier walk-forward results are:
+
+| Split | Matches | Home forecast / observed | Draw forecast / observed |
+|---|---:|---:|---:|
+| Development | 10,385 | 44.81% / 45.14% | 25.12% / 24.95% |
+| Selection (2022/23–2023/24) | 3,578 | 44.57% / 44.44% | 24.12% / 25.32% |
+
+Fit two separate one-parameter variants. Each multiplies one outcome's probability
+and renormalises the 1X2 vector. Evaluate a grid from 0.90 to 1.10 in 0.01 steps,
+including 1.00, using 1X2 log loss. The recent selection seasons fix the candidates
+for the prospective experiment. The two earlier periods differ in direction, and a
+pooled fit picks 1.01 for each. The historical fit scores describe the sample used
+to select the settings.
+
+| Candidate | Frozen multiplier | Selection baseline log loss | Selection adjusted log loss |
+|---|---:|---:|---:|
+| Draw | 1.07 | 0.982061 | 0.981667 |
+| Home win | 0.99 | 0.982061 | 0.982059 |
+
+GitHub Actions records both adjusted 1X2 vectors alongside newly recorded weekly
+forecasts. Each is evaluated separately against the baseline on the same settled
+fixtures, including fixtures with a final result but no closing odds. The dashboard
+shows paired log loss, an interval for the change, and draw or home-win reliability
+in fixed probability bands. Earlier ledger rows have no experimental forecasts.
+The locked historical test stays outside calibration fitting.
+
+Consider a grid adjustment after comparable prospective 1X2 performance and
+reliability support it. Multiplying scoreline cells affects totals, so evaluate the
+Over/Under 2.5 impact on future data before adopting that version.

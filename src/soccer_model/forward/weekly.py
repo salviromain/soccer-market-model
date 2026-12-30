@@ -1,11 +1,13 @@
 """Record future match probabilities and update the weekly evaluation."""
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from soccer_model.forward import calibration
 from soccer_model.forward.ledger import (
     FIXTURES_URL,
     P12,
@@ -103,7 +105,9 @@ def run(fixture_path: Path | None, revision: str, dry_run: bool) -> None:
     )
     file = OUT / "forecasts.csv"
     ledger = (
-        pd.read_csv(file, dtype={"season": str}) if file.exists() else pd.DataFrame(columns=COLUMNS)
+        pd.read_csv(file, dtype={"season": str}, float_precision="round_trip")
+        if file.exists()
+        else pd.DataFrame(columns=COLUMNS)
     )
     fixtures = upcoming(content, SEASON, now)
     seen = set(ledger["match_id"]) | set(finished["match_id"])
@@ -123,10 +127,13 @@ def run(fixture_path: Path | None, revision: str, dry_run: bool) -> None:
             fixture_sha256=snapshots.sha256(content),
         )[COLUMNS]
         forecasts["kickoff_utc"] = forecasts["kickoff_utc"].map(pd.Timestamp.isoformat)
+        config = json.loads(calibration.CONFIG.read_text())
+        forecasts = calibration.record(forecasts, config)
         ledger = forecasts if ledger.empty else pd.concat([ledger, forecasts], ignore_index=True)
     current = finished.loc[finished["season"].eq(SEASON)]
     settled = settled_matches(ledger, current)
     scores = score_settled(settled)
+    shadow_scores, shadow_bins = calibration.compare(settled)
     results = settled[["match_id", "home_goals", "away_goals", "source_1x2", "source_ou"]]
     print(f"{len(forecasts)} new forecasts, {len(ledger)} total")
     print(scores.to_string(index=False) if not scores.empty else "No scored forecasts yet")
@@ -135,6 +142,12 @@ def run(fixture_path: Path | None, revision: str, dry_run: bool) -> None:
     snapshots.write_atomic(file, ledger.to_csv(index=False).encode())
     snapshots.write_atomic(OUT / "scores.csv", scores.to_csv(index=False).encode())
     snapshots.write_atomic(OUT / "results.csv", results.to_csv(index=False).encode())
+    snapshots.write_atomic(
+        OUT / "calibration_scores.csv", shadow_scores.to_csv(index=False).encode()
+    )
+    snapshots.write_atomic(
+        OUT / "calibration_reliability.csv", shadow_bins.to_csv(index=False).encode()
+    )
 
 
 def main() -> None:

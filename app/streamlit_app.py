@@ -22,6 +22,18 @@ DOCS = f"{REPO}/blob/main/docs"
 BLUE, ORANGE, AQUA = "#2056B5", "#B44D14", "#087D70"
 GREY = "#66778D"
 LEAGUES = ["EPL", "La Liga", "Bundesliga", "Serie A", "Ligue 1"]
+FLAGS = dict(zip(LEAGUES, ("gb-eng", "es", "de", "it", "fr"), strict=True))
+
+
+def flag_url(code: str) -> str:
+    return f"https://flagcdn.com/w40/{code}.png"
+
+
+@st.cache_data
+def club_badges() -> dict[str, str]:
+    return json.loads((EXPORTS / "club_badges.json").read_text())
+
+
 RULES = {
     "model": "Model (final blend), best price",
     "shopping": "No model, best price",
@@ -66,10 +78,11 @@ def season_page() -> None:
         "is played 20,000 times with the xG Dixon-Coles model."
     )
     league = st.selectbox("League", LEAGUES)
+    st.image(flag_url(FLAGS[league]), width=32)
     t = load("season")
     g = t[t["league"] == (league or "EPL")].sort_values(["exp_pts", "pts"], ascending=False)
     pct = g[["p_title", "p_top4", "p_bottom3"]] * 100  # table shows whole percentages
-    table = g.assign(**{f"{c}_pct": pct[c] for c in pct})
+    table = g.assign(badge=g["team"].map(club_badges()), **{f"{c}_pct": pct[c] for c in pct})
 
     contenders = g[g["p_title"] >= 0.01].sort_values("p_title", ascending=False)
     leader = g.loc[g["p_title"].idxmax()]
@@ -110,9 +123,10 @@ def season_page() -> None:
         hide_index=True,
         width="stretch",
         height=35 * len(g) + 38,
-        column_order=["team", "played", "pts", "gd", "exp_pts", "p_title_pct", "p_top4_pct",
-                      "p_bottom3_pct"],
+        column_order=["badge", "team", "played", "pts", "gd", "exp_pts",
+                      "p_title_pct", "p_top4_pct", "p_bottom3_pct"],
         column_config={
+            "badge": st.column_config.ImageColumn(" ", width="small"),
             "team": "Team",
             "played": "Played",
             "pts": "Points",
@@ -403,7 +417,11 @@ def forward_page() -> None:
     else:
         games = games.assign(score=pd.NA)
     columns = {
-        "fixture": "Fixture",
+        "flag": "Country",
+        "home_badge": "Home badge",
+        "home_team": "Home",
+        "away_badge": "Away badge",
+        "away_team": "Away",
         "score": "Final score",
         "p_home": "Home win",
         "p_draw": "Draw",
@@ -413,8 +431,11 @@ def forward_page() -> None:
         "kickoff": "Listed kickoff (UTC)",
         "league": "League",
     }
+    badges = club_badges()
     games = games.sort_values("kickoff").assign(
-        fixture=lambda g: g["home_team"] + " vs " + g["away_team"],
+        flag=lambda g: g["league"].map({name: flag_url(code) for name, code in FLAGS.items()}),
+        home_badge=lambda g: g["home_team"].map(badges),
+        away_badge=lambda g: g["away_team"].map(badges),
         kickoff=lambda g: g["kickoff"].dt.strftime("%d %b %Y %H:%M"),
         score=lambda g: g["score"].fillna("Pending"),
     )
@@ -423,8 +444,14 @@ def forward_page() -> None:
         hide_index=True,
         width="stretch",
         column_config={
-            columns[c]: st.column_config.NumberColumn(format="percent")
-            for c in ("p_home", "p_draw", "p_away", "p_over", "p_under")
+            **{
+                columns[c]: st.column_config.ImageColumn(" ", width="small")
+                for c in ("flag", "home_badge", "away_badge")
+            },
+            **{
+                columns[c]: st.column_config.NumberColumn(format="percent")
+                for c in ("p_home", "p_draw", "p_away", "p_over", "p_under")
+            },
         },
     )
     st.caption("Final scores and market comparisons refresh after the weekly GitHub Actions run.")

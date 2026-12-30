@@ -73,6 +73,8 @@ uv run python -m soccer_model.dashboard.export          # refresh the summaries
 uv run --group app streamlit run app/streamlit_app.py   # open it locally
 ```
 
+The dashboard displays country flags from [FlagCDN](https://flagcdn.com/) and club badges from [ESPN](https://www.espn.com/soccer/) alongside team names.
+
 ## How I tried not to fool myself
 
 - **Walk-forward only.** Dixon-Coles refits every week and XGBoost every 28 days, each on matches before the forecast date. Leakage tests edit future results and check that earlier forecasts do not change.

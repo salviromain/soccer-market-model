@@ -370,3 +370,39 @@ Record the adjusted 1X2 forecast alongside the baseline on newly forecast
 fixtures and compare paired log loss on settled qualifying matches. Review
 prospective results and calibration before considering a scoreline-grid version,
 which would also need a separate check on Over/Under 2.5.
+
+### Fixed-multiplier check on earlier seasons
+
+Applied the same trigger and frozen 1.15 multiplier to the development
+walk-forward forecasts (2015/16–2019/20 and 2021/22). Of 10,385 matches,
+365 qualified. The favourites won 74.25%, versus 69.63% forecast before
+the adjustment and 72.43% after. Log loss fell from 0.72595 to 0.72147
+on qualifying fixtures (adjusted minus baseline −0.00448, paired match
+bootstrap 95% interval [−0.01053, +0.00175]). Five of six seasons improved.
+The exploratory split was −0.00735 for 288 home favourites and +0.00626
+for 77 away favourites.
+
+The development seasons informed the underlying model, so this check is
+a historical robustness check. The interval includes zero. Keep the
+existing experiment settings and assess both sides on new fixtures before
+making any adoption decision.
+
+### Home and away favourite tracking
+
+The weekly test reports paired 1X2 log loss and bootstrap intervals for all
+qualifying favourites and separately for home and away favourites. Keep the
+live shadow multiplier at 1.15 for both groups.
+
+For an offline sensitivity check, fit separate multipliers and a pooled
+multiplier on the six development seasons. The grid ran from 0.75 to 1.50
+in 0.05 steps. Freeze those choices and score them on 2022/23–2023/24.
+
+| Group | Selection fixtures | Development pick | Selection log loss at pick | Selection log loss at 1.15 |
+|---|---:|---:|---:|---:|
+| Home | 106 | 1.40 | 0.76015 | 0.75794 |
+| Away | 24 | 0.85 | 0.85850 | 0.85403 |
+| Pooled | 130 | 1.25 | 0.77615 | 0.77568 |
+
+The development picks scored worse than 1.15 in each comparison. The away
+sample is small. The comparison is retrospective because 1.15 was originally
+chosen on the selection seasons. The locked test stays outside this analysis.

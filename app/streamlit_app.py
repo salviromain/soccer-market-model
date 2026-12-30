@@ -328,10 +328,17 @@ def hot_streak_panel() -> None:
             "by at least 0.50 per game. Lower log loss is better."
         )
         path = FORWARD / "hot_streak_scores.csv"
-        if not path.exists() or (scores := pd.read_csv(path)).empty:
-            st.info("The comparison appears after the first qualifying fixture is played.")
+        scores = pd.read_csv(path) if path.exists() else pd.DataFrame()
+        sides = {"all": "All favourites", "home": "Home favourites", "away": "Away favourites"}
+        if "favourite_side" not in scores:
+            scores["favourite_side"] = "all"
+        for side, label in sides.items():
+            if side != "all" and not scores["favourite_side"].eq(side).any():
+                st.caption(f"{label} · 0 qualifying matches scored")
+        if scores.empty:
             return
         columns = {
+            "favourite_side": "Group",
             "matches": "Qualifying matches scored",
             "multiplier": "Win multiplier",
             "log_loss_baseline": "Baseline log loss",
@@ -340,7 +347,10 @@ def hot_streak_panel() -> None:
             "gap_low": "95% interval low",
             "gap_high": "95% interval high",
         }
-        scores = scores.assign(gap=scores["log_loss_adjusted"] - scores["log_loss_baseline"])
+        scores = scores.assign(
+            favourite_side=scores["favourite_side"].map(sides),
+            gap=scores["log_loss_adjusted"] - scores["log_loss_baseline"],
+        )
         st.dataframe(scores[list(columns)].rename(columns=columns).round(5), hide_index=True)
 
 

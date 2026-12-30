@@ -38,11 +38,22 @@ def test_adjust_preserves_the_ratio_between_other_outcomes():
 
 def test_comparison_scores_only_settled_shadow_forecasts():
     games = pd.DataFrame(
-        {"result": ["H", None, "H"], "hot_streak_experiment": "test", "hot_streak_multiplier": 1.15}
+        {
+            "result": ["H", "A", None, "H"],
+            "hot_streak_side": ["home", "away", "home", ""],
+            "hot_streak_experiment": "test",
+            "hot_streak_multiplier": 1.15,
+        }
     )
-    games[[f"{c}_model" for c in P12]] = [[0.65, 0.20, 0.15]] * 3
-    games[hot_streak.SHADOW] = [[0.68, 0.18, 0.14], [0.68, 0.18, 0.14], [np.nan] * 3]
-    row = hot_streak.compare(games).iloc[0]
-    assert row["matches"] == 1
-    assert row["log_loss_baseline"] == pytest.approx(-np.log(0.65))
-    assert row["log_loss_adjusted"] == pytest.approx(-np.log(0.68))
+    games[[f"{c}_model" for c in P12]] = [[0.65, 0.20, 0.15], [0.15, 0.20, 0.65]] * 2
+    games[hot_streak.SHADOW] = [
+        [0.68, 0.18, 0.14],
+        [0.13, 0.17, 0.70],
+        [0.68, 0.18, 0.14],
+        [np.nan] * 3,
+    ]
+    rows = hot_streak.compare(games).set_index("favourite_side")
+    assert rows["matches"].to_dict() == {"all": 2, "away": 1, "home": 1}
+    assert rows.loc["home", "log_loss_baseline"] == pytest.approx(-np.log(0.65))
+    assert rows.loc["home", "log_loss_adjusted"] == pytest.approx(-np.log(0.68))
+    assert rows.loc["away", "log_loss_adjusted"] == pytest.approx(-np.log(0.70))

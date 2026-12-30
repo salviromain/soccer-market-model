@@ -23,6 +23,7 @@ SHADOW = [f"{column}_hot_streak_shadow" for column in P12]
 SUMMARY = [
     "experiment",
     "multiplier",
+    "favourite_side",
     "matches",
     "log_loss_baseline",
     "log_loss_adjusted",
@@ -122,9 +123,14 @@ def record(history: pd.DataFrame, forecasts: pd.DataFrame, config: dict) -> pd.D
 def compare(games: pd.DataFrame) -> pd.DataFrame:
     keys = ["hot_streak_experiment", "hot_streak_multiplier"]
     rows = []
-    if set(keys + SHADOW).issubset(games.columns):
-        eligible = games.dropna(subset=["result", *keys, *SHADOW])
-        for (experiment, multiplier), group in eligible.groupby(keys):
+    side = "hot_streak_side"
+    if set(keys + [side] + SHADOW).issubset(games.columns):
+        eligible = games.loc[games[side].isin(["home", "away"])].dropna(
+            subset=["result", *keys, *SHADOW]
+        )
+        pooled = eligible.assign(hot_streak_side="all")
+        by_side = pd.concat([pooled, eligible]).groupby([*keys, side])
+        for (experiment, multiplier, favourite_side), group in by_side:
             actual = result_index(group["result"])
             base = log_loss(group[[f"{c}_model" for c in P12]].to_numpy(), actual)
             adj = log_loss(group[SHADOW].to_numpy(), actual)
@@ -133,6 +139,7 @@ def compare(games: pd.DataFrame) -> pd.DataFrame:
                 {
                     "experiment": experiment,
                     "multiplier": multiplier,
+                    "favourite_side": favourite_side,
                     "matches": len(group),
                     "log_loss_baseline": base.mean(),
                     "log_loss_adjusted": adj.mean(),

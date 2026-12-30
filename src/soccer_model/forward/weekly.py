@@ -146,6 +146,11 @@ def run(fixture_path: Path | None, revision: str, dry_run: bool) -> None:
     snapshots.write_atomic(file, ledger.to_csv(index=False).encode())
     snapshots.write_atomic(OUT / "scores.csv", scores.to_csv(index=False).encode())
     snapshots.write_atomic(OUT / "results.csv", results.to_csv(index=False).encode())
+    form_results = current.loc[
+        current["exclude_reason"].isna() & current["result"].isin(["H", "D", "A"]),
+        ["div", "date", "home_team", "away_team", "result"],
+    ].sort_values(["date", "div", "home_team"])
+    snapshots.write_atomic(OUT / "form_results.csv", form_results.to_csv(index=False).encode())
     snapshots.write_atomic(
         OUT / "hot_streak_scores.csv", hot_streak_scores.to_csv(index=False).encode()
     )

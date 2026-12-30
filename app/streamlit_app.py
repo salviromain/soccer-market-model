@@ -34,6 +34,46 @@ def club_badges() -> dict[str, str]:
     return json.loads((EXPORTS / "club_badges.json").read_text())
 
 
+LEAGUE_CODES = dict(zip(LEAGUES, ("E0", "SP1", "D1", "I1", "F1"), strict=True))
+FORM_COLORS = {"W": "🟢W", "D": "🟡D", "L": "🔴L"}
+
+
+def form_history() -> pd.DataFrame:
+    path = FORWARD / "form_results.csv"
+    if not path.exists():
+        return pd.DataFrame(columns=["div", "team", "date", "form"])
+    results = pd.read_csv(path, parse_dates=["date"])
+    home = results.rename(columns={"home_team": "team"}).assign(
+        form=results["result"].map({"H": "W", "D": "D", "A": "L"})
+    )
+    away = results.rename(columns={"away_team": "team"}).assign(
+        form=results["result"].map({"H": "L", "D": "D", "A": "W"})
+    )
+    columns = ["div", "team", "date", "form"]
+    return pd.concat([home[columns], away[columns]], ignore_index=True).sort_values("date")
+
+
+def form_lookup(history: pd.DataFrame, cutoff: pd.Timestamp) -> dict:
+    earlier = history.loc[history["date"].lt(cutoff)]
+    recent = earlier.groupby(["div", "team"], sort=False).tail(5)
+    return (
+        recent.groupby(["div", "team"], sort=False)["form"]
+        .agg(lambda results: " ".join(FORM_COLORS[result] for result in results))
+        .to_dict()
+    )
+
+
+def european_bands(league: str) -> dict[int, str]:
+    direct = 3 if league == "Ligue 1" else 4
+    bands = dict.fromkeys(range(1, direct + 1), "🟦 Champions League")
+    if league == "Ligue 1":
+        bands[4] = "🟪 Champions League qualifying"
+    bands[5] = "🟧 Europa League"
+    if league != "EPL":
+        bands[6] = "🟩 Conference League"
+    return bands
+
+
 RULES = {
     "model": "Model (final blend), best price",
     "shopping": "No model, best price",
@@ -82,7 +122,16 @@ def season_page() -> None:
     t = load("season")
     g = t[t["league"] == (league or "EPL")].sort_values(["exp_pts", "pts"], ascending=False)
     pct = g[["p_title", "p_top4", "p_bottom3"]] * 100  # table shows whole percentages
-    table = g.assign(badge=g["team"].map(club_badges()), **{f"{c}_pct": pct[c] for c in pct})
+    cutoff = pd.Timestamp(m["results_up_to"]) + pd.Timedelta(days=1)
+    form = form_lookup(form_history(), cutoff)
+    bands = european_bands(league)
+    table = g.assign(
+        projected_rank=range(1, len(g) + 1),
+        badge=g["team"].map(club_badges()),
+        form=g["team"].map(lambda team: form.get((LEAGUE_CODES[league], team), "—")),
+        **{f"{c}_pct": pct[c] for c in pct},
+    )
+    table["europe"] = table["projected_rank"].map(bands).fillna("—")
 
     contenders = g[g["p_title"] >= 0.01].sort_values("p_title", ascending=False)
     leader = g.loc[g["p_title"].idxmax()]
@@ -117,17 +166,29 @@ def season_page() -> None:
                     width="stretch")  # fmt: skip
 
     st.subheader("Projected standings")
+    st.caption(
+        "Europe shows the standard league places for 2027/28. Cup results, European "
+        "titleholders and bonus Champions League places can move the cutoffs."
+    )
+    if league == "EPL":
+        st.caption(
+            "England’s Conference League place goes via the EFL Cup and can pass to the league."
+        )
+    st.caption("Last five league results, oldest first · 🟢 W · 🟡 D · 🔴 L")
     pcol = st.column_config.ProgressColumn
     st.dataframe(
         table,
         hide_index=True,
         width="stretch",
         height=35 * len(g) + 38,
-        column_order=["badge", "team", "played", "pts", "gd", "exp_pts",
-                      "p_title_pct", "p_top4_pct", "p_bottom3_pct"],
+        column_order=["projected_rank", "badge", "team", "form", "europe", "played", "pts", "gd",
+                      "exp_pts", "p_title_pct", "p_top4_pct", "p_bottom3_pct"],
         column_config={
             "badge": st.column_config.ImageColumn(" ", width="small"),
             "team": "Team",
+            "projected_rank": "Proj. rank",
+            "form": "Last five",
+            "europe": "European places",
             "played": "Played",
             "pts": "Points",
             "gd": st.column_config.NumberColumn("GD", format="%+d"),
@@ -399,7 +460,7 @@ def forward_page() -> None:
         index=1,
     )
     games = forecasts if batch == "All dates" else forecasts.loc[forecasts["batch"].eq(batch)]
-    league_names = dict(zip(("E0", "SP1", "D1", "I1", "F1"), LEAGUES, strict=True))
+    league_names = {code: name for name, code in LEAGUE_CODES.items()}
     games = games.assign(league=games["div"].map(league_names).fillna(games["div"]))
     league = league_filter.selectbox("League", ["All leagues", *sorted(games["league"].unique())])
     if league != "All leagues":
@@ -416,12 +477,26 @@ def forward_page() -> None:
         games = games.merge(results[["match_id", "score"]], on="match_id", how="left")
     else:
         games = games.assign(score=pd.NA)
+    history = form_history()
+    games["form_date"] = (
+        games["recorded"].dt.tz_convert("Europe/London").dt.tz_localize(None).dt.normalize()
+    )
+    games = games.assign(home_form="—", away_form="—")
+    for day, batch_games in games.groupby("form_date"):
+        lookup = form_lookup(history, day)
+        for side in ("home", "away"):
+            games.loc[batch_games.index, f"{side}_form"] = [
+                lookup.get((div, team), "—")
+                for div, team in zip(batch_games["div"], batch_games[f"{side}_team"], strict=True)
+            ]
     columns = {
         "flag": "Country",
         "home_badge": "Home badge",
         "home_team": "Home",
+        "home_form": "Home last five",
         "away_badge": "Away badge",
         "away_team": "Away",
+        "away_form": "Away last five",
         "score": "Final score",
         "p_home": "Home win",
         "p_draw": "Draw",
@@ -454,7 +529,10 @@ def forward_page() -> None:
             },
         },
     )
-    st.caption("Final scores and market comparisons refresh after the weekly GitHub Actions run.")
+    st.caption(
+        "Last five league results before the forecast date, oldest first · 🟢 W · 🟡 D · 🔴 L. "
+        "Final scores and market comparisons refresh after the weekly run."
+    )
     st.subheader("Cumulative results")
     if scores.empty:
         st.info("Market comparisons appear once results and closing odds are available.")

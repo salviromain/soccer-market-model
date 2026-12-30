@@ -406,3 +406,18 @@ in 0.05 steps. Freeze those choices and score them on 2022/23–2023/24.
 The development picks scored worse than 1.15 in each comparison. The away
 sample is small. The comparison is retrospective because 1.15 was originally
 chosen on the selection seasons. The locked test stays outside this analysis.
+
+## 2026-12-30 — Dashboard form and European qualification bands
+
+Show the last five completed league results, oldest first, through the season
+projection's results date or strictly before the weekly forecast's UK date.
+The weekly job publishes the result history used for these displays.
+
+Label standard European league places for 2027/28 in the projected standings.
+France has three direct Champions League places and a qualifying place in
+fourth. The other four leagues have four direct places. Fifth is the standard
+Europa League place. Sixth is the standard Conference League place in Spain,
+Germany, Italy and France. England's Conference League place comes via the
+EFL Cup. Domestic cup results, European titleholders and European Performance
+Spots can move the boundaries. These colors describe projected rank bands.
+[UEFA access list](https://www.uefa.com/nationalassociations/uefarankings/accesslist/allcompetitions/)

@@ -1,0 +1,755 @@
+div,date,home_team,away_team,result
+SP1,2026-08-15,Alaves,Getafe,H
+SP1,2026-08-15,Sevilla,Vallecano,H
+SP1,2026-08-16,Espanol,Levante,H
+SP1,2026-08-16,Santander,Villarreal,D
+SP1,2026-08-17,La Coruna,Elche,D
+SP1,2026-08-19,Ath Madrid,Malaga,H
+SP1,2026-08-20,Vallecano,Alaves,D
+E0,2026-08-21,Arsenal,Coventry,H
+F1,2026-08-21,Marseille,Strasbourg,H
+SP1,2026-08-21,Betis,Sociedad,H
+E0,2026-08-22,Brentford,Tottenham,H
+E0,2026-08-22,Everton,Crystal Palace,H
+E0,2026-08-22,Hull,Man United,H
+E0,2026-08-22,Ipswich,Sunderland,H
+E0,2026-08-22,Nott'm Forest,Leeds,A
+F1,2026-08-22,Le Mans,Brest,D
+F1,2026-08-22,Lens,Auxerre,H
+F1,2026-08-22,Nice,Lorient,D
+F1,2026-08-22,Toulouse,Lyon,A
+F1,2026-08-22,Troyes,Paris FC,D
+I1,2026-08-22,Genoa,Napoli,A
+I1,2026-08-22,Inter,Monza,H
+I1,2026-08-22,Parma,Cagliari,A
+I1,2026-08-22,Udinese,Como,D
+SP1,2026-08-22,Ath Bilbao,Sevilla,A
+SP1,2026-08-22,Espanol,Real Madrid,A
+SP1,2026-08-22,Valencia,Celta,D
+E0,2026-08-23,Brighton,Aston Villa,H
+E0,2026-08-23,Man City,Bournemouth,H
+E0,2026-08-23,Newcastle,Liverpool,D
+F1,2026-08-23,Angers,Lille,A
+F1,2026-08-23,Le Havre,Monaco,A
+F1,2026-08-23,Rennes,Paris SG,D
+I1,2026-08-23,Atalanta,Sassuolo,H
+I1,2026-08-23,Frosinone,Juventus,A
+I1,2026-08-23,Torino,Milan,A
+I1,2026-08-23,Venezia,Lecce,A
+SP1,2026-08-23,Ath Madrid,Villarreal,D
+SP1,2026-08-23,Elche,Barcelona,A
+SP1,2026-08-23,Getafe,Santander,H
+E0,2026-08-24,Fulham,Chelsea,A
+I1,2026-08-24,Bologna,Lazio,A
+I1,2026-08-24,Roma,Fiorentina,H
+SP1,2026-08-24,Malaga,La Coruna,D
+SP1,2026-08-24,Osasuna,Levante,D
+SP1,2026-08-25,Valencia,Betis,A
+SP1,2026-08-26,Real Madrid,Sociedad,H
+SP1,2026-08-27,Barcelona,Ath Bilbao,H
+SP1,2026-08-27,Celta,Osasuna,A
+D1,2026-08-28,Bayern Munich,Stuttgart,H
+E0,2026-08-28,Crystal Palace,Man City,A
+F1,2026-08-28,Lille,Paris SG,D
+I1,2026-08-28,Milan,Venezia,H
+SP1,2026-08-28,Alaves,Villarreal,H
+SP1,2026-08-28,Santander,Elche,H
+D1,2026-08-29,Dortmund,Hamburg,H
+D1,2026-08-29,Elversberg,Leverkusen,H
+D1,2026-08-29,FC Koln,Hoffenheim,H
+D1,2026-08-29,Mainz,Paderborn,D
+D1,2026-08-29,RB Leipzig,M'gladbach,H
+D1,2026-08-29,Union Berlin,Ein Frankfurt,D
+E0,2026-08-29,Bournemouth,Everton,D
+E0,2026-08-29,Coventry,Hull,A
+E0,2026-08-29,Liverpool,Nott'm Forest,D
+E0,2026-08-29,Tottenham,Newcastle,A
+F1,2026-08-29,Auxerre,Angers,A
+F1,2026-08-29,Brest,Toulouse,D
+F1,2026-08-29,Lorient,Troyes,A
+F1,2026-08-29,Lyon,Le Havre,D
+F1,2026-08-29,Strasbourg,Lens,H
+I1,2026-08-29,Fiorentina,Frosinone,A
+I1,2026-08-29,Juventus,Parma,H
+I1,2026-08-29,Monza,Udinese,A
+I1,2026-08-29,Sassuolo,Torino,H
+SP1,2026-08-29,Levante,Betis,H
+SP1,2026-08-29,Sevilla,Ath Madrid,A
+SP1,2026-08-29,Sociedad,Espanol,H
+D1,2026-08-30,Augsburg,Schalke 04,H
+D1,2026-08-30,Freiburg,Werder Bremen,H
+E0,2026-08-30,Chelsea,Brighton,H
+E0,2026-08-30,Leeds,Brentford,D
+E0,2026-08-30,Man United,Ipswich,H
+E0,2026-08-30,Sunderland,Fulham,H
+F1,2026-08-30,Monaco,Marseille,H
+F1,2026-08-30,Paris FC,Nice,H
+F1,2026-08-30,Rennes,Le Mans,H
+I1,2026-08-30,Cagliari,Inter,A
+I1,2026-08-30,Lazio,Genoa,H
+I1,2026-08-30,Napoli,Como,A
+SP1,2026-08-30,Celta,Ath Bilbao,A
+SP1,2026-08-30,La Coruna,Valencia,H
+SP1,2026-08-30,Real Madrid,Malaga,H
+E0,2026-08-31,Aston Villa,Arsenal,A
+I1,2026-08-31,Atalanta,Bologna,H
+I1,2026-08-31,Lecce,Roma,A
+SP1,2026-08-31,Barcelona,Vallecano,H
+SP1,2026-08-31,Osasuna,Getafe,H
+F1,2026-09-03,Toulouse,Lille,A
+SP1,2026-09-03,Sociedad,Celta,D
+D1,2026-09-04,Stuttgart,FC Koln,H
+E0,2026-09-04,Ipswich,Liverpool,A
+F1,2026-09-04,Lyon,Auxerre,H
+F1,2026-09-04,Paris SG,Monaco,A
+I1,2026-09-04,Genoa,Como,A
+SP1,2026-09-04,Betis,Real Madrid,H
+D1,2026-09-05,Hoffenheim,Dortmund,A
+D1,2026-09-05,Leverkusen,Union Berlin,H
+D1,2026-09-05,M'gladbach,Elversberg,A
+D1,2026-09-05,Paderborn,Freiburg,A
+D1,2026-09-05,Schalke 04,Bayern Munich,D
+D1,2026-09-05,Werder Bremen,RB Leipzig,H
+E0,2026-09-05,Brentford,Sunderland,D
+E0,2026-09-05,Brighton,Leeds,D
+E0,2026-09-05,Fulham,Crystal Palace,A
+E0,2026-09-05,Hull,Aston Villa,D
+E0,2026-09-05,Man City,Coventry,H
+E0,2026-09-05,Newcastle,Bournemouth,D
+E0,2026-09-05,Nott'm Forest,Tottenham,D
+F1,2026-09-05,Le Havre,Brest,A
+F1,2026-09-05,Lens,Lorient,A
+F1,2026-09-05,Nice,Le Mans,D
+I1,2026-09-05,Fiorentina,Torino,A
+I1,2026-09-05,Inter,Napoli,H
+I1,2026-09-05,Roma,Atalanta,H
+SP1,2026-09-05,Ath Bilbao,Ath Madrid,H
+SP1,2026-09-05,Vallecano,Santander,H
+SP1,2026-09-05,Villarreal,La Coruna,A
+D1,2026-09-06,Ein Frankfurt,Augsburg,A
+D1,2026-09-06,Hamburg,Mainz,A
+E0,2026-09-06,Arsenal,Chelsea,H
+E0,2026-09-06,Everton,Man United,D
+F1,2026-09-06,Angers,Rennes,A
+F1,2026-09-06,Marseille,Paris FC,A
+F1,2026-09-06,Troyes,Strasbourg,A
+I1,2026-09-06,Bologna,Sassuolo,D
+I1,2026-09-06,Frosinone,Venezia,H
+I1,2026-09-06,Juventus,Milan,D
+I1,2026-09-06,Parma,Monza,D
+SP1,2026-09-06,Alaves,Osasuna,H
+SP1,2026-09-06,Espanol,Sevilla,D
+SP1,2026-09-06,Malaga,Levante,D
+SP1,2026-09-06,Valencia,Barcelona,A
+I1,2026-09-07,Cagliari,Lecce,H
+I1,2026-09-07,Udinese,Lazio,A
+SP1,2026-09-07,Elche,Sociedad,A
+SP1,2026-09-07,Getafe,Celta,D
+D1,2026-09-11,Union Berlin,Schalke 04,A
+F1,2026-09-11,Rennes,Marseille,H
+I1,2026-09-11,Venezia,Fiorentina,A
+SP1,2026-09-11,Sevilla,Valencia,H
+D1,2026-09-12,Augsburg,Leverkusen,D
+D1,2026-09-12,Dortmund,Paderborn,H
+D1,2026-09-12,FC Koln,Werder Bremen,D
+D1,2026-09-12,Freiburg,M'gladbach,H
+D1,2026-09-12,Hoffenheim,Stuttgart,H
+D1,2026-09-12,Mainz,Ein Frankfurt,A
+E0,2026-09-12,Aston Villa,Nott'm Forest,A
+E0,2026-09-12,Bournemouth,Brentford,D
+E0,2026-09-12,Chelsea,Hull,D
+E0,2026-09-12,Crystal Palace,Ipswich,A
+E0,2026-09-12,Liverpool,Fulham,D
+E0,2026-09-12,Sunderland,Arsenal,A
+E0,2026-09-12,Tottenham,Everton,D
+F1,2026-09-12,Auxerre,Nice,H
+F1,2026-09-12,Le Havre,Angers,D
+F1,2026-09-12,Lorient,Toulouse,D
+F1,2026-09-12,Paris FC,Lyon,D
+F1,2026-09-12,Strasbourg,Monaco,D
+I1,2026-09-12,Atalanta,Cagliari,A
+I1,2026-09-12,Genoa,Frosinone,D
+I1,2026-09-12,Lazio,Milan,D
+SP1,2026-09-12,Ath Bilbao,Elche,D
+SP1,2026-09-12,Osasuna,Espanol,A
+SP1,2026-09-12,Real Madrid,Vallecano,H
+SP1,2026-09-12,Santander,Alaves,H
+D1,2026-09-13,Elversberg,Bayern Munich,A
+D1,2026-09-13,RB Leipzig,Hamburg,H
+E0,2026-09-13,Coventry,Brighton,A
+E0,2026-09-13,Man United,Man City,A
+F1,2026-09-13,Brest,Paris SG,A
+F1,2026-09-13,Le Mans,Lens,D
+F1,2026-09-13,Lille,Troyes,H
+I1,2026-09-13,Lecce,Monza,H
+I1,2026-09-13,Napoli,Bologna,H
+I1,2026-09-13,Sassuolo,Juventus,H
+SP1,2026-09-13,Celta,Malaga,D
+SP1,2026-09-13,Getafe,La Coruna,D
+SP1,2026-09-13,Levante,Barcelona,A
+SP1,2026-09-13,Sociedad,Ath Madrid,A
+E0,2026-09-14,Leeds,Newcastle,H
+I1,2026-09-14,Como,Parma,H
+I1,2026-09-14,Inter,Udinese,H
+I1,2026-09-14,Torino,Roma,A
+SP1,2026-09-14,Villarreal,Betis,A
+SP1,2026-09-15,Alaves,Valencia,A
+SP1,2026-09-15,Elche,Real Madrid,A
+SP1,2026-09-15,Vallecano,Espanol,H
+SP1,2026-09-16,Ath Madrid,Osasuna,H
+SP1,2026-09-16,Barcelona,Santander,H
+SP1,2026-09-16,La Coruna,Sevilla,A
+SP1,2026-09-17,Betis,Getafe,H
+SP1,2026-09-17,Malaga,Villarreal,A
+D1,2026-09-18,Bayern Munich,Union Berlin,H
+E0,2026-09-18,Brentford,Chelsea,H
+F1,2026-09-18,Monaco,Lens,H
+I1,2026-09-18,Monza,Sassuolo,H
+SP1,2026-09-18,Espanol,Elche,A
+D1,2026-09-19,Ein Frankfurt,Freiburg,D
+D1,2026-09-19,Hamburg,FC Koln,H
+D1,2026-09-19,M'gladbach,Mainz,A
+D1,2026-09-19,Stuttgart,Dortmund,A
+D1,2026-09-19,Werder Bremen,Augsburg,H
+E0,2026-09-19,Brighton,Arsenal,H
+E0,2026-09-19,Everton,Ipswich,H
+E0,2026-09-19,Newcastle,Hull,H
+E0,2026-09-19,Nott'm Forest,Coventry,A
+E0,2026-09-19,Tottenham,Aston Villa,A
+F1,2026-09-19,Angers,Troyes,H
+F1,2026-09-19,Le Mans,Lorient,H
+F1,2026-09-19,Lyon,Rennes,H
+F1,2026-09-19,Paris FC,Strasbourg,H
+F1,2026-09-19,Toulouse,Le Havre,H
+I1,2026-09-19,Bologna,Torino,D
+I1,2026-09-19,Roma,Inter,D
+I1,2026-09-19,Udinese,Cagliari,A
+I1,2026-09-19,Venezia,Lazio,A
+SP1,2026-09-19,Ath Bilbao,Alaves,D
+SP1,2026-09-19,Celta,Santander,H
+SP1,2026-09-19,Osasuna,Vallecano,D
+SP1,2026-09-19,Sevilla,Barcelona,A
+D1,2026-09-20,Leverkusen,RB Leipzig,H
+D1,2026-09-20,Paderborn,Hoffenheim,H
+D1,2026-09-20,Schalke 04,Elversberg,D
+E0,2026-09-20,Bournemouth,Liverpool,A
+E0,2026-09-20,Fulham,Man United,D
+E0,2026-09-20,Leeds,Crystal Palace,D
+E0,2026-09-20,Man City,Sunderland,H
+F1,2026-09-20,Auxerre,Brest,H
+F1,2026-09-20,Marseille,Paris SG,A
+F1,2026-09-20,Nice,Lille,H
+I1,2026-09-20,Fiorentina,Napoli,D
+I1,2026-09-20,Frosinone,Como,H
+I1,2026-09-20,Juventus,Atalanta,H
+I1,2026-09-20,Milan,Lecce,H
+I1,2026-09-20,Parma,Genoa,H
+SP1,2026-09-20,Ath Madrid,Real Madrid,H
+SP1,2026-09-20,Getafe,Malaga,H
+SP1,2026-09-20,La Coruna,Betis,D
+SP1,2026-09-20,Valencia,Sociedad,A
+SP1,2026-09-20,Villarreal,Levante,H
+D1,2026-10-09,Dortmund,Werder Bremen,D
+F1,2026-10-09,Lens,Lyon,H
+SP1,2026-10-09,Malaga,Espanol,D
+D1,2026-10-10,Augsburg,Bayern Munich,D
+D1,2026-10-10,Hoffenheim,Hamburg,A
+D1,2026-10-10,Mainz,Leverkusen,A
+D1,2026-10-10,Paderborn,Stuttgart,A
+D1,2026-10-10,RB Leipzig,Ein Frankfurt,H
+D1,2026-10-10,Union Berlin,Elversberg,H
+E0,2026-10-10,Arsenal,Leeds,H
+E0,2026-10-10,Aston Villa,Brentford,D
+E0,2026-10-10,Chelsea,Bournemouth,H
+E0,2026-10-10,Ipswich,Fulham,H
+E0,2026-10-10,Man United,Tottenham,D
+E0,2026-10-10,Sunderland,Brighton,A
+F1,2026-10-10,Brest,Angers,H
+F1,2026-10-10,Lille,Le Havre,H
+F1,2026-10-10,Lorient,Paris FC,H
+F1,2026-10-10,Monaco,Toulouse,D
+F1,2026-10-10,Paris SG,Le Mans,H
+I1,2026-10-10,Genoa,Fiorentina,H
+I1,2026-10-10,Inter,Parma,H
+I1,2026-10-10,Napoli,Frosinone,H
+SP1,2026-10-10,Alaves,Ath Madrid,A
+SP1,2026-10-10,Barcelona,Getafe,H
+SP1,2026-10-10,Real Madrid,Villarreal,H
+SP1,2026-10-10,Vallecano,Ath Bilbao,A
+D1,2026-10-11,FC Koln,M'gladbach,H
+D1,2026-10-11,Freiburg,Schalke 04,H
+E0,2026-10-11,Crystal Palace,Nott'm Forest,H
+E0,2026-10-11,Hull,Everton,D
+E0,2026-10-11,Liverpool,Man City,A
+F1,2026-10-11,Nice,Strasbourg,H
+F1,2026-10-11,Rennes,Auxerre,H
+F1,2026-10-11,Troyes,Marseille,A
+I1,2026-10-11,Cagliari,Juventus,D
+I1,2026-10-11,Como,Roma,D
+I1,2026-10-11,Lazio,Monza,H
+I1,2026-10-11,Lecce,Bologna,A
+I1,2026-10-11,Sassuolo,Milan,D
+SP1,2026-10-11,Betis,Osasuna,H
+SP1,2026-10-11,Elche,Celta,D
+SP1,2026-10-11,Santander,Valencia,D
+SP1,2026-10-11,Sociedad,La Coruna,H
+E0,2026-10-12,Coventry,Newcastle,H
+I1,2026-10-12,Atalanta,Venezia,H
+I1,2026-10-12,Torino,Udinese,H
+SP1,2026-10-12,Levante,Sevilla,D
+D1,2026-10-16,Ein Frankfurt,FC Koln,H
+F1,2026-10-16,Le Mans,Toulouse,A
+I1,2026-10-16,Frosinone,Sassuolo,H
+SP1,2026-10-16,La Coruna,Levante,D
+D1,2026-10-17,Bayern Munich,RB Leipzig,H
+D1,2026-10-17,Elversberg,Augsburg,H
+D1,2026-10-17,Hamburg,Stuttgart,H
+D1,2026-10-17,Schalke 04,Mainz,A
+D1,2026-10-17,Union Berlin,Dortmund,D
+D1,2026-10-17,Werder Bremen,Paderborn,D
+E0,2026-10-17,Brentford,Liverpool,A
+E0,2026-10-17,Everton,Chelsea,A
+E0,2026-10-17,Fulham,Hull,H
+E0,2026-10-17,Man City,Ipswich,H
+E0,2026-10-17,Newcastle,Aston Villa,A
+F1,2026-10-17,Lille,Brest,D
+F1,2026-10-17,Strasbourg,Paris SG,A
+F1,2026-10-17,Troyes,Lens,A
+I1,2026-10-17,Bologna,Inter,A
+I1,2026-10-17,Roma,Genoa,H
+I1,2026-10-17,Venezia,Napoli,H
+SP1,2026-10-17,Betis,Barcelona,A
+SP1,2026-10-17,Espanol,Ath Madrid,A
+SP1,2026-10-17,Valencia,Ath Bilbao,D
+SP1,2026-10-17,Villarreal,Elche,D
+D1,2026-10-18,Leverkusen,Freiburg,H
+D1,2026-10-18,M'gladbach,Hoffenheim,A
+E0,2026-10-18,Bournemouth,Sunderland,H
+E0,2026-10-18,Brighton,Crystal Palace,H
+E0,2026-10-18,Leeds,Man United,D
+E0,2026-10-18,Nott'm Forest,Arsenal,A
+F1,2026-10-18,Angers,Marseille,A
+F1,2026-10-18,Le Havre,Auxerre,A
+F1,2026-10-18,Lorient,Monaco,H
+F1,2026-10-18,Lyon,Nice,H
+F1,2026-10-18,Paris FC,Rennes,H
+I1,2026-10-18,Fiorentina,Como,A
+I1,2026-10-18,Juventus,Lazio,A
+I1,2026-10-18,Milan,Atalanta,H
+I1,2026-10-18,Udinese,Lecce,A
+SP1,2026-10-18,Celta,Alaves,H
+SP1,2026-10-18,Malaga,Sociedad,A
+SP1,2026-10-18,Osasuna,Santander,H
+SP1,2026-10-18,Real Madrid,Sevilla,H
+E0,2026-10-19,Tottenham,Coventry,H
+I1,2026-10-19,Monza,Cagliari,H
+I1,2026-10-19,Parma,Torino,A
+SP1,2026-10-19,Getafe,Vallecano,D
+SP1,2026-10-21,Levante,Ath Bilbao,H
+D1,2026-10-23,Stuttgart,M'gladbach,A
+E0,2026-10-23,Ipswich,Nott'm Forest,D
+F1,2026-10-23,Brest,Nice,A
+I1,2026-10-23,Torino,Monza,H
+SP1,2026-10-23,Alaves,Malaga,D
+D1,2026-10-24,Augsburg,Union Berlin,D
+D1,2026-10-24,Dortmund,Ein Frankfurt,H
+D1,2026-10-24,FC Koln,Schalke 04,D
+D1,2026-10-24,Mainz,Werder Bremen,A
+D1,2026-10-24,Paderborn,Hamburg,H
+D1,2026-10-24,RB Leipzig,Elversberg,H
+E0,2026-10-24,Arsenal,Everton,H
+E0,2026-10-24,Aston Villa,Man City,H
+E0,2026-10-24,Chelsea,Tottenham,A
+E0,2026-10-24,Coventry,Fulham,A
+F1,2026-10-24,Lens,Paris FC,H
+I1,2026-10-24,Cagliari,Bologna,A
+I1,2026-10-24,Como,Sassuolo,H
+I1,2026-10-24,Lazio,Parma,H
+I1,2026-10-24,Napoli,Roma,D
+SP1,2026-10-24,Ath Madrid,La Coruna,H
+SP1,2026-10-24,Santander,Espanol,H
+SP1,2026-10-24,Valencia,Villarreal,A
+SP1,2026-10-24,Vallecano,Elche,A
+D1,2026-10-25,Freiburg,Bayern Munich,A
+D1,2026-10-25,Hoffenheim,Leverkusen,H
+E0,2026-10-25,Crystal Palace,Newcastle,A
+E0,2026-10-25,Hull,Brentford,D
+E0,2026-10-25,Liverpool,Brighton,H
+E0,2026-10-25,Man United,Bournemouth,A
+E0,2026-10-25,Sunderland,Leeds,D
+F1,2026-10-25,Angers,Lorient,D
+F1,2026-10-25,Auxerre,Le Mans,D
+F1,2026-10-25,Marseille,Le Havre,H
+F1,2026-10-25,Monaco,Lille,D
+F1,2026-10-25,Rennes,Strasbourg,H
+F1,2026-10-25,Toulouse,Troyes,D
+I1,2026-10-25,Atalanta,Frosinone,D
+I1,2026-10-25,Genoa,Venezia,H
+I1,2026-10-25,Inter,Fiorentina,H
+I1,2026-10-25,Lecce,Juventus,A
+I1,2026-10-25,Udinese,Milan,A
+SP1,2026-10-25,Ath Bilbao,Getafe,H
+SP1,2026-10-25,Barcelona,Real Madrid,A
+SP1,2026-10-25,Celta,Betis,D
+SP1,2026-10-25,Sociedad,Levante,H
+F1,2026-10-26,Paris SG,Lyon,H
+SP1,2026-10-26,Sevilla,Osasuna,H
+I1,2026-10-27,Roma,Cagliari,H
+I1,2026-10-27,Sassuolo,Lazio,A
+I1,2026-10-27,Torino,Como,A
+I1,2026-10-28,Genoa,Juventus,H
+I1,2026-10-28,Milan,Bologna,A
+I1,2026-10-28,Monza,Napoli,A
+I1,2026-10-28,Parma,Udinese,D
+I1,2026-10-28,Venezia,Inter,A
+I1,2026-10-29,Fiorentina,Atalanta,D
+I1,2026-10-29,Frosinone,Lecce,H
+D1,2026-10-30,Elversberg,Mainz,H
+F1,2026-10-30,Le Havre,Paris SG,A
+F1,2026-10-30,Lille,Lens,H
+F1,2026-10-30,Nice,Rennes,H
+SP1,2026-10-30,Villarreal,Espanol,A
+D1,2026-10-31,Augsburg,Freiburg,A
+D1,2026-10-31,Bayern Munich,Dortmund,D
+D1,2026-10-31,Leverkusen,Stuttgart,A
+D1,2026-10-31,M'gladbach,Paderborn,D
+D1,2026-10-31,Schalke 04,RB Leipzig,A
+D1,2026-10-31,Werder Bremen,Hoffenheim,H
+E0,2026-10-31,Aston Villa,Fulham,D
+E0,2026-10-31,Bournemouth,Leeds,H
+E0,2026-10-31,Brentford,Nott'm Forest,H
+E0,2026-10-31,Chelsea,Man United,H
+E0,2026-10-31,Coventry,Sunderland,H
+E0,2026-10-31,Hull,Ipswich,D
+E0,2026-10-31,Man City,Brighton,A
+E0,2026-10-31,Tottenham,Crystal Palace,H
+F1,2026-10-31,Troyes,Le Mans,H
+I1,2026-10-31,Bologna,Monza,H
+I1,2026-10-31,Milan,Inter,H
+I1,2026-10-31,Udinese,Roma,A
+SP1,2026-10-31,Barcelona,Alaves,H
+SP1,2026-10-31,Betis,Malaga,H
+SP1,2026-10-31,Levante,Ath Madrid,A
+SP1,2026-10-31,Vallecano,Celta,H
+D1,2026-11-01,Ein Frankfurt,Hamburg,H
+D1,2026-11-01,Union Berlin,FC Koln,D
+E0,2026-11-01,Liverpool,Arsenal,A
+F1,2026-11-01,Lyon,Angers,H
+F1,2026-11-01,Marseille,Toulouse,H
+F1,2026-11-01,Paris FC,Monaco,H
+F1,2026-11-01,Strasbourg,Auxerre,H
+I1,2026-11-01,Como,Venezia,H
+I1,2026-11-01,Frosinone,Torino,H
+I1,2026-11-01,Juventus,Napoli,H
+I1,2026-11-01,Lazio,Cagliari,H
+I1,2026-11-01,Lecce,Genoa,A
+SP1,2026-11-01,Ath Bilbao,Sociedad,H
+SP1,2026-11-01,Elche,Valencia,A
+SP1,2026-11-01,Getafe,Sevilla,H
+SP1,2026-11-01,Santander,Real Madrid,A
+E0,2026-11-02,Newcastle,Everton,A
+F1,2026-11-02,Lorient,Brest,A
+I1,2026-11-02,Atalanta,Parma,A
+I1,2026-11-02,Sassuolo,Fiorentina,A
+SP1,2026-11-02,La Coruna,Osasuna,H
+D1,2026-11-06,Hamburg,M'gladbach,H
+E0,2026-11-06,Everton,Coventry,H
+F1,2026-11-06,Toulouse,Strasbourg,H
+I1,2026-11-06,Venezia,Udinese,H
+SP1,2026-11-06,Sevilla,Alaves,D
+D1,2026-11-07,Dortmund,Elversberg,H
+D1,2026-11-07,Mainz,Bayern Munich,A
+D1,2026-11-07,Paderborn,Ein Frankfurt,D
+D1,2026-11-07,RB Leipzig,Augsburg,H
+D1,2026-11-07,Stuttgart,Werder Bremen,H
+E0,2026-11-07,Arsenal,Hull,H
+E0,2026-11-07,Fulham,Newcastle,D
+E0,2026-11-07,Leeds,Tottenham,H
+E0,2026-11-07,Nott'm Forest,Man City,H
+F1,2026-11-07,Auxerre,Paris FC,A
+F1,2026-11-07,Paris SG,Troyes,H
+I1,2026-11-07,Cagliari,Frosinone,H
+I1,2026-11-07,Parma,Bologna,A
+I1,2026-11-07,Roma,Sassuolo,H
+I1,2026-11-07,Torino,Lecce,D
+SP1,2026-11-07,Espanol,La Coruna,D
+SP1,2026-11-07,Malaga,Santander,A
+SP1,2026-11-07,Osasuna,Ath Bilbao,D
+SP1,2026-11-07,Valencia,Real Madrid,A
+D1,2026-11-08,FC Koln,Leverkusen,A
+D1,2026-11-08,Freiburg,Union Berlin,H
+D1,2026-11-08,Hoffenheim,Schalke 04,H
+E0,2026-11-08,Brighton,Brentford,H
+E0,2026-11-08,Crystal Palace,Liverpool,A
+E0,2026-11-08,Ipswich,Bournemouth,A
+E0,2026-11-08,Man United,Aston Villa,D
+E0,2026-11-08,Sunderland,Chelsea,H
+F1,2026-11-08,Angers,Nice,A
+F1,2026-11-08,Brest,Lyon,H
+F1,2026-11-08,Le Havre,Lorient,A
+F1,2026-11-08,Le Mans,Monaco,D
+F1,2026-11-08,Lens,Marseille,A
+F1,2026-11-08,Rennes,Lille,A
+I1,2026-11-08,Fiorentina,Juventus,D
+I1,2026-11-08,Genoa,Milan,A
+I1,2026-11-08,Inter,Como,H
+I1,2026-11-08,Monza,Atalanta,A
+I1,2026-11-08,Napoli,Lazio,D
+SP1,2026-11-08,Ath Madrid,Barcelona,A
+SP1,2026-11-08,Celta,Levante,D
+SP1,2026-11-08,Elche,Betis,A
+SP1,2026-11-08,Sociedad,Vallecano,H
+SP1,2026-11-08,Villarreal,Getafe,H
+D1,2026-11-20,Bayern Munich,FC Koln,D
+F1,2026-11-20,Troyes,Le Havre,H
+SP1,2026-11-20,Ath Bilbao,Espanol,A
+D1,2026-11-21,Ein Frankfurt,Hoffenheim,H
+D1,2026-11-21,Elversberg,Freiburg,A
+D1,2026-11-21,Leverkusen,Paderborn,H
+D1,2026-11-21,M'gladbach,Dortmund,A
+D1,2026-11-21,Schalke 04,Stuttgart,D
+D1,2026-11-21,Union Berlin,RB Leipzig,A
+E0,2026-11-21,Aston Villa,Sunderland,D
+E0,2026-11-21,Bournemouth,Nott'm Forest,H
+E0,2026-11-21,Chelsea,Leeds,A
+E0,2026-11-21,Coventry,Crystal Palace,H
+E0,2026-11-21,Man City,Fulham,D
+E0,2026-11-21,Newcastle,Arsenal,D
+E0,2026-11-21,Tottenham,Ipswich,H
+F1,2026-11-21,Lens,Toulouse,D
+F1,2026-11-21,Lille,Lyon,A
+F1,2026-11-21,Monaco,Auxerre,D
+F1,2026-11-21,Nice,Paris SG,A
+F1,2026-11-21,Strasbourg,Brest,A
+I1,2026-11-21,Como,Cagliari,H
+I1,2026-11-21,Lazio,Lecce,H
+I1,2026-11-21,Napoli,Torino,H
+I1,2026-11-21,Parma,Roma,A
+SP1,2026-11-21,Alaves,La Coruna,H
+SP1,2026-11-21,Real Madrid,Celta,H
+SP1,2026-11-21,Sevilla,Betis,D
+SP1,2026-11-21,Vallecano,Valencia,A
+D1,2026-11-22,Augsburg,Mainz,H
+D1,2026-11-22,Werder Bremen,Hamburg,H
+E0,2026-11-22,Hull,Brighton,H
+E0,2026-11-22,Liverpool,Man United,H
+F1,2026-11-22,Lorient,Rennes,D
+F1,2026-11-22,Marseille,Le Mans,A
+F1,2026-11-22,Paris FC,Angers,H
+I1,2026-11-22,Atalanta,Inter,D
+I1,2026-11-22,Bologna,Udinese,D
+I1,2026-11-22,Juventus,Venezia,H
+I1,2026-11-22,Milan,Frosinone,H
+I1,2026-11-22,Sassuolo,Genoa,A
+SP1,2026-11-22,Barcelona,Villarreal,H
+SP1,2026-11-22,Getafe,Ath Madrid,A
+SP1,2026-11-22,Osasuna,Malaga,H
+SP1,2026-11-22,Santander,Sociedad,H
+E0,2026-11-23,Brentford,Everton,H
+I1,2026-11-23,Monza,Fiorentina,H
+SP1,2026-11-23,Levante,Elche,D
+D1,2026-11-27,Werder Bremen,M'gladbach,D
+E0,2026-11-27,Nott'm Forest,Chelsea,H
+F1,2026-11-27,Brest,Paris FC,H
+I1,2026-11-27,Venezia,Bologna,D
+SP1,2026-11-27,Levante,Santander,A
+D1,2026-11-28,FC Koln,Elversberg,H
+D1,2026-11-28,Hamburg,Bayern Munich,D
+D1,2026-11-28,Mainz,Union Berlin,H
+D1,2026-11-28,Paderborn,Schalke 04,H
+D1,2026-11-28,Stuttgart,Ein Frankfurt,D
+E0,2026-11-28,Ipswich,Aston Villa,D
+E0,2026-11-28,Leeds,Coventry,H
+E0,2026-11-28,Man United,Brentford,A
+F1,2026-11-28,Angers,Lens,A
+F1,2026-11-28,Le Havre,Strasbourg,A
+F1,2026-11-28,Le Mans,Lille,H
+F1,2026-11-28,Nice,Troyes,H
+F1,2026-11-28,Paris SG,Lorient,H
+I1,2026-11-28,Frosinone,Parma,H
+I1,2026-11-28,Inter,Genoa,H
+I1,2026-11-28,Torino,Lazio,A
+SP1,2026-11-28,Betis,Vallecano,A
+SP1,2026-11-28,Elche,Ath Madrid,A
+SP1,2026-11-28,Malaga,Ath Bilbao,A
+SP1,2026-11-28,Real Madrid,Alaves,A
+D1,2026-11-29,Dortmund,Leverkusen,A
+D1,2026-11-29,Freiburg,RB Leipzig,D
+D1,2026-11-29,Hoffenheim,Augsburg,A
+E0,2026-11-29,Arsenal,Man City,D
+E0,2026-11-29,Brighton,Newcastle,A
+E0,2026-11-29,Crystal Palace,Hull,A
+E0,2026-11-29,Everton,Liverpool,D
+E0,2026-11-29,Fulham,Bournemouth,A
+E0,2026-11-29,Sunderland,Tottenham,A
+F1,2026-11-29,Auxerre,Marseille,A
+F1,2026-11-29,Lyon,Monaco,A
+F1,2026-11-29,Toulouse,Rennes,H
+I1,2026-11-29,Como,Juventus,H
+I1,2026-11-29,Roma,Monza,H
+I1,2026-11-29,Sassuolo,Napoli,D
+I1,2026-11-29,Udinese,Fiorentina,H
+SP1,2026-11-29,Celta,Villarreal,A
+SP1,2026-11-29,La Coruna,Barcelona,A
+SP1,2026-11-29,Sociedad,Sevilla,A
+SP1,2026-11-29,Valencia,Osasuna,D
+I1,2026-11-30,Cagliari,Milan,A
+I1,2026-11-30,Lecce,Atalanta,A
+SP1,2026-11-30,Espanol,Getafe,D
+E0,2026-12-01,Coventry,Ipswich,H
+E0,2026-12-02,Aston Villa,Everton,H
+E0,2026-12-02,Bournemouth,Brighton,D
+E0,2026-12-02,Brentford,Arsenal,D
+E0,2026-12-02,Chelsea,Crystal Palace,H
+E0,2026-12-02,Hull,Nott'm Forest,D
+E0,2026-12-02,Liverpool,Sunderland,H
+E0,2026-12-02,Man City,Leeds,H
+E0,2026-12-02,Newcastle,Man United,H
+SP1,2026-12-02,Barcelona,Ath Madrid,H
+SP1,2026-12-02,Sociedad,Real Madrid,A
+E0,2026-12-03,Tottenham,Fulham,D
+D1,2026-12-04,Bayern Munich,Paderborn,H
+F1,2026-12-04,Toulouse,Paris SG,A
+I1,2026-12-04,Bologna,Roma,H
+SP1,2026-12-04,Alaves,Espanol,D
+D1,2026-12-05,Augsburg,FC Koln,H
+D1,2026-12-05,Ein Frankfurt,Werder Bremen,H
+D1,2026-12-05,Freiburg,Hoffenheim,D
+D1,2026-12-05,Leverkusen,M'gladbach,H
+D1,2026-12-05,RB Leipzig,Mainz,A
+D1,2026-12-05,Union Berlin,Hamburg,A
+E0,2026-12-05,Aston Villa,Crystal Palace,D
+E0,2026-12-05,Bournemouth,Hull,A
+E0,2026-12-05,Brentford,Man City,D
+E0,2026-12-05,Chelsea,Liverpool,H
+E0,2026-12-05,Leeds,Ipswich,H
+E0,2026-12-05,Man United,Coventry,H
+E0,2026-12-05,Nott'm Forest,Brighton,D
+F1,2026-12-05,Lens,Le Havre,A
+F1,2026-12-05,Lille,Auxerre,D
+F1,2026-12-05,Monaco,Angers,H
+F1,2026-12-05,Paris FC,Le Mans,D
+F1,2026-12-05,Strasbourg,Lorient,A
+I1,2026-12-05,Frosinone,Inter,D
+I1,2026-12-05,Monza,Como,H
+I1,2026-12-05,Napoli,Lecce,A
+SP1,2026-12-05,Barcelona,Celta,H
+SP1,2026-12-05,Santander,La Coruna,A
+SP1,2026-12-05,Vallecano,Levante,H
+SP1,2026-12-05,Villarreal,Sociedad,H
+D1,2026-12-06,Elversberg,Stuttgart,H
+D1,2026-12-06,Schalke 04,Dortmund,A
+E0,2026-12-06,Everton,Fulham,D
+E0,2026-12-06,Newcastle,Sunderland,A
+E0,2026-12-06,Tottenham,Arsenal,D
+F1,2026-12-06,Marseille,Nice,H
+F1,2026-12-06,Rennes,Brest,H
+F1,2026-12-06,Troyes,Lyon,A
+I1,2026-12-06,Genoa,Torino,D
+I1,2026-12-06,Juventus,Udinese,H
+I1,2026-12-06,Lazio,Atalanta,D
+I1,2026-12-06,Milan,Parma,H
+SP1,2026-12-06,Ath Bilbao,Real Madrid,D
+SP1,2026-12-06,Ath Madrid,Betis,A
+SP1,2026-12-06,Getafe,Valencia,A
+SP1,2026-12-06,Osasuna,Elche,H
+I1,2026-12-07,Fiorentina,Cagliari,H
+I1,2026-12-07,Venezia,Sassuolo,H
+SP1,2026-12-07,Sevilla,Malaga,H
+D1,2026-12-11,Hamburg,Schalke 04,A
+F1,2026-12-11,Auxerre,Toulouse,D
+I1,2026-12-11,Udinese,Frosinone,A
+SP1,2026-12-11,Elche,Sevilla,D
+D1,2026-12-12,Dortmund,Augsburg,H
+D1,2026-12-12,FC Koln,RB Leipzig,H
+D1,2026-12-12,M'gladbach,Ein Frankfurt,D
+D1,2026-12-12,Paderborn,Elversberg,A
+D1,2026-12-12,Stuttgart,Union Berlin,H
+E0,2026-12-12,Fulham,Brentford,A
+E0,2026-12-12,Ipswich,Newcastle,A
+E0,2026-12-12,Liverpool,Leeds,D
+E0,2026-12-12,Man City,Chelsea,D
+F1,2026-12-12,Angers,Strasbourg,H
+F1,2026-12-12,Brest,Troyes,A
+F1,2026-12-12,Le Havre,Le Mans,H
+F1,2026-12-12,Nice,Lens,A
+F1,2026-12-12,Paris SG,Paris FC,H
+I1,2026-12-12,Cagliari,Venezia,D
+I1,2026-12-12,Como,Bologna,H
+I1,2026-12-12,Lecce,Sassuolo,A
+SP1,2026-12-12,Betis,Santander,D
+SP1,2026-12-12,Levante,Alaves,D
+SP1,2026-12-12,Malaga,Barcelona,A
+SP1,2026-12-12,Villarreal,Vallecano,H
+D1,2026-12-13,Hoffenheim,Bayern Munich,H
+D1,2026-12-13,Mainz,Freiburg,A
+D1,2026-12-13,Werder Bremen,Leverkusen,A
+E0,2026-12-13,Arsenal,Bournemouth,H
+E0,2026-12-13,Brighton,Everton,H
+E0,2026-12-13,Coventry,Aston Villa,A
+E0,2026-12-13,Crystal Palace,Man United,H
+E0,2026-12-13,Sunderland,Nott'm Forest,D
+F1,2026-12-13,Lorient,Lille,H
+F1,2026-12-13,Lyon,Marseille,A
+F1,2026-12-13,Rennes,Monaco,H
+I1,2026-12-13,Inter,Torino,D
+I1,2026-12-13,Lazio,Roma,H
+I1,2026-12-13,Napoli,Milan,D
+I1,2026-12-13,Parma,Fiorentina,H
+SP1,2026-12-13,Ath Madrid,Valencia,D
+SP1,2026-12-13,La Coruna,Ath Bilbao,D
+SP1,2026-12-13,Real Madrid,Osasuna,H
+SP1,2026-12-13,Sociedad,Getafe,H
+E0,2026-12-14,Hull,Tottenham,H
+I1,2026-12-14,Atalanta,Genoa,H
+I1,2026-12-14,Juventus,Monza,A
+SP1,2026-12-14,Espanol,Celta,D
+D1,2026-12-18,Bayern Munich,Werder Bremen,H
+I1,2026-12-18,Frosinone,Lazio,A
+I1,2026-12-18,Lecce,Inter,A
+D1,2026-12-19,Augsburg,Paderborn,H
+D1,2026-12-19,Elversberg,Hamburg,D
+D1,2026-12-19,Leverkusen,Ein Frankfurt,H
+D1,2026-12-19,Mainz,FC Koln,D
+D1,2026-12-19,RB Leipzig,Dortmund,H
+E0,2026-12-19,Bournemouth,Coventry,D
+E0,2026-12-19,Brentford,Newcastle,A
+E0,2026-12-19,Leeds,Fulham,H
+E0,2026-12-19,Liverpool,Tottenham,H
+E0,2026-12-19,Man City,Hull,H
+I1,2026-12-19,Milan,Como,D
+I1,2026-12-19,Roma,Juventus,A
+I1,2026-12-19,Sassuolo,Parma,H
+SP1,2026-12-19,Barcelona,Sociedad,H
+SP1,2026-12-19,Osasuna,Villarreal,A
+SP1,2026-12-19,Sevilla,Santander,H
+SP1,2026-12-19,Valencia,Espanol,A
+D1,2026-12-20,Freiburg,Stuttgart,H
+D1,2026-12-20,Schalke 04,M'gladbach,H
+D1,2026-12-20,Union Berlin,Hoffenheim,A
+E0,2026-12-20,Arsenal,Man United,H
+E0,2026-12-20,Brighton,Ipswich,H
+E0,2026-12-20,Nott'm Forest,Everton,H
+E0,2026-12-20,Sunderland,Crystal Palace,D
+I1,2026-12-20,Atalanta,Napoli,D
+I1,2026-12-20,Fiorentina,Bologna,A
+I1,2026-12-20,Genoa,Udinese,A
+I1,2026-12-20,Torino,Cagliari,H
+I1,2026-12-20,Venezia,Monza,A
+SP1,2026-12-20,Alaves,Elche,H
+SP1,2026-12-20,Celta,Ath Madrid,A
+SP1,2026-12-20,Getafe,Levante,H
+SP1,2026-12-20,La Coruna,Real Madrid,A
+SP1,2026-12-20,Vallecano,Malaga,H
+E0,2026-12-21,Chelsea,Aston Villa,A
+SP1,2026-12-21,Ath Bilbao,Betis,H
+E0,2026-12-26,Aston Villa,Leeds,H
+E0,2026-12-26,Everton,Sunderland,A
+E0,2026-12-26,Fulham,Brighton,A
+E0,2026-12-26,Hull,Liverpool,D
+E0,2026-12-26,Ipswich,Brentford,D
+E0,2026-12-26,Newcastle,Man City,A
+E0,2026-12-26,Tottenham,Bournemouth,H
+E0,2026-12-27,Coventry,Chelsea,A
+E0,2026-12-27,Crystal Palace,Arsenal,D
+E0,2026-12-27,Man United,Nott'm Forest,H

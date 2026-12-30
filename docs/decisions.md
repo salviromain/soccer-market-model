@@ -446,3 +446,12 @@ and a real matchweek. The coarse Football-Data diagnostic found a football
 increment of −0.000038 in 1X2 log loss relative to calibrated prices, with the
 two-week interval including zero, and no useful totals increment.
 [Protocol and data gate](market_replay.md)
+
+## EPL expected attackers and striker form pilot
+
+Use earlier FPL player minutes and xG to test expected attacker minutes and
+striker form on top of the existing Dixon–Coles rates. In 380 EPL matches in
+2023/24, the combined model changed 1X2 log loss by +0.000299 and totals by
+−0.000079. The two-week paired interval includes zero for totals. Keep the
+adjustment offline and preserve the weekly forecast and live 1.15 experiment.
+[Data coverage, walk-forward protocol and results](attacker_pilot.md)

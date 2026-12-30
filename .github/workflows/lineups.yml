@@ -1,0 +1,66 @@
+name: Pre-kickoff EPL lineups
+
+on:
+  schedule:
+    - cron: '7,22,37,52 10-23 * * *'
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Both jobs publish to main. Use its latest contents after the concurrency wait.
+concurrency:
+  group: soccer-weekly-forward
+  cancel-in-progress: false
+
+jobs:
+  lineups:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check for a scheduled EPL fixture
+        id: window
+        env:
+          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule == '17 5 * * *' }}
+        run: |
+          python3 - <<'PY'
+          import csv
+          import os
+          from datetime import UTC, datetime, timedelta
+
+          now = datetime.now(UTC)
+          with open("reports/forward/forecasts.csv") as file:
+              active = any(
+                  row["div"] == "E0"
+                  and now - timedelta(hours=4) <= datetime.fromisoformat(row["kickoff_utc"])
+                  <= now + timedelta(minutes=90)
+                  for row in csv.DictReader(file)
+              )
+          run = active or os.environ["FORCE_RUN"] == "true"
+          print(f"Relevant EPL window or recovery run: {run}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"run={str(run).lower()}\n")
+          PY
+      - uses: astral-sh/setup-uv@v6
+        if: steps.window.outputs.run == 'true'
+        with:
+          python-version: '3.12'
+      - name: Capture and score lineup forecasts
+        if: steps.window.outputs.run == 'true'
+        run: |
+          uv sync --locked --no-dev
+          uv run --no-sync python -m soccer_model.forward.lineups --revision "$(git rev-parse HEAD)"
+      - name: Publish the lineup record
+        if: steps.window.outputs.run == 'true'
+        run: |
+          git add reports/lineups
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Record observed EPL lineups and scores'
+          git push origin HEAD:main

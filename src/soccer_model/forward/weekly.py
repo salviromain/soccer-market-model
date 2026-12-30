@@ -17,7 +17,7 @@ from soccer_model.forward.ledger import (
     upcoming,
 )
 from soccer_model.ingest import matches, snapshots, understat
-from soccer_model.models.dixon_coles import outcome_probabilities
+from soccer_model.models.dixon_coles import outcome_probabilities, score_grid
 from soccer_model.models.walk_forward import add_targets, team_seasons
 from soccer_model.simulation.season import SIM_CONFIG, league_state
 
@@ -36,6 +36,9 @@ COLUMNS = [
     "fixture_sha256",
     *P12,
     *POU,
+    "exp_home_goals",
+    "exp_away_goals",
+    "rho",
 ]
 
 
@@ -66,12 +69,14 @@ def predict(history: pd.DataFrame, fixtures: pd.DataFrame, cutoff: pd.Timestamp)
     for div, games in fixtures.groupby("div"):
         state = league_state(targeted.loc[targeted["div"].eq(div)], seasons, SEASON, cutoff)
         for game in games.to_dict("records"):
-            grid = state.model.score_grid(game["home_team"], game["away_team"])
+            home_rate, away_rate = state.model.expected_goals(game["home_team"], game["away_team"])
+            grid = score_grid(home_rate, away_rate, state.model.rho)
             if not np.isfinite(grid).all() or (grid < 0).any():
                 raise ValueError(f"Invalid score grid for {game['match_id']}")
             p = outcome_probabilities(grid)
             rows.append(
                 game
+                | {"exp_home_goals": home_rate, "exp_away_goals": away_rate, "rho": state.model.rho}
                 | dict(
                     zip(
                         P12 + POU,

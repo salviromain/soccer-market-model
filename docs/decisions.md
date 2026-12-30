@@ -467,3 +467,15 @@ the archive does not establish match-specific announcement times.
 The verified mode requires complete timestamped sheets from both teams
 by T−15. Keep the lineup adjustment offline.
 [Lineup timing, coverage and results](lineup_pilot.md)
+
+## Prospective EPL starting XI experiment
+
+Record both complete ESPN starting XIs as observed before T−15 for fixtures
+with a weekly EPL forecast. Freeze the prior-season regular-starter absence
+effect (+0.00489955 on each team's log scoring rate per equivalent regular
+missing) and rebuild the weekly score grid with those rates. Track paired
+1X2 and Over/Under 2.5 log loss once the same event settles. Keep the
+experimental forecast separate from the baseline and fixed 1.15 experiment.
+Skip retrospective backfill and do not estimate an attacking-quality feature
+without a verified player-level data join.
+[Capture rules and evaluation](lineup_pilot.md#prospective-epl-experiment)

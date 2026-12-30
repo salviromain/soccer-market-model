@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: '3.12'
@@ -38,7 +40,7 @@ jobs:
       - name: Refresh results and record forecasts
         run: |
           uv run --no-sync python -m soccer_model.ingest.football_data --seasons 2627
-          uv run --no-sync python -m soccer_model.forward.weekly --revision "$GITHUB_SHA"
+          uv run --no-sync python -m soccer_model.forward.weekly --revision "$(git rev-parse HEAD)"
       - name: Publish the forecast record
         run: |
           git add reports/forward/*.csv

@@ -464,6 +464,37 @@ def hot_streak_panel() -> None:
         st.dataframe(scores[list(columns)].rename(columns=columns).round(5), hide_index=True)
 
 
+def lineup_panel() -> None:
+    with st.expander("EPL confirmed-lineup experiment"):
+        st.caption(
+            "The lineup forecast adjusts the weekly Dixon–Coles scoring rates when both XIs "
+            "are seen by 15 minutes before kickoff. Lower log loss is better."
+        )
+        folder = FORWARD.parent / "lineups"
+        path = folder / "observations.jsonl"
+        observations = (
+            [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+        )
+        latest = {row["match_id"]: row for row in observations}
+        count = sum(row["state"] == "forecast" for row in latest.values())
+        st.caption(f"{len(latest)} EPL fixtures with both XIs captured · {count} paired forecasts")
+        path = folder / "scores.csv"
+        if not path.exists() or (scores := pd.read_csv(path)).empty:
+            st.info("Paired log loss appears after the first lineup forecast settles.")
+            return
+        fields = {
+            "market": "Market",
+            "matches": "Matches scored",
+            "log_loss_baseline": "Weekly baseline",
+            "log_loss_lineup": "With lineups",
+            "gap": "Log loss change",
+            "gap_low": "95% interval low",
+            "gap_high": "95% interval high",
+        }
+        scores["gap"] = scores["log_loss_lineup"] - scores["log_loss_baseline"]
+        st.dataframe(scores[list(fields)].rename(columns=fields).round(5), hide_index=True)
+
+
 @st.fragment(run_every="60s")
 def forward_page() -> None:
     st.title("Weekly forward test")
@@ -592,6 +623,7 @@ def forward_page() -> None:
 
     calibration_panel()
     hot_streak_panel()
+    lineup_panel()
 
 
 def about_page() -> None:

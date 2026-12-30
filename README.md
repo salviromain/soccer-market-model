@@ -207,6 +207,9 @@ scoreline cells and rescale the full grid. This also changes Over/Under 2.5,
 so that market needs its own check before adoption.
 [Calibration experiment details](docs/decisions.md#2026-12-30-prospective-draw-and-home-win-calibration)
 
+The optional [market replay pilot](docs/market_replay.md) audits timestamped quotes
+and simulated fills separately from the Friday forecast.
+
 ## Limitations
 
 - **Bet prices are optimistic.** The best price across bookmakers assumes accounts everywhere and no limits. Football-Data also records pre-closing prices only once per round.

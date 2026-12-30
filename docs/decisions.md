@@ -434,3 +434,15 @@ The bands describe projected table positions and do not estimate playoff outcome
 [Bundesliga rules](https://www.bundesliga.com/en/faq/what-are-the-rules-and-regulations-of-soccer/how-does-promotion-and-relegation-work-in-the-bundesliga-10645) ·
 [Ligue 1 playoff rules](https://ligue1.com/en/articles/l1_article_5074-) ·
 [Serie A regulations](https://images.legaseriea.it/image/private/fl_attachment/prd/aegoankwttfmjaamki5o.pdf#page=43)
+
+## Timestamped market replay pilot
+
+Keep the existing Friday forecast and locked historical test. Build a separate
+Premier League 1X2 quote replay first. The replay distinguishes observed receipt
+time from archival provider time, requires post-delay prices and logs missed or
+indicative fills. Use calendar blocks for uncertainty and reserve unsettled
+flat stakes. Actual venue coverage and execution settings still need approval
+and a real matchweek. The coarse Football-Data diagnostic found a football
+increment of −0.000038 in 1X2 log loss relative to calibrated prices, with the
+two-week interval including zero, and no useful totals increment.
+[Protocol and data gate](market_replay.md)

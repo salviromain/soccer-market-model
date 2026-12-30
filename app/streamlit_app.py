@@ -35,7 +35,7 @@ def club_badges() -> dict[str, str]:
 
 
 LEAGUE_CODES = dict(zip(LEAGUES, ("E0", "SP1", "D1", "I1", "F1"), strict=True))
-FORM_COLORS = {"W": "🟢W", "D": "🟡D", "L": "🔴L"}
+FORM_COLORS = {"W": "🟢", "D": "🟡", "L": "🔴"}
 
 
 def form_history() -> pd.DataFrame:
@@ -174,7 +174,7 @@ def season_page() -> None:
         st.caption(
             "England’s Conference League place goes via the EFL Cup and can pass to the league."
         )
-    st.caption("Last five league results, oldest first · 🟢 W · 🟡 D · 🔴 L")
+    st.caption("Last five league results, oldest first · 🟢 Win · 🟡 Draw · 🔴 Loss")
     pcol = st.column_config.ProgressColumn
     st.dataframe(
         table,
@@ -530,7 +530,8 @@ def forward_page() -> None:
         },
     )
     st.caption(
-        "Last five league results before the forecast date, oldest first · 🟢 W · 🟡 D · 🔴 L. "
+        "Last five league results before the forecast date, oldest first. "
+        "🟢 Win · 🟡 Draw · 🔴 Loss. "
         "Final scores and market comparisons refresh after the weekly run."
     )
     st.subheader("Cumulative results")

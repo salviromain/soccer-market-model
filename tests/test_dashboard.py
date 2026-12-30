@@ -29,5 +29,5 @@ def test_european_places_differ_by_league():
     assert england.loc[england["projected_rank"].eq(6), "europe"].item() == "—"
     at.selectbox[0].select("Ligue 1").run()
     france = at.dataframe[0].value
-    assert "qualifying" in france.loc[france["projected_rank"].eq(4), "europe"].item()
-    assert "Conference" in france.loc[france["projected_rank"].eq(6), "europe"].item()
+    assert france.loc[france["projected_rank"].eq(4), "europe"].item() == "🟪 CL (qual.)"
+    assert france.loc[france["projected_rank"].eq(6), "europe"].item() == "🟩 Co. L"

@@ -65,12 +65,12 @@ def form_lookup(history: pd.DataFrame, cutoff: pd.Timestamp) -> dict:
 
 def european_bands(league: str) -> dict[int, str]:
     direct = 3 if league == "Ligue 1" else 4
-    bands = dict.fromkeys(range(1, direct + 1), "🟦 Champions League")
+    bands = dict.fromkeys(range(1, direct + 1), "🟦 CL")
     if league == "Ligue 1":
-        bands[4] = "🟪 Champions League qualifying"
-    bands[5] = "🟧 Europa League"
+        bands[4] = "🟪 CL (qual.)"
+    bands[5] = "🟧 EL"
     if league != "EPL":
-        bands[6] = "🟩 Conference League"
+        bands[6] = "🟩 Co. L"
     return bands
 
 

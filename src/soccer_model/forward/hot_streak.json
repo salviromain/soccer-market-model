@@ -1,0 +1,22 @@
+{
+  "experiment": "dc_hot_streak_v1",
+  "seasons": [
+    "2223",
+    "2324"
+  ],
+  "multiplier": 1.15,
+  "matches": 130,
+  "available_matches": 3578,
+  "home_favourites": 106,
+  "away_favourites": 24,
+  "baseline_favourite_win_rate": 0.692366414534245,
+  "observed_favourite_win_rate": 0.7230769230769231,
+  "log_loss_grid": {
+    "1.00": 0.7779800125753136,
+    "1.05": 0.7767273365865688,
+    "1.10": 0.7759851458627441,
+    "1.15": 0.7756809520413083,
+    "1.20": 0.7757539081876708,
+    "1.25": 0.7761526333925419
+  }
+}

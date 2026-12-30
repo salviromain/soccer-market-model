@@ -320,6 +320,30 @@ def calibration_panel() -> None:
         st.caption("Points use 10-percentage-point probability bands. Check the count per point.")
 
 
+def hot_streak_panel() -> None:
+    with st.expander("Hot-streak experiment"):
+        st.caption(
+            "The experiment boosts the win probability of a favourite with a baseline chance "
+            "of 60% or more when its last five matches exceeded its expected xG difference "
+            "by at least 0.50 per game. Lower log loss is better."
+        )
+        path = FORWARD / "hot_streak_scores.csv"
+        if not path.exists() or (scores := pd.read_csv(path)).empty:
+            st.info("The comparison appears after the first qualifying fixture is played.")
+            return
+        columns = {
+            "matches": "Qualifying matches scored",
+            "multiplier": "Win multiplier",
+            "log_loss_baseline": "Baseline log loss",
+            "log_loss_adjusted": "Adjusted log loss",
+            "gap": "Log loss change",
+            "gap_low": "95% interval low",
+            "gap_high": "95% interval high",
+        }
+        scores = scores.assign(gap=scores["log_loss_adjusted"] - scores["log_loss_baseline"])
+        st.dataframe(scores[list(columns)].rename(columns=columns).round(5), hide_index=True)
+
+
 @st.fragment(run_every="60s")
 def forward_page() -> None:
     st.title("Weekly forward test")
@@ -416,6 +440,7 @@ def forward_page() -> None:
         )
 
     calibration_panel()
+    hot_streak_panel()
 
 
 def about_page() -> None:

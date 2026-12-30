@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from soccer_model.forward import calibration
+from soccer_model.forward import calibration, hot_streak
 from soccer_model.forward.ledger import (
     FIXTURES_URL,
     P12,
@@ -129,11 +129,15 @@ def run(fixture_path: Path | None, revision: str, dry_run: bool) -> None:
         forecasts["kickoff_utc"] = forecasts["kickoff_utc"].map(pd.Timestamp.isoformat)
         config = json.loads(calibration.CONFIG.read_text())
         forecasts = calibration.record(forecasts, config)
+        forecasts = hot_streak.record(
+            training, forecasts, json.loads(hot_streak.CONFIG.read_text())
+        )
         ledger = forecasts if ledger.empty else pd.concat([ledger, forecasts], ignore_index=True)
     current = finished.loc[finished["season"].eq(SEASON)]
     settled = settled_matches(ledger, current)
     scores = score_settled(settled)
     shadow_scores, shadow_bins = calibration.compare(settled)
+    hot_streak_scores = hot_streak.compare(settled)
     results = settled[["match_id", "home_goals", "away_goals", "source_1x2", "source_ou"]]
     print(f"{len(forecasts)} new forecasts, {len(ledger)} total")
     print(scores.to_string(index=False) if not scores.empty else "No scored forecasts yet")
@@ -142,6 +146,9 @@ def run(fixture_path: Path | None, revision: str, dry_run: bool) -> None:
     snapshots.write_atomic(file, ledger.to_csv(index=False).encode())
     snapshots.write_atomic(OUT / "scores.csv", scores.to_csv(index=False).encode())
     snapshots.write_atomic(OUT / "results.csv", results.to_csv(index=False).encode())
+    snapshots.write_atomic(
+        OUT / "hot_streak_scores.csv", hot_streak_scores.to_csv(index=False).encode()
+    )
     snapshots.write_atomic(
         OUT / "calibration_scores.csv", shadow_scores.to_csv(index=False).encode()
     )

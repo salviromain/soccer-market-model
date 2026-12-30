@@ -347,3 +347,26 @@ The locked historical test stays outside calibration fitting.
 Consider a grid adjustment after comparable prospective 1X2 performance and
 reliability support it. Multiplying scoreline cells affects totals, so evaluate the
 Over/Under 2.5 impact on future data before adopting that version.
+
+## 2026-12-30 — Prospective hot-streak forecast adjustment
+
+Test whether xG Dixon–Coles underprices strong favourites whose recent play
+exceeds expectations. A favourite qualifies at a baseline win probability of
+at least 60% and an average xG difference at least 0.50 goals above expectation
+over its last five consecutive usable league matches this season. Each expectation
+uses both teams' pre-match ratings, built from a 20-match half-life average of
+venue-adjusted xG difference, with a fixed 0.25 xG home advantage. Use only
+earlier dates. A missing xG measurement in the five-match window prevents a trigger.
+
+On 2022/23–2023/24 walk-forward forecasts, 130 of 3,578 fixtures qualified
+(106 home favourites and 24 away). Favourites won 72.31% against 69.24%
+forecast. A grid of 1.00 to 1.25 in steps of 0.05 picked 1.15, reducing 1X2
+log loss from 0.77798 to 0.77568 on the qualifying fixtures used for fitting.
+The trigger thresholds were fixed before the multiplier fit. The small sample
+and fit-sample improvement make this an experiment. The locked test was
+outside the fit.
+
+Record the adjusted 1X2 forecast alongside the baseline on newly forecast
+fixtures and compare paired log loss on settled qualifying matches. Review
+prospective results and calibration before considering a scoreline-grid version,
+which would also need a separate check on Over/Under 2.5.

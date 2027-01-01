@@ -2,20 +2,11 @@
 
 **[Open the live dashboard](https://soccer-market-model.streamlit.app/)**
 
-I built match-prediction models for Europe's big five leagues (Premier League, La Liga, Bundesliga, Serie A, Ligue 1) and tested them against the sharpest prices in betting: the Pinnacle and Betfair Exchange closing lines.
-
-**Short answer:**
-- **The final model comes within about 1% of the market's accuracy** on two seasons it never saw: 0.011 log loss behind the closing line, against a target of 0.01 to 0.02.
-- **It does not beat the market.** It adds no information on top of the prices.
-- **A betting rule fixed in advance loses money**, exactly as the backtest predicted.
-
-The point of the project is how the answer was reached: everything walk-forward, and a locked test set opened once. The betting rule was committed before the test was opened, and control rules show where any profit really comes from.
-
-![Calibration on the locked test seasons](docs/figures/test_reliability.png)
+I built match-prediction models for the Premier League, La Liga, Bundesliga, Serie A and Ligue 1 and tested them against Pinnacle and Betfair Exchange closing prices. On two locked seasons, the final model came within about 1% of the market in log loss. **The market still forecast better**, and the betting rule I registered before opening the test lost money in simulation.
 
 ## Results at a glance
 
-1X2 log loss (lower is better). Every forecast is made only from matches played before kick-off.
+1X2 log loss measures the quality of home-win, draw and away-win probabilities. Lower is better.
 
 | Forecaster | Development 2015/16 to 2021/22 | Selection 2022/23 to 2023/24 | **Locked test 2024/25 to 2025/26** |
 |---|---:|---:|---:|
@@ -26,196 +17,79 @@ The point of the project is how the answer was reached: everything walk-forward,
 | Market, pre-closing | 0.9636 | 0.9660 | 0.9694 |
 | Market, closing | 0.9614 | 0.9635 | 0.9677 |
 
-On the locked test (3,392 matches with a closing line):
+- **Forecast gap.** Across 3,392 matches with a closing line, the blend trailed by **0.0114 log loss** (95% CI 0.0066–0.0161), within the planned 0.01–0.02 range. The gap was 0.0134 on development and 0.0145 on selection.
+- **Calibration.** Expected calibration error ranged from 1.2% for away wins to 2.7% for home wins. In 2024/25, home teams won 42.0% of matches, against 44.3% predicted by the model and 44.6% by the market. Across the locked test, the blend forecast draws at 24.2% versus 25.0% observed.
+- **Market combination.** I fitted a combination of market and model probabilities on earlier seasons. The model received a negative weight (−0.15 against the closing line), and the combination failed to improve the market forecast on the locked test.
+- **Betting simulation.** The [pre-registered rule](config/betting_rule.yaml) returned **−11.5%** on 1,266 simulated 1X2 bets and averaged **−2.0% closing-line value**. A price-only control beat the close by 2.8% at the best price across bookmakers and found only 26 bets at Bet365 over two seasons. [Full test results](docs/test_results.md) · [Backtest](docs/betting_backtest.md)
 
-- **Gap to the closing line:** +0.0114, 95% CI [+0.0066, +0.0161], inside the 0.01 to 0.02 target. The gap was 0.013 on the development seasons and 0.015 on the selection seasons, so there is no sign of overfitting.
-- **Calibration:**
-  - Away 1.2%, draw 2.1% and home 2.7% expected calibration error, against about 2% from luck alone.
-  - The home miss is shared with the market. Home sides won 42.0% of matches in 2024/25; the model expected 44.3% and the market 44.6%.
-  - The model under-forecasts draws by about one point, which is a known bias to fix next.
-- **Does the model add anything to the market?**
-  - Test: combine the two as p proportional to market^a × model^b, fitted on earlier seasons.
-  - Result: the model gets a *negative* weight (b = −0.15 with the closing line), and the combination does not beat the market.
-- **Betting, pre-registered rule:**
-  - The rule ([config/betting_rule.yaml](config/betting_rule.yaml)): bet when the model's edge over the best available price is above 5%, odds up to 4.0, quarter Kelly stakes.
-  - 1,266 bets on 1X2 returned −11.5% [−18.6%, −4.7%] and got worse prices than the close: closing-line value −2.0% [−2.5%, −1.5%].
-  - $100 bet this way on 1X2 and Over/Under would have finished at about $3.
-- **Where the paper profit really is:**
-  - A control rule with no model at all bets whenever one bookmaker's price beats the market's own fair price. It beats the close (+2.8% CLV) at the best price across all bookmakers.
-  - At a single real bookmaker (Bet365) it finds 26 bets in two seasons.
-  - So the profit is price dispersion between bookmakers, not forecasting skill.
-
-Full results: [docs/test_results.md](docs/test_results.md).
-
-## Season simulation
-
-The xG Dixon-Coles also drives a Monte Carlo of the rest of each season: title, top-4 and bottom-3 chances from 20,000 simulated seasons.
-
-Checked by stopping every past season at a quarter, half and three quarters of the way through:
-- It beats a no-model baseline by about a fifth in log loss.
-- Its chances are calibrated.
-- Halfway through a season, it misses final points by about 6, against 9 for the baseline.
-
-![Title chances, 2026/27](docs/figures/season_sim_title.png)
-
-Details and full tables: [docs/season_simulation.md](docs/season_simulation.md).
-
-## Dashboard
-
-The **Weekly forward test** page shows the recorded match forecasts, final
-scores and cumulative model-versus-market metrics. It refreshes from the files
-GitHub Actions publishes each week under `reports/forward/`.
-
-A small Streamlit app with the 2026/27 title, top-4 and bottom-3 chances, the model against the market on the locked test, and the betting result, all with interactive charts. It reads only the summaries in `app/exports/`.
-
-```bash
-uv run python -m soccer_model.dashboard.export          # refresh the summaries
-uv run --group app streamlit run app/streamlit_app.py   # open it locally
-```
-
-The dashboard displays country flags from [FlagCDN](https://flagcdn.com/) and club badges from [ESPN](https://www.espn.com/soccer/) alongside team names.
+![Calibration on the locked test seasons](docs/figures/test_reliability.png)
 
 ## How I tried not to fool myself
 
-- **Walk-forward only.** Dixon-Coles refits every week and XGBoost every 28 days, each on matches before the forecast date. Leakage tests edit future results and check that earlier forecasts do not change.
-- **Three season blocks.**
-  - Development seasons choose the model design.
-  - Selection seasons choose between finished models.
-  - The test seasons stayed locked until every choice was made, and were opened once. The code refuses to forecast them again.
-- **Pre-registration.** The betting rule and its pass mark were committed before the test was opened. A test fails if the rule file changes.
-- **The right benchmark.**
-  - The bar is the de-vigged closing line of a sharp bookmaker (Pinnacle until its odds stop in January 2026, then Betfair Exchange), not "accuracy".
-  - Bets are scored by closing-line value, which needs far fewer bets than profit to separate skill from luck.
-  - Intervals come from paired bootstrap resampling.
-- **Controls.** Every bet uses the best price across bookmakers, which is optimistic, so a no-model control and a single-bookmaker version run alongside the model.
-- **Every decision is written down with its evidence** in [docs/decisions.md](docs/decisions.md), including the ones that did not work.
+- **Walk-forward training.** Dixon-Coles refit weekly and XGBoost every 28 days, using only matches already played. Leakage tests checked whether changing future results altered earlier forecasts.
+- **Separate season blocks.** Development seasons informed the model design, selection seasons compared finished models, and the locked test opened once after the model and betting rule were fixed. The evaluation code guards against reopening the test, and a separate test checks that the registered rule has not changed.
+- **Market comparison.** I removed the margin from Pinnacle closing odds, switching to Betfair Exchange when Pinnacle coverage ended in January 2026. I estimated uncertainty with paired bootstrap intervals and compared the betting rule with price-only and single-bookmaker controls. [Market benchmark](docs/market_baseline.md) · [Decision log](docs/decisions.md)
 
-## What is in the models
+## Models and data
 
-- **Dixon-Coles:**
-  - Attack and defence ratings per team, time-weighted with a half-life of 450 days.
-  - A low-score correction.
-  - Promoted teams start from a prior learned from earlier promoted sides.
-  - Scoring rates fitted to a 50/50 mix of goals and xG (chosen on the development seasons: 0.9778 vs 0.9806 for goals alone).
-- **XGBoost:**
-  - Poisson goals per team, one model pooled across leagues, tuned over 60 time-ordered random searches (logged to MLflow).
-  - Features, all as of before kick-off: Elo, short and long xG/shot form, rest days including European fixtures, promoted flags, and league-table stakes (distance to the title, top 4, top 6 and safety).
-- **Score grids.** Both models output a full scoreline grid, so 1X2 and Over/Under 2.5 are priced from the same grid.
+- **Dixon-Coles** estimated team attack and defence, weighted matches with a 450-day half-life and corrected for low scores. Promoted teams started with ratings learned from earlier promoted sides. The version used in the blend fitted scoring rates to a 50/50 mix of goals and expected goals (xG). [Dixon-Coles evaluation](docs/evaluation_dc.md) · [Goals vs xG](docs/xg_dixon_coles.md)
+- **XGBoost** predicted Poisson scoring rates from pre-match features such as Elo, recent xG and shot form, rest days and league-table stakes. I tuned one model across leagues with 60 time-ordered trials logged in MLflow. Both models generated scoreline distributions for 1X2 and Over/Under 2.5. [Model comparison](docs/model_comparison.md) · [XGBoost tuning](docs/xgb_tuning.md)
+- **Data** covered 19,292 usable matches from 2014/15 to 2025/26. Results, shots and odds came from dated [Football-Data.co.uk](https://www.football-data.co.uk/) snapshots. Understat xG came from worldfootballR copies through 2024/25 and Internet Archive captures for 2025/26, with a shots-based estimate where xG was missing. European fixtures from an FBref copy and Wikipedia supplied rest-day inputs. Matches without crowds from March 2020 to the end of 2020/21 and three abandoned or awarded matches were excluded. [Odds coverage](docs/football_data_coverage.md) · [xG coverage](docs/xg_coverage.md)
 
-Findings along the way:
-- European midweek games show no measurable fatigue effect.
-- Matches where one side has nothing to play for, and matches where the price moves late (team news), are where the model trails the market most.
+## Season simulation
 
-## Data
+The xG Dixon-Coles model ran 20,000 simulations of the rest of each season to estimate title, top-four and bottom-three chances. In historical checks at the quarter, halfway and three-quarter marks, it beat a no-model baseline by about a fifth in log loss. At halfway, its final points estimates missed by about six points on average versus nine for the baseline. [Season simulation results](docs/season_simulation.md)
 
-- [Football-Data.co.uk](https://www.football-data.co.uk/):
-  - Results, shots and odds for 2014/15 to 2025/26: 19,292 usable matches.
-  - Raw files are kept as dated snapshots and never overwritten.
-- xG from Understat, which is now offline:
-  - Copies saved by the worldfootballR project (2014/15 to 2024/25).
-  - Internet Archive captures (2025/26).
-  - Missing xG falls back to an estimate from shots and shots on target.
-- European fixtures (for rest days) from an FBref copy and Wikipedia.
-- Dropped: matches without crowds (March 2020 to the end of 2020/21) and three abandoned or awarded matches.
-
-Coverage notes:
-- [Odds](docs/football_data_coverage.md)
-- [xG](docs/xg_coverage.md)
-- [How good the market is](docs/market_baseline.md)
-
-## Reproduce
-
-Requires [uv](https://docs.astral.sh/uv/). Python 3.12.
-
-```bash
-uv sync
-uv run pytest                                         # 127 tests, incl. leakage checks
-
-uv run python -m soccer_model.ingest.football_data    # download raw snapshots
-uv run python -m soccer_model.ingest.understat        # xG from surviving copies
-uv run python -m soccer_model.ingest.european         # European fixtures
-uv run python -m soccer_model.ingest.matches          # one match table
-uv run python -m soccer_model.evaluation.market_baseline
-uv run python -m soccer_model.features.build
-uv run python -m soccer_model.models.walk_forward     # Dixon-Coles, development seasons
-uv run python -m soccer_model.models.xg_compare       # goals vs xG, selection seasons
-uv run python -m soccer_model.models.xgb_tune         # XGBoost search (slow)
-uv run python -m soccer_model.evaluation.compare      # all models vs the market
-uv run python -m soccer_model.evaluation.betting      # backtest of the registered rules
-uv run python -m soccer_model.evaluation.test_set     # the locked test
-uv run python -m soccer_model.simulation.validate     # season simulator on past seasons
-uv run python -m soccer_model.simulation.live         # current season
-```
-
-## Reports
-
-| Step | Report |
-|---|---|
-| Dixon-Coles vs the closing line, by league | [evaluation_dc.md](docs/evaluation_dc.md) |
-| Does xG beat goals? | [xg_dixon_coles.md](docs/xg_dixon_coles.md) |
-| XGBoost tuning | [xgb_tuning.md](docs/xgb_tuning.md) |
-| Every model vs the market; where the gap comes from | [model_comparison.md](docs/model_comparison.md) |
-| Betting backtest and the pre-registered rules | [betting_backtest.md](docs/betting_backtest.md) |
-| Locked test | [test_results.md](docs/test_results.md) |
-| Season simulation | [season_simulation.md](docs/season_simulation.md) |
-| Decision log | [decisions.md](docs/decisions.md) |
-
-## Layout
-
-```
-src/soccer_model/
-  ingest/       downloads, snapshots, team names, the match table
-  features/     as-of features (Elo, form, rest, stakes)
-  models/       Dixon-Coles, walk-forward, XGBoost
-  evaluation/   scoring, de-vig, calibration, betting, the locked test
-  simulation/   season Monte Carlo
-config/         pre-registered betting rules
-docs/           reports, figures, decision log
-tests/          unit and leakage tests
-```
+![Title chances, 2026/27](docs/figures/season_sim_title.png)
 
 ## Weekly forward test
 
-The 2026/27 forward test uses the 50/50 goals-and-xG Dixon–Coles model. The
-[GitHub Actions workflow](.github/workflows/forward.yml) runs on Fridays at
-16:17 UTC and can also run on demand. It forecasts Big Five fixtures listed
-for the next seven days and keeps the first forecast for each fixture.
+The 2026/27 forward test uses the goals-and-xG Dixon-Coles model. The [GitHub Actions workflow](.github/workflows/forward.yml) runs Fridays at 16:17 UTC, forecasts the next seven days, and keeps the first forecast for each fixture. Once results and exchange closing odds arrive, it compares model and market probabilities on the same matches. It reports log loss, Brier score and ranked probability score for 1X2 and Over/Under 2.5. The dashboard reads fixture forecasts and cumulative scores from [`reports/forward/`](reports/forward/).
 
-Once results and exchange closing odds arrive, the workflow compares the
-recorded forecasts with power de-vigged closing probabilities on the same
-matches. It reports log loss, Brier score and ranked probability score
-separately for 1X2 and Over/Under 2.5. Forecasts and cumulative scores are
-published under `reports/forward/`. The forward test tracks forecast quality
-with paper predictions.
+On the 2022/23–2023/24 walk-forward forecasts, the weekly model predicted 24.12% draws versus 25.32% observed and 44.57% home wins versus 44.44% observed. The dashboard tracks a draw adjustment (1.07) and a separate home-win adjustment (0.99) alongside the original model on new fixtures. Any change to the scoreline grid also needs a separate Over/Under 2.5 check. [Calibration experiment](docs/decisions.md#2026-12-30-prospective-draw-and-home-win-calibration) · [Market replay pilot](docs/market_replay.md)
 
-### Calibration finding and proposed fix
+## Run locally
 
-The historical blend forecast draws at 24.2% on average on the locked test,
-while 25.0% of matches ended in a draw. That gap prompted a simple experiment:
-multiply the draw probability by a fitted factor, then rescale all three 1X2
-probabilities so they sum to 100%. I also proposed testing a separate home-win
-adjustment.
+Requires Python 3.12 and [uv](https://docs.astral.sh/uv/). The Streamlit dashboard shows season odds, the locked test and the betting simulation from saved summaries in `app/exports/`. It uses country flags from [FlagCDN](https://flagcdn.com/) and club badges from [ESPN](https://www.espn.com/soccer/).
 
-The weekly forecast uses xG Dixon–Coles, so I measured its calibration separately.
-On the 2022/23–2023/24 walk-forward forecasts, it predicted 24.12% draws versus
-25.32% observed, and 44.57% home wins versus 44.44% observed. The fitted
-multipliers were 1.07 for draws and 0.99 for home wins, tested as separate variants.
-The dashboard tracks each against the baseline on the same new fixtures.
+```bash
+uv sync
+uv run pytest
+uv run --group app streamlit run app/streamlit_app.py
+```
 
-If fresh results support the correction, apply it to the corresponding
-scoreline cells and rescale the full grid. This also changes Over/Under 2.5,
-so that market needs its own check before adoption.
-[Calibration experiment details](docs/decisions.md#2026-12-30-prospective-draw-and-home-win-calibration)
+The commands below rebuild the match table, create features from information available before kickoff, and run the historical model comparisons. The XGBoost tuning step runs the full search. The last three commands validate the season simulator, simulate the current season and refresh the dashboard exports. The locked test ran once after the model and rules were fixed. [Locked test report](docs/test_results.md)
 
-The optional [market replay pilot](docs/market_replay.md) audits timestamped quotes
-and simulated fills separately from the Friday forecast.
+```bash
+uv run python -m soccer_model.ingest.football_data
+uv run python -m soccer_model.ingest.understat
+uv run python -m soccer_model.ingest.european
+uv run python -m soccer_model.ingest.matches
+uv run python -m soccer_model.evaluation.market_baseline
+uv run python -m soccer_model.features.build
+uv run python -m soccer_model.models.walk_forward
+uv run python -m soccer_model.models.xg_compare
+uv run python -m soccer_model.models.xgb_tune
+uv run python -m soccer_model.evaluation.compare
+uv run python -m soccer_model.evaluation.betting
+uv run python -m soccer_model.simulation.validate
+uv run python -m soccer_model.simulation.live
+uv run python -m soccer_model.dashboard.export
+```
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| [`src/soccer_model/`](src/soccer_model/) | Data ingestion, pre-match features, training, evaluation and season simulation |
+| [`config/`](config/) | Pre-registered betting rules |
+| [`docs/`](docs/) | Reports, figures and decisions |
+| [`tests/`](tests/) | Unit tests and leakage checks |
 
 ## Limitations
 
-- **Bet prices are optimistic.** The best price across bookmakers assumes accounts everywhere and no limits. Football-Data also records pre-closing prices only once per round.
-- **No team news.** The model never sees lineups or injuries, which is the main reason it trails the closing line.
-- **Draws are under-forecast** by about one point.
-
+- The model used no lineup or injury information. It trailed the market most when odds moved late or one team had little at stake.
+- The backtest assumed access to the best price across bookmakers, without account limits. Football-Data recorded pre-closing prices only once per round.
 
 ## License
 

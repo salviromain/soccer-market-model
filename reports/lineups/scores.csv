@@ -1,1 +1,3 @@
 experiment,market,matches,log_loss_baseline,log_loss_lineup,gap_low,gap_high
+epl_xi_regulars_v1,1X2,1,0.6930570437487982,0.6985221514843971,,
+epl_xi_regulars_v1,Over/Under 2.5,1,0.46485169813890265,0.45457505781600055,,
